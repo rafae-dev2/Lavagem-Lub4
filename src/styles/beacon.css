@@ -1156,95 +1156,238 @@ html.theme-beacon .lavagem-premium .lavagem-premium-tabs button:is(.is-selected,
   color: var(--on-brand) !important;
 }
 
-/* Painéis, aviso de grupos ocultos, painel PCM, tabela e KPIs de Lavagem */
+/* Painéis, aviso de grupos ocultos, painel PCM, Dashboard, Importar, Exportar e Tabela de Lavagem */
 html.theme-beacon .lavagem-premium .lavagem-premium-body {
   padding: 0 !important;
   background: transparent !important;
+  color: var(--ink) !important;
 }
-html.theme-beacon .lavagem-premium .lavagem-premium-body > p,
-html.theme-beacon .lavagem-premium .lavagem-premium-body > section,
-html.theme-beacon .lavagem-premium :is(
+
+/* Neutraliza gradiente branco/creme de lavagem-premium.css em todos os .glass-card (Dashboard, Exportar, Importar) */
+html.theme-beacon .bc-page .lavagem-premium .lavagem-premium-body .glass-card,
+html.theme-beacon .bc-page .lavagem-premium .lavagem-premium-body .dashboard-panel,
+html.theme-beacon .bc-page .lavagem-premium .lavagem-premium-body > p,
+html.theme-beacon .bc-page .lavagem-premium .lavagem-premium-body > section,
+html.theme-beacon .bc-page .lavagem-premium .lub-module :is(
   .lub-hero, .lub-toolbar, .lub-filter-panel, .lub-table-panel, .lub-kpi, .lub-empty, .lavagem-premium-tab-panel
 ) {
   background: var(--card) !important;
+  background-color: var(--card) !important;
   background-image: none !important;
   color: var(--ink) !important;
   border: 1px solid var(--line) !important;
   border-radius: var(--r-lg) !important;
   box-shadow: var(--shadow-card) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
-html.theme-beacon .lavagem-premium .lavagem-premium-body > p strong,
-html.theme-beacon .lavagem-premium .lavagem-premium-body > section :is(h1, h2, h3, h4, strong) {
+
+/* Superfícies aninhadas dentro de Dashboard / AlertasEquipamentos / Exportar / Importar */
+html.theme-beacon .bc-page .lavagem-premium .lavagem-premium-body :is(div, label, button)[class*='bg-white/5'],
+html.theme-beacon .bc-page .lavagem-premium .lavagem-premium-body :is(div, label, button)[class*='bg-white/10'],
+html.theme-beacon .bc-page .lavagem-premium .lavagem-premium-body :is(div, label, button)[class*='bg-[var(--bg-tertiary)]'],
+html.theme-beacon .bc-page .lavagem-premium .lavagem-premium-body :is(div, label, button)[class*='bg-[var(--bg-secondary)]'],
+html.theme-beacon .bc-page .lavagem-premium .lavagem-premium-body .dashboard-equipment-card {
+  background: var(--soft) !important;
+  background-color: var(--soft) !important;
+  background-image: none !important;
+  border-color: var(--line) !important;
   color: var(--ink) !important;
 }
-html.theme-beacon .lavagem-premium .lavagem-premium-body > p,
-html.theme-beacon .lavagem-premium .lavagem-premium-body > section p {
+
+/* Tipografia & contraste dentro de .lavagem-premium-body */
+html.theme-beacon .bc-page .lavagem-premium .lavagem-premium-body :is(h1, h2, h3, h4, h5, h6),
+html.theme-beacon .bc-page .lavagem-premium .lavagem-premium-body > p strong,
+html.theme-beacon .bc-page .lavagem-premium .lavagem-premium-body > section :is(h1, h2, h3, h4, strong),
+html.theme-beacon .bc-page .lavagem-premium .lavagem-premium-body :is(div, p, small, dd, li)[class*='text-[var(--text-primary)]'] {
+  color: var(--ink) !important;
+}
+html.theme-beacon .bc-page .lavagem-premium .lavagem-premium-body > p,
+html.theme-beacon .bc-page .lavagem-premium .lavagem-premium-body > section p,
+html.theme-beacon .bc-page .lavagem-premium .lavagem-premium-body :is(div, p, small, dd, li)[class*='text-[var(--text-secondary)]'] {
   color: var(--ink-2) !important;
 }
-html.theme-beacon .lavagem-premium .lavagem-premium-body > section [role='alert'],
-html.theme-beacon .lavagem-premium .lavagem-premium-body > section p[style*='rgba(217,119,6'],
-html.theme-beacon .lavagem-premium .lavagem-premium-body > section div[style*='rgba(245'],
-html.theme-beacon .lavagem-premium .lavagem-premium-body > section div[style*='rgb(254'],
-html.theme-beacon .lavagem-premium .lavagem-premium-body > section .border-amber-200,
-html.theme-beacon .lavagem-premium .lavagem-premium-body > section .bg-amber-50 {
+html.theme-beacon .bc-page .lavagem-premium .lavagem-premium-body :is(label, dt),
+html.theme-beacon .bc-page .lavagem-premium .lavagem-premium-body :is(div, p, small, dd, li)[class*='text-[var(--text-muted)]'] {
+  color: var(--muted) !important;
+}
+
+/* Inputs & selects dentro de .lavagem-premium (vence fundo creme de lavagem-premium.css) */
+html.theme-beacon .bc-page .lavagem-premium :is(input:not([type='checkbox']):not([type='radio']), select, textarea),
+html.theme-beacon .bc-page .lavagem-premium select option {
+  background: var(--soft) !important;
+  background-color: var(--soft) !important;
+  border: 1px solid var(--line) !important;
+  color: var(--ink) !important;
+  color-scheme: inherit !important;
+}
+
+html.theme-beacon .bc-page .lavagem-premium .lavagem-premium-body > section [role='alert'],
+html.theme-beacon .bc-page .lavagem-premium .lavagem-premium-body > section p[style*='rgba(217,119,6'],
+html.theme-beacon .bc-page .lavagem-premium .lavagem-premium-body > section div[style*='rgba(245'],
+html.theme-beacon .bc-page .lavagem-premium .lavagem-premium-body > section div[style*='rgb(254'],
+html.theme-beacon .bc-page .lavagem-premium .lavagem-premium-body > section .border-amber-200,
+html.theme-beacon .bc-page .lavagem-premium .lavagem-premium-body > section .bg-amber-50 {
   background: var(--status-pendente-bg) !important;
   color: var(--status-pendente-text) !important;
   border: 1px solid var(--status-pendente-border) !important;
   border-radius: var(--r-md) !important;
 }
-html.theme-beacon .lavagem-premium .lub-kpi:first-child {
+
+/* KPIs do módulo Lavagem & Dashboard */
+html.theme-beacon .bc-page .lavagem-premium .lavagem-premium-body .dashboard-kpi:first-child,
+html.theme-beacon .bc-page .lavagem-premium .lub-module .lub-kpi:first-child {
   background: var(--brand) !important;
   border-color: transparent !important;
+  box-shadow: 0 12px 28px -12px color-mix(in oklab, var(--c1) 65%, transparent) !important;
 }
-html.theme-beacon .lavagem-premium .lub-kpi:first-child,
-html.theme-beacon .lavagem-premium .lub-kpi:first-child * {
+html.theme-beacon .bc-page .lavagem-premium .lavagem-premium-body .dashboard-kpi:first-child,
+html.theme-beacon .bc-page .lavagem-premium .lavagem-premium-body .dashboard-kpi:first-child *,
+html.theme-beacon .bc-page .lavagem-premium .lub-module .lub-kpi:first-child,
+html.theme-beacon .bc-page .lavagem-premium .lub-module .lub-kpi:first-child * {
   color: var(--on-brand) !important;
 }
-html.theme-beacon .lavagem-premium .lub-table tbody tr.lub-row:hover {
-  background: var(--soft) !important;
+html.theme-beacon .bc-page .lavagem-premium .lub-module .lub-kpi {
+  border-top: 3px solid var(--lub-kpi-color, var(--c1)) !important;
 }
-html.theme-beacon .lavagem-premium .lub-table td,
-html.theme-beacon .lavagem-premium .lub-table .lub-fleet,
-html.theme-beacon .lavagem-premium .lub-table .lub-service {
+html.theme-beacon .bc-page .lavagem-premium .lub-module .lub-kpi strong,
+html.theme-beacon .bc-page .lavagem-premium .lub-module .lub-toolbar-title,
+html.theme-beacon .bc-page .lavagem-premium .lub-module .lub-filter-title strong,
+html.theme-beacon .bc-page .lavagem-premium .lub-module .lub-table-caption strong {
   color: var(--ink) !important;
 }
-html.theme-beacon .lavagem-premium .lub-table :is(.lub-muted, .lub-secondary, .lub-date, .lub-origin) {
+html.theme-beacon .bc-page .lavagem-premium .lub-module .lub-kpi-label,
+html.theme-beacon .bc-page .lavagem-premium .lub-module .lub-kpi small,
+html.theme-beacon .bc-page .lavagem-premium .lub-module .lub-toolbar small,
+html.theme-beacon .bc-page .lavagem-premium .lub-module .lub-filter-title span,
+html.theme-beacon .bc-page .lavagem-premium .lub-module .lub-table-caption span {
   color: var(--muted) !important;
 }
 
-/* Botões dentro da barra de ferramentas / PCM de Lavagem */
-html.theme-beacon .lavagem-premium .lavagem-premium-body button:not(.lavagem-premium-tab) {
-  border-radius: 999px !important;
+/* Tabela de Programações (.lub-table) — vence #ffffff / #0b321f de lavagem-premium.css */
+html.theme-beacon .bc-page .lavagem-premium .lub-module .lub-table-caption {
+  background: var(--card) !important;
+  border-bottom: 1px solid var(--line) !important;
 }
-html.theme-beacon .lavagem-premium .lavagem-premium-body section button[style*='var(--bg-card)'],
-html.theme-beacon .lavagem-premium .lavagem-premium-body section button[style*='var(--bg-tertiary)'],
-html.theme-beacon .lavagem-premium .lavagem-premium-body section button[style*='var(--bg-hover)'] {
+html.theme-beacon .bc-page .lavagem-premium .lub-module .lub-table th,
+html.theme-beacon .bc-page .lavagem-premium .lub-module .lub-table thead .lub-actions-cell {
+  background: var(--soft) !important;
+  background-image: none !important;
+  color: var(--muted) !important;
+  border-bottom: 1px solid var(--line) !important;
+}
+html.theme-beacon .bc-page .lavagem-premium .lub-module .lub-table th button {
+  color: var(--muted) !important;
+}
+html.theme-beacon .bc-page .lavagem-premium .lub-module .lub-table td,
+html.theme-beacon .bc-page .lavagem-premium .lub-module .lub-table .lub-actions-cell {
+  background: var(--card) !important;
+  color: var(--ink) !important;
+  border-bottom: 1px solid var(--line-2) !important;
+  border-left-color: var(--line) !important;
+  box-shadow: none !important;
+}
+html.theme-beacon .bc-page .lavagem-premium .lub-module .lub-table tbody tr:hover td,
+html.theme-beacon .bc-page .lavagem-premium .lub-module .lub-row:hover .lub-actions-cell {
+  background: var(--soft) !important;
+}
+html.theme-beacon .bc-page .lavagem-premium .lub-module .lub-fleet,
+html.theme-beacon .bc-page .lavagem-premium .lub-module .lub-service,
+html.theme-beacon .bc-page .lavagem-premium .lub-module .lub-date,
+html.theme-beacon .bc-page .lavagem-premium .lub-module .lub-observation,
+html.theme-beacon .bc-page .lavagem-premium .lub-module .lub-observation-cell {
+  color: var(--ink) !important;
+}
+html.theme-beacon .bc-page .lavagem-premium .lub-module :is(.lub-detail, .lub-date.is-complete, .lub-origin.is-pcm) {
+  color: var(--c1) !important;
+}
+html.theme-beacon .bc-page .lavagem-premium .lub-module :is(.lub-muted, .lub-secondary, .lub-os, .lub-group) {
+  color: var(--muted) !important;
+}
+html.theme-beacon .bc-page .lavagem-premium .lub-module .lub-origin,
+html.theme-beacon .bc-page .lavagem-premium .lub-module .lub-narrative {
+  background: var(--soft) !important;
+  border-color: var(--line) !important;
+  color: var(--ink-2) !important;
+}
+html.theme-beacon .bc-page .lavagem-premium .lub-module .lub-narrative strong {
+  color: var(--muted) !important;
+}
+
+/* Botões de ação dentro de Lavagem mantêm pílula, mas cartões clicáveis preservam raio bento */
+html.theme-beacon .bc-page .lavagem-premium .lavagem-premium-body .dashboard-equipment-card {
+  border-radius: var(--r-md) !important;
+}
+html.theme-beacon .bc-page .lavagem-premium .lavagem-premium-body button[class*='bg-green-600'],
+html.theme-beacon .bc-page .lavagem-premium .lavagem-premium-body button[class*='bg-[var(--brand-green)]'],
+html.theme-beacon .bc-page .lavagem-premium .lub-module .lub-edit {
+  background: var(--brand) !important;
+  color: var(--on-brand) !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  box-shadow: 0 4px 12px -4px color-mix(in oklab, var(--c1) 60%, transparent) !important;
+}
+html.theme-beacon .bc-page .lavagem-premium .lub-module .lub-edit * {
+  color: var(--on-brand) !important;
+}
+html.theme-beacon .bc-page .lavagem-premium .lavagem-premium-body section button[style*='var(--bg-card)'],
+html.theme-beacon .bc-page .lavagem-premium .lavagem-premium-body section button[style*='var(--bg-tertiary)'],
+html.theme-beacon .bc-page .lavagem-premium .lavagem-premium-body section button[style*='var(--bg-hover)'] {
   background: var(--soft) !important;
   color: var(--ink) !important;
   border: 1px solid var(--line) !important;
 }
-html.theme-beacon .lavagem-premium .lavagem-premium-body section button[style*='var(--brand-green)'] {
+html.theme-beacon .bc-page .lavagem-premium .lavagem-premium-body section button[style*='var(--brand-green)'] {
   background: var(--brand) !important;
   color: var(--on-brand) !important;
   border-color: transparent !important;
 }
 
-/* Modal de Lavagem / Lubrificação */
-html.theme-beacon .lub-premium-modal .lub-modal,
-html.theme-beacon .lub-premium-modal {
+/* Modal de Lavagem / Lubrificação (.lub-premium-modal) */
+html.theme-beacon .lub-premium-modal,
+html.dark.theme-beacon .lub-premium-modal {
+  --lavagem-ivory: var(--soft) !important;
+  --lavagem-surface: var(--card) !important;
+  --lavagem-cream: var(--soft) !important;
+  --lavagem-green: var(--c1) !important;
+  --lavagem-ink: var(--ink) !important;
+  --lavagem-muted: var(--muted) !important;
+  --lavagem-line: var(--line) !important;
   --lub-surface: var(--card) !important;
   --lub-soft: var(--soft) !important;
   --lub-line: var(--line) !important;
   --lub-text: var(--ink) !important;
   --lub-muted: var(--muted) !important;
   --lub-green: var(--c1) !important;
+  color-scheme: inherit !important;
+  color: var(--ink) !important;
 }
-html.theme-beacon .lub-premium-modal .lub-modal {
+html.theme-beacon .lub-premium-modal .lub-modal,
+html.dark.theme-beacon .lub-premium-modal .lub-modal {
   background: var(--card) !important;
   color: var(--ink) !important;
   border: 1px solid var(--line) !important;
   border-radius: var(--r-lg) !important;
   box-shadow: var(--shadow-pop) !important;
+}
+html.theme-beacon .lub-premium-modal .lub-modal > div:first-child,
+html.theme-beacon .lub-premium-modal .lub-modal > div:last-child,
+html.theme-beacon .lub-premium-modal .lub-modal .lub-modal-note {
+  background: var(--soft) !important;
+  border-color: var(--line) !important;
+  color: var(--ink) !important;
+}
+html.theme-beacon .lub-premium-modal .lub-modal :is(h3, strong) {
+  color: var(--ink) !important;
+}
+html.theme-beacon .lub-premium-modal .lub-modal label {
+  color: var(--muted) !important;
+}
+html.theme-beacon .lub-premium-modal .lub-modal :is(input, select, textarea),
+html.theme-beacon .lub-premium-modal .lub-modal select option {
+  background: var(--soft) !important;
+  border-color: var(--line) !important;
+  color: var(--ink) !important;
 }
 
 /* ── 9. Apoio, Reformas & Canavieiras (.maintenance-tracking & .apoio-*) ──── */
@@ -1264,11 +1407,16 @@ html.dark.theme-beacon .apoio-premium {
   --mt-line: var(--line) !important;
   --mt-border: var(--line) !important;
   --mt-green: var(--c1) !important;
+  --mt-green-mid: var(--c1) !important;
   --mt-gold: var(--c3) !important;
   --mt-danger: var(--bad) !important;
   --apoio-bg: transparent !important;
   --apoio-surface: var(--card) !important;
   --apoio-surface-soft: var(--soft) !important;
+  --apoio-card-soft: var(--soft) !important;
+  --apoio-card-border: var(--line) !important;
+  --apoio-soft: var(--soft) !important;
+  --apoio-heading: var(--ink) !important;
   --apoio-ink: var(--ink) !important;
   --apoio-text: var(--ink) !important;
   --apoio-muted: var(--muted) !important;
@@ -1287,6 +1435,7 @@ html.dark.theme-beacon .apoio-premium {
   --text-muted: var(--muted) !important;
   --border-primary: var(--line) !important;
   background: transparent !important;
+  background-color: transparent !important;
   color: var(--ink) !important;
   color-scheme: inherit !important;
   font-family: var(--font) !important;
@@ -1294,18 +1443,20 @@ html.dark.theme-beacon .apoio-premium {
   padding-right: 0 !important;
 }
 
-html.theme-beacon .mt-ribbon-layer {
+html.theme-beacon .mt-ribbon-layer,
+html.theme-beacon .maintenance-tracking > .mt-ribbon-layer {
   display: none !important;
 }
 
 html.theme-beacon .bc-page :is(.maintenance-tracking, .apoio-module) :is(
-  .mt-hero, .mt-filters, .mt-toolbar, .mt-kpi, .mt-order, .mt-quadrant,
-  .mt-table-scroll, .mt-empty, .mt-method, .mt-source-line, .mt-visibility-bar,
+  .mt-hero, .mt-filters, .mt-toolbar, .mt-kpi, .mt-order,
+  .mt-table-scroll, .mt-empty, .mt-method, .mt-source-line, .mt-visibility-bar, .mt-pagination,
   .apoio-hero, .apoio-kpi, .apoio-order, .apoio-orders-panel, .apoio-op-bucket,
   .apoio-filter-card, .apoio-legend, .apoio-footer, .apoio-closed-toggle, .apoio-recency-panel
 ),
 html.theme-beacon .apoio-reference .apoio-closed-toggle {
   background: var(--card) !important;
+  background-color: var(--card) !important;
   background-image: none !important;
   color: var(--ink) !important;
   border: 1px solid var(--line) !important;
@@ -1313,6 +1464,146 @@ html.theme-beacon .apoio-reference .apoio-closed-toggle {
   border-left-width: 1px !important;
   border-radius: var(--r-lg) !important;
   box-shadow: var(--shadow-card) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html.theme-beacon .bc-page .maintenance-tracking .mt-order--late {
+  border-left: 3px solid var(--bad) !important;
+}
+
+/* Quadrantes, narrativa, filtros internos e observações — sem fundo creme #f4f0e3 */
+html.theme-beacon .bc-page .maintenance-tracking .mt-quadrants {
+  background: transparent !important;
+  background-color: transparent !important;
+  border-top: 1px solid var(--line) !important;
+  border-left: 0 !important;
+  gap: 8px;
+  padding-top: 14px;
+}
+html.theme-beacon .bc-page .maintenance-tracking .mt-quadrant {
+  background: var(--soft) !important;
+  background-color: var(--soft) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--r-md) !important;
+  box-shadow: none !important;
+  color: var(--ink) !important;
+}
+html.theme-beacon .bc-page .maintenance-tracking .mt-quadrant > svg {
+  color: var(--c1) !important;
+}
+html.theme-beacon .bc-page .maintenance-tracking .mt-quadrant dt,
+html.theme-beacon .bc-page .maintenance-tracking .mt-detail-meta dt {
+  color: var(--muted) !important;
+}
+html.theme-beacon .bc-page .maintenance-tracking .mt-quadrant dd,
+html.theme-beacon .bc-page .maintenance-tracking .mt-detail-meta dd {
+  color: var(--ink) !important;
+}
+html.theme-beacon .bc-page .maintenance-tracking .mt-quadrant small {
+  color: var(--muted) !important;
+}
+html.theme-beacon .bc-page .maintenance-tracking :is(
+  .mt-quadrant--late > svg,
+  .mt-quadrant--late dd,
+  .mt-quadrant--late dd svg,
+  .mt-quadrant--late small,
+  .mt-late-label,
+  .mt-late-label svg
+) {
+  color: var(--bad) !important;
+}
+
+html.theme-beacon .bc-page .maintenance-tracking :is(.mt-narrative-section, .mt-observations, .mt-filter-body) {
+  background: var(--soft) !important;
+  background-color: var(--soft) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--r-md) !important;
+  color: var(--ink) !important;
+}
+html.theme-beacon .bc-page .maintenance-tracking .mt-narrative-section {
+  border-left: 3px solid var(--c1) !important;
+}
+html.theme-beacon .bc-page .maintenance-tracking .mt-narrative {
+  color: var(--ink) !important;
+}
+html.theme-beacon .bc-page .maintenance-tracking .mt-order-bottom {
+  border-top: 1px solid var(--line) !important;
+}
+
+/* Badges de status & dias observados (coerentes no Claro e no Escuro) */
+html.theme-beacon .bc-page .maintenance-tracking .mt-status--programado {
+  background: var(--status-programado-bg) !important;
+  color: var(--status-programado-text) !important;
+  border: 1px solid var(--status-programado-border) !important;
+}
+html.theme-beacon .bc-page .maintenance-tracking .mt-status--andamento {
+  background: var(--status-andamento-bg) !important;
+  color: var(--status-andamento-text) !important;
+  border: 1px solid var(--status-andamento-border) !important;
+}
+html.theme-beacon .bc-page .maintenance-tracking .mt-status--encerrado {
+  background: var(--status-encerrado-bg) !important;
+  color: var(--status-encerrado-text) !important;
+  border: 1px solid var(--status-encerrado-border) !important;
+}
+html.theme-beacon .bc-page .maintenance-tracking .mt-status--outros {
+  background: var(--soft) !important;
+  color: var(--ink-2) !important;
+  border: 1px solid var(--line) !important;
+}
+html.theme-beacon .bc-page .maintenance-tracking .mt-days {
+  background: var(--soft) !important;
+  background-image: none !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--line) !important;
+}
+html.theme-beacon .bc-page .maintenance-tracking .mt-days--late {
+  background: var(--status-atrasado-bg) !important;
+  color: var(--status-atrasado-text) !important;
+  border: 1px solid var(--status-atrasado-border) !important;
+}
+html.theme-beacon .bc-page .maintenance-tracking .mt-days--late :is(strong, small) {
+  color: inherit !important;
+}
+
+/* Inputs, tabelas e histórico dentro de .maintenance-tracking */
+html.theme-beacon .bc-page .maintenance-tracking :is(input:not([type='checkbox']):not([type='radio']), select, textarea),
+html.theme-beacon .bc-page .maintenance-tracking select option {
+  background-color: var(--soft) !important;
+  border-color: var(--line) !important;
+  color: var(--ink) !important;
+  color-scheme: inherit !important;
+}
+html.theme-beacon .bc-page .maintenance-tracking .mt-table th,
+html.theme-beacon .bc-page .apoio-like-reformas .apoio-orders-table thead th {
+  background: var(--soft) !important;
+  color: var(--muted) !important;
+  border-color: var(--line) !important;
+}
+html.theme-beacon .bc-page .maintenance-tracking .mt-table td,
+html.theme-beacon .bc-page .maintenance-tracking .mt-table td:first-child strong {
+  background: var(--card) !important;
+  color: var(--ink) !important;
+  border-color: var(--line-2) !important;
+}
+html.theme-beacon .bc-page .maintenance-tracking .mt-timeline-header {
+  background: var(--soft) !important;
+  background-image: none !important;
+  border-bottom: 1px solid var(--line) !important;
+}
+html.theme-beacon .bc-page .maintenance-tracking .mt-timeline-header strong {
+  color: var(--ink) !important;
+}
+html.theme-beacon .bc-page .maintenance-tracking .mt-timeline-header span {
+  color: var(--muted) !important;
+}
+html.theme-beacon .bc-page .maintenance-tracking .mt-full-history > summary {
+  background: var(--soft) !important;
+  background-image: none !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--r-md) !important;
 }
 
 html.theme-beacon .bc-page :is(.maintenance-tracking, .apoio-module) :is(.mt-alert, .apoio-notice, .apoio-stale, [role='alert']) {
@@ -1345,7 +1636,9 @@ html.theme-beacon .bc-page :is(.maintenance-tracking, .apoio-module) .mt-kpi--ac
 }
 
 html.theme-beacon .bc-page :is(.maintenance-tracking, .apoio-module) :is(
+  h2, h3, h4, strong,
   .mt-hero h2, .mt-fleet-title strong, .mt-kpi > strong, .mt-kpi strong, .mt-detail-meta strong,
+  .mt-toolbar h3, .mt-empty h4, .mt-method strong,
   .mt-source-line strong, .mt-source-fact strong, .mt-source-fact b,
   .apoio-hero h2, .apoio-fleet-title, .apoio-kpi strong, .apoio-panel-heading h2, .apoio-closed-toggle strong
 ) {
@@ -1353,14 +1646,15 @@ html.theme-beacon .bc-page :is(.maintenance-tracking, .apoio-module) :is(
 }
 
 html.theme-beacon .bc-page :is(.maintenance-tracking, .apoio-module) :is(
-  .mt-hero-description, .mt-kpi-label, .mt-kpi > small, .mt-label, .mt-narrative, .mt-equipment, .mt-date-note,
-  .mt-source-line, .mt-source-fact, .mt-visibility-bar span,
-  .apoio-hero-description, .apoio-kpi-label, .apoio-label, .apoio-narrative, .apoio-equipment, .apoio-model,
+  label,
+  .mt-hero-description, .mt-kpi-label, .mt-kpi > small, .mt-label, .mt-equipment, .mt-date-note,
+  .mt-source-line, .mt-source-fact, .mt-visibility-bar span, .mt-toolbar > div > p, .mt-method,
+  .apoio-hero-description, .apoio-kpi-label, .apoio-label, .apoio-equipment, .apoio-model,
   .apoio-date-note, .apoio-sync-note, .apoio-closed-toggle span
 ) {
   color: var(--muted) !important;
 }
-html.theme-beacon .bc-page :is(.maintenance-tracking, .apoio-module) :is(.mt-eyebrow, .apoio-eyebrow, .mt-kpi > svg, .mt-source-fact svg, .mt-visibility-bar svg) {
+html.theme-beacon .bc-page :is(.maintenance-tracking, .apoio-module) :is(.mt-eyebrow, .mt-card-kicker, .apoio-eyebrow, .mt-kpi > svg, .mt-source-fact svg, .mt-visibility-bar svg) {
   color: var(--c1) !important;
 }
 
@@ -1374,7 +1668,16 @@ html.theme-beacon .bc-page :is(.maintenance-tracking, .apoio-module) :is(.mt-kpi
   color: var(--on-brand) !important;
 }
 
-html.theme-beacon .bc-page :is(.maintenance-tracking, .apoio-module) :is(.mt-btn, .mt-visibility-action, .apoio-button, .apoio-details-button, .apoio-sync-button, .apoio-section-switcher button) {
+html.theme-beacon .bc-page :is(.maintenance-tracking, .apoio-module) .mt-view-toggle {
+  background: var(--soft) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 999px !important;
+  padding: 3px !important;
+}
+html.theme-beacon .bc-page :is(.maintenance-tracking, .apoio-module) :is(
+  .mt-btn, .mt-visibility-action, .mt-status-tabs button, .mt-view-toggle button,
+  .apoio-button, .apoio-details-button, .apoio-sync-button, .apoio-section-switcher button
+) {
   background: var(--soft) !important;
   background-image: none !important;
   color: var(--ink) !important;
@@ -1383,17 +1686,58 @@ html.theme-beacon .bc-page :is(.maintenance-tracking, .apoio-module) :is(.mt-btn
   box-shadow: none !important;
   transition: background-color 0.2s var(--ease), transform 0.25s var(--spring) !important;
 }
-html.theme-beacon .bc-page :is(.maintenance-tracking, .apoio-module) :is(.mt-btn:hover, .mt-visibility-action:hover, .apoio-button:hover, .apoio-sync-button:hover, .apoio-section-switcher button:hover) {
+html.theme-beacon .bc-page :is(.maintenance-tracking, .apoio-module) .mt-view-toggle button {
+  background: transparent !important;
+  border-color: transparent !important;
+}
+html.theme-beacon .bc-page :is(.maintenance-tracking, .apoio-module) :is(
+  .mt-btn:hover, .mt-visibility-action:hover, .mt-status-tabs button:hover, .mt-view-toggle button:hover,
+  .apoio-button:hover, .apoio-sync-button:hover, .apoio-section-switcher button:hover
+) {
   background: var(--soft-2) !important;
   transform: translateY(-1px);
 }
-html.theme-beacon .bc-page :is(.maintenance-tracking, .apoio-module) :is(.mt-btn-primary, .mt-status-tabs button[aria-pressed='true'], .mt-status-tabs button.is-active, .apoio-section-switcher button[aria-pressed='true']) {
+html.theme-beacon .bc-page :is(.maintenance-tracking, .apoio-module) :is(
+  .mt-btn-primary, .mt-order-bottom button,
+  .mt-status-tabs button[aria-pressed='true'], .mt-status-tabs button.is-active,
+  .mt-view-toggle button[aria-pressed='true'], .mt-view-toggle button.is-active,
+  .apoio-section-switcher button[aria-pressed='true']
+) {
   background: var(--brand) !important;
+  background-image: var(--brand) !important;
   color: var(--on-brand) !important;
-  border-color: transparent !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  box-shadow: 0 6px 16px -6px color-mix(in oklab, var(--c1) 65%, transparent) !important;
 }
-html.theme-beacon .bc-page :is(.maintenance-tracking, .apoio-module) :is(.mt-btn-primary, .mt-status-tabs button[aria-pressed='true'], .mt-status-tabs button.is-active, .apoio-section-switcher button[aria-pressed='true']) * {
+html.theme-beacon .bc-page :is(.maintenance-tracking, .apoio-module) :is(
+  .mt-btn-primary, .mt-order-bottom button,
+  .mt-status-tabs button[aria-pressed='true'], .mt-status-tabs button.is-active,
+  .mt-view-toggle button[aria-pressed='true'], .mt-view-toggle button.is-active,
+  .apoio-section-switcher button[aria-pressed='true']
+) * {
   color: var(--on-brand) !important;
+}
+
+/* Apoio compact cards & multi-selects */
+html.theme-beacon .bc-page .apoio-module.apoio-reference .apoio-compact-cards :is(
+  .apoio-narrative-section, .apoio-history-note, .apoio-observations, .apoio-timeline-header, .apoio-full-history > summary
+) {
+  background: var(--soft) !important;
+  border-color: var(--line) !important;
+  color: var(--ink) !important;
+}
+html.theme-beacon .bc-page .apoio-module.apoio-reference .apoio-compact-cards .apoio-card-bottom .apoio-details-button {
+  background: var(--brand) !important;
+  border-color: transparent !important;
+  color: var(--on-brand) !important;
+  border-radius: 999px !important;
+}
+html.theme-beacon .bc-page .apoio-module .apoio-multi-select-trigger,
+html.theme-beacon .bc-page .apoio-module .apoio-multi-select-popover {
+  background: var(--card) !important;
+  border-color: var(--line) !important;
+  color: var(--ink) !important;
 }
 
 html.theme-beacon .bc-page :is(.maintenance-tracking, .apoio-module) :is(.mt-order:hover, .apoio-order:hover) {
