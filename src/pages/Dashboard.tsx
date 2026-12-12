@@ -462,15 +462,15 @@ export default function Dashboard({ schedules, allSchedules, stats, loading, err
           </div>
           {pieData.length > 0 ? (
             <ResponsiveContainer width="100%" height={260}>
-              <PieChart margin={{ top: 20, right: 30, bottom: 20, left: 30 }}>
+              <PieChart margin={isGlassyV8 ? { top: 18, right: 48, bottom: 18, left: 48 } : { top: 20, right: 30, bottom: 20, left: 30 }}>
                 <Pie
                   data={pieData}
                   cx="50%"
                   cy="50%"
-                  outerRadius={85}
-                  innerRadius={40}
+                  outerRadius={isGlassyV8 ? 66 : 85}
+                  innerRadius={isGlassyV8 ? 34 : 40}
                   dataKey="value"
-                  labelLine={{ stroke: isDark ? 'rgba(255,255,255,0.2)' : '#ccc', strokeWidth: 1 }}
+                  labelLine={{ stroke: isDark ? 'rgba(255,255,255,0.28)' : '#ccc', strokeWidth: 1 }}
                   label={renderCustomPieLabel}
                   paddingAngle={3}
                   animationBegin={0}

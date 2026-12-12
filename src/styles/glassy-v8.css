@@ -93,13 +93,13 @@ html.theme-glassy-v8 {
   --border-secondary: rgba(255, 255, 255, 0.09) !important;
   --border-accent: rgba(121, 172, 255, 0.46) !important;
 
-  --brand-green: #4f8ff7 !important;
-  --brand-green-hover: #6aa6ff !important;
+  --brand-green: #93c5fd !important;
+  --brand-green-hover: #bfdbfe !important;
   --brand-green-light: #7de9d8 !important;
   --brand-yellow: #ffd27a !important;
   --brand-red: #ff8a8a !important;
   --brand-dark: #25201b !important;
-  --brand-accent: #79acff !important;
+  --brand-accent: #93c5fd !important;
 
   --sidebar-text: #ffffff !important;
   --sidebar-text-muted: rgba(255, 255, 255, 0.74) !important;
@@ -2108,7 +2108,112 @@ html.theme-glassy-v8 .app-shell :is(
   font-variant-numeric: lining-nums tabular-nums;
 }
 
-/* ── 10. Global Frosted Glass Cards, Inputs, Tables & Badges Across ALL Pages */
+/* ── 10. Global Frosted Glass Cards, Thumbnails, Inputs, Tables & Badges ───── */
+/* Prevent src/index.css global header blur/shadow from painting dark/bright strips inside cards */
+html.theme-glassy-v8 .app-shell header:not(.shell-header) {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+
+/* Global frosted dark-glass vehicle thumbnails (replaces bright white squares across all modules) */
+html.theme-glassy-v8 .equipment-thumbnail {
+  --equipment-border: rgba(255, 255, 255, 0.20) !important;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.16), rgba(24, 20, 17, 0.42)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.20) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 6px 14px -8px rgba(0, 0, 0, 0.55) !important;
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+html.theme-glassy-v8 .equipment-thumbnail::after {
+  background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.28), transparent) !important;
+}
+
+html.theme-glassy-v8 .equipment-thumbnail img {
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.42));
+}
+
+html.theme-glassy-v8 .equipment-thumbnail--failed {
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Gestão de Ordens Manutenção — Glassy V8 Iframe Integration Bar */
+html.theme-glassy-v8 .gv8-iframe-shell {
+  gap: 10px;
+}
+
+html.theme-glassy-v8 .gv8-iframe-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 20px;
+  background: var(--gv8-card-bg);
+  box-shadow: var(--gv8-card-shadow);
+  color: #ffffff;
+}
+
+html.theme-glassy-v8 .gv8-iframe-bar__info {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+html.theme-glassy-v8 .gv8-iframe-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gv8-teal);
+  box-shadow: 0 0 0 4px rgba(125, 233, 216, 0.22);
+  flex-shrink: 0;
+}
+
+html.theme-glassy-v8 .gv8-iframe-bar__info strong {
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+html.theme-glassy-v8 .gv8-iframe-bar__info small {
+  font-size: 11.5px;
+  color: var(--gv8-muted);
+}
+
+html.theme-glassy-v8 .gv8-iframe-bar__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+html.theme-glassy-v8 .gv8-iframe-bar__actions .gv8-chip {
+  height: 32px;
+  padding: 0 12px;
+  font-size: 12px;
+  text-decoration: none;
+}
+
+html.theme-glassy-v8 .gv8-iframe-bar__actions .gv8-chip.is-on {
+  background: rgba(121, 172, 255, 0.24);
+  box-shadow: inset 0 0 0 1px rgba(121, 172, 255, 0.48);
+}
+
+html.theme-glassy-v8 .gv8-iframe-frame {
+  border-radius: 22px !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  box-shadow: 0 20px 44px -22px rgba(0, 0, 0, 0.65) !important;
+}
+
+html.theme-glassy-v8 .gv8-iframe-frame.is-dark-adapted {
+  background: #1c1815 !important;
+}
+
 html.theme-glassy-v8 .app-shell .glass-card:not(.apoio-image-preview-row),
 html.theme-glassy-v8 .app-shell .dashboard-kpi,
 html.theme-glassy-v8 .app-shell .verdan-widget-card,
@@ -2407,37 +2512,189 @@ html.theme-glassy-v8 .bi-root :is(
   color: #ffffff !important;
 }
 
+html.theme-glassy-v8 .bi-root .bi-notice,
+html.theme-glassy-v8 .bi-root .bi-notice-warning {
+  background: rgba(255, 210, 122, 0.16) !important;
+  border: 1px solid rgba(255, 210, 122, 0.42) !important;
+  border-radius: 20px !important;
+  color: #fff3d6 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+}
+
+html.theme-glassy-v8 .bi-root .bi-notice strong,
+html.theme-glassy-v8 .bi-root .bi-notice svg {
+  color: #ffe09a !important;
+}
+
+html.theme-glassy-v8 .bi-root .bi-notice p {
+  color: rgba(255, 243, 214, 0.88) !important;
+}
+
+html.theme-glassy-v8 .bi-root .bi-filter-error {
+  background: rgba(255, 138, 138, 0.18) !important;
+  border: 1px solid rgba(255, 138, 138, 0.46) !important;
+  border-radius: 16px !important;
+  color: #ffe3e3 !important;
+}
+
+html.theme-glassy-v8 .bi-root .bi-quality-flag {
+  color: #ffe09a !important;
+}
+
+html.theme-glassy-v8 .bi-root .bi-table-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.28) transparent;
+}
+
+html.theme-glassy-v8 .bi-root .bi-orders-table {
+  min-width: 720px !important;
+}
+
 html.theme-glassy-v8 .bi-root .bi-orders-table th {
-  background: rgba(34, 29, 25, 0.90) !important;
-  color: var(--gv8-faint) !important;
+  background: rgba(34, 29, 25, 0.94) !important;
+  color: rgba(255, 255, 255, 0.78) !important;
   border-bottom: 1px solid var(--gv8-line) !important;
+  padding: 9px 7px !important;
 }
 
 html.theme-glassy-v8 .bi-root .bi-orders-table td {
+  background: transparent !important;
   color: var(--gv8-ink-2) !important;
-  border-bottom-color: rgba(255, 255, 255, 0.07) !important;
+  border-bottom-color: rgba(255, 255, 255, 0.08) !important;
+  padding: 9px 7px !important;
 }
 
-html.theme-glassy-v8 .bi-root .bi-orders-table tbody tr:hover td {
-  background: rgba(255, 255, 255, 0.06) !important;
+html.theme-glassy-v8 .bi-root .bi-orders-table tbody > tr:hover,
+html.theme-glassy-v8 .bi-root .bi-orders-table tbody > tr:hover td,
+html.theme-glassy-v8 .bi-root .bi-expanded-row,
+html.theme-glassy-v8 .bi-root .bi-expanded-row td {
+  background: rgba(255, 255, 255, 0.07) !important;
+}
+
+html.theme-glassy-v8 .bi-root .bi-aged {
+  color: #ffb4b4 !important;
+}
+
+html.theme-glassy-v8 .bi-root .bi-status {
+  border-radius: 999px !important;
+  padding: 4px 9px !important;
+  background: rgba(255, 255, 255, 0.12) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  color: #ffffff !important;
+}
+
+html.theme-glassy-v8 .bi-root .bi-status-programado {
+  background: rgba(79, 143, 247, 0.24) !important;
+  border-color: rgba(121, 172, 255, 0.50) !important;
+  color: #e0edff !important;
+}
+
+html.theme-glassy-v8 .bi-root .bi-status-aguardando {
+  background: rgba(255, 210, 122, 0.20) !important;
+  border-color: rgba(255, 210, 122, 0.46) !important;
+  color: #fff3d6 !important;
+}
+
+html.theme-glassy-v8 .bi-root .bi-status-andamento {
+  background: rgba(185, 164, 255, 0.22) !important;
+  border-color: rgba(185, 164, 255, 0.48) !important;
+  color: #f0ebff !important;
+}
+
+html.theme-glassy-v8 .bi-root .bi-status-encerrado {
+  background: rgba(125, 233, 216, 0.20) !important;
+  border-color: rgba(125, 233, 216, 0.46) !important;
+  color: #dcfff9 !important;
+}
+
+html.theme-glassy-v8 .bi-root .bi-status-outros {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border-color: rgba(255, 255, 255, 0.24) !important;
+  color: rgba(255, 255, 255, 0.88) !important;
 }
 
 html.theme-glassy-v8 .bi-root .bi-full-narrative {
-  background: rgba(20, 17, 14, 0.44) !important;
+  background: rgba(20, 17, 14, 0.56) !important;
   border-color: var(--gv8-line) !important;
   border-radius: 16px !important;
   color: #ffffff !important;
 }
 
 html.theme-glassy-v8 .bi-charts {
-  --bi-green: #4f8ff7 !important;
+  --bi-green: #5ba3ff !important;
   --bi-slate-900: #ffffff !important;
   --bi-slate-700: rgba(255, 255, 255, 0.88) !important;
-  --bi-slate-500: rgba(255, 255, 255, 0.68) !important;
-  --bi-slate-300: rgba(255, 255, 255, 0.15) !important;
-  --bi-slate-200: rgba(255, 255, 255, 0.09) !important;
-  --bi-slate-100: rgba(255, 255, 255, 0.05) !important;
+  --bi-slate-500: rgba(255, 255, 255, 0.72) !important;
+  --bi-slate-300: rgba(255, 255, 255, 0.18) !important;
+  --bi-slate-200: rgba(255, 255, 255, 0.11) !important;
+  --bi-slate-100: rgba(255, 255, 255, 0.06) !important;
   color: #ffffff !important;
+}
+
+html.theme-glassy-v8 .bi-charts .bi-chart-panel-header {
+  background: transparent !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  margin-bottom: 10px;
+}
+
+html.theme-glassy-v8 .bi-charts .bi-axis-tick,
+html.theme-glassy-v8 .bi-charts .recharts-cartesian-axis-tick text {
+  fill: rgba(255, 255, 255, 0.84) !important;
+}
+
+html.theme-glassy-v8 .bi-charts .recharts-cartesian-grid line {
+  stroke: rgba(255, 255, 255, 0.12) !important;
+}
+
+html.theme-glassy-v8 .bi-charts .bi-heatmap-wrap {
+  min-width: 580px !important;
+  gap: 5px !important;
+}
+
+html.theme-glassy-v8 .bi-charts .bi-heatmap-row {
+  grid-template-columns: minmax(168px, 1.85fr) repeat(6, minmax(54px, 1fr)) !important;
+  gap: 5px !important;
+}
+
+html.theme-glassy-v8 .bi-charts .bi-heatmap-row > [role='columnheader'] {
+  color: rgba(255, 255, 255, 0.76) !important;
+}
+
+html.theme-glassy-v8 .bi-charts .bi-heatmap-group-label {
+  display: block !important;
+  line-height: 24px !important;
+  color: rgba(255, 255, 255, 0.90) !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+html.theme-glassy-v8 .bi-charts .bi-heatmap-group-button:hover,
+html.theme-glassy-v8 .bi-charts .bi-heatmap-group-button:focus-visible {
+  background: rgba(121, 172, 255, 0.18) !important;
+  border-color: rgba(121, 172, 255, 0.46) !important;
+  color: #ffffff !important;
+}
+
+html.theme-glassy-v8 .bi-charts .bi-heat-cell {
+  background: color-mix(in srgb, #4f8ff7 calc(var(--heat-intensity) * 86%), rgba(24, 20, 17, 0.84)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  border-radius: 10px !important;
+  color: #ffffff !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45) !important;
+}
+
+html.theme-glassy-v8 .bi-charts .bi-heat-cell.is-zero {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border-color: rgba(255, 255, 255, 0.09) !important;
+  color: rgba(255, 255, 255, 0.46) !important;
+  text-shadow: none !important;
+}
+
+html.theme-glassy-v8 .bi-charts .bi-heat-cell:hover,
+html.theme-glassy-v8 .bi-charts .bi-heat-cell:focus-visible {
+  border-color: #93c5fd !important;
+  box-shadow: 0 0 0 3px rgba(121, 172, 255, 0.26) !important;
 }
 
 /* ── 12. Lavagem & Lubrificação Module (.lavagem-premium & .lub-module) ────── */
@@ -2454,7 +2711,7 @@ html.dark.theme-glassy-v8 .app-shell .lavagem-premium {
   --text-secondary: rgba(255, 255, 255, 0.88) !important;
   --text-tertiary: rgba(255, 255, 255, 0.74) !important;
   --text-muted: rgba(255, 255, 255, 0.72) !important;
-  --brand-green: #4f8ff7 !important;
+  --brand-green: #93c5fd !important;
   --glass-card-bg: rgba(34, 30, 26, 0.68) !important;
   --glass-card-border: rgba(255, 255, 255, 0.16) !important;
   --glass-input-bg: rgba(20, 17, 14, 0.46) !important;
@@ -2467,7 +2724,7 @@ html.dark.theme-glassy-v8 .app-shell .lavagem-premium {
   --lavagem-cream: rgba(255, 255, 255, 0.06) !important;
   --lavagem-green: #ffffff !important;
   --lavagem-green-deep: #ffffff !important;
-  --lavagem-green-medium: #79acff !important;
+  --lavagem-green-medium: #93c5fd !important;
   --lavagem-ink: #ffffff !important;
   --lavagem-muted: rgba(255, 255, 255, 0.72) !important;
   --lavagem-line: rgba(255, 255, 255, 0.13) !important;
@@ -2487,6 +2744,13 @@ html.dark.theme-glassy-v8 .app-shell .lavagem-premium {
   background-image: none !important;
   color: #ffffff !important;
   color-scheme: dark !important;
+}
+
+html.theme-glassy-v8 .app-shell .lavagem-premium,
+html.theme-glassy-v8 .app-shell .lavagem-premium .lavagem-premium-body,
+html.theme-glassy-v8 .app-shell .lavagem-premium .lub-module {
+  min-width: 0;
+  max-width: 100%;
 }
 
 html.theme-glassy-v8 .app-shell .lavagem-premium > .lavagem-premium-ribbons,
@@ -2587,27 +2851,121 @@ html.theme-glassy-v8 .app-shell .lavagem-premium .lavagem-premium-body .lub-tool
   color: #ffffff !important;
 }
 
+/* Seamless Semana date pill inside Programações filter bar */
+html.theme-glassy-v8 .app-shell .lavagem-premium .lub-filter-panel label.glass-input {
+  gap: 8px !important;
+  padding: 5px 12px !important;
+  border-radius: 16px !important;
+  background: rgba(20, 17, 14, 0.46) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  color: rgba(255, 255, 255, 0.84) !important;
+}
+
+html.theme-glassy-v8 .app-shell .lavagem-premium .lub-filter-panel label.glass-input input[type="date"] {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 2px 0 !important;
+  color: #ffffff !important;
+}
+
+/* Dark frosted caption bar for BOTH Tabela and Cartões views (eliminates white bar on Cartões) */
+html.theme-glassy-v8 .app-shell .lavagem-premium .lub-module .lub-table-caption {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.11) !important;
+  padding: 14px 18px !important;
+  color: #ffffff !important;
+}
+
+html.theme-glassy-v8 .app-shell .lavagem-premium .lub-module .lub-table-caption strong {
+  color: #ffffff !important;
+}
+
+html.theme-glassy-v8 .app-shell .lavagem-premium .lub-module .lub-table-caption span {
+  color: var(--gv8-muted) !important;
+}
+
+html.theme-glassy-v8 .app-shell .lavagem-premium .lub-module .lub-table-scroll {
+  overflow-x: auto !important;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.28) transparent;
+}
+
+html.theme-glassy-v8 .app-shell .lavagem-premium .lub-module .lub-table {
+  width: 100% !important;
+  min-width: 720px !important;
+}
+
 html.theme-glassy-v8 .app-shell .lavagem-premium .lub-module .lub-table th,
 html.theme-glassy-v8 .app-shell .lavagem-premium .lub-module .lub-table th button,
 html.theme-glassy-v8 .app-shell .lavagem-premium .lub-module .lub-table thead .lub-actions-cell {
   background: rgba(34, 29, 25, 0.94) !important;
-  color: var(--gv8-muted) !important;
+  color: rgba(255, 255, 255, 0.78) !important;
   border-bottom: 1px solid var(--gv8-line) !important;
+  padding: 11px 10px !important;
 }
 
 html.theme-glassy-v8 .app-shell .lavagem-premium .lub-module .lub-table td {
   background: transparent !important;
   color: var(--gv8-ink-2) !important;
   border-bottom: 1px solid rgba(255, 255, 255, 0.07) !important;
+  padding: 11px 10px !important;
 }
 
 html.theme-glassy-v8 .app-shell .lavagem-premium .lub-module .lub-table tbody tr:hover td {
   background: rgba(255, 255, 255, 0.06) !important;
 }
 
-html.theme-glassy-v8 .app-shell .lavagem-premium .lub-module .lub-table .lub-actions-cell {
-  background: rgba(34, 29, 25, 0.92) !important;
-  border-left: 1px solid rgba(255, 255, 255, 0.10) !important;
+/* Disable overlapping sticky Ações overlay inside curved Glassy V8 center panel so Situação never gets covered */
+html.theme-glassy-v8 .app-shell .lavagem-premium .lub-module .lub-table .lub-actions-cell,
+html.theme-glassy-v8 .app-shell .lavagem-premium .lub-module .lub-table thead .lub-actions-cell,
+html.theme-glassy-v8 .app-shell .lavagem-premium .lub-module .lub-row:hover .lub-actions-cell {
+  position: static !important;
+  right: auto !important;
+  z-index: auto !important;
+  min-width: 88px !important;
+  width: auto !important;
+  box-shadow: none !important;
+  border-left: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+html.theme-glassy-v8 .app-shell .lavagem-premium .lub-module .lub-table tbody .lub-actions-cell {
+  background: transparent !important;
+}
+
+/* Cartões view & Schedule card inner dark smoked sub-surfaces */
+html.theme-glassy-v8 .app-shell .lavagem-premium .lub-module .lub-schedule-cards {
+  background: transparent !important;
+  padding: 14px !important;
+}
+
+html.theme-glassy-v8 .app-shell .lavagem-premium .lub-module .lub-schedule-card-field,
+html.theme-glassy-v8 .app-shell .lavagem-premium .lub-module .lub-schedule-card-observation {
+  background: rgba(20, 17, 14, 0.46) !important;
+  border: 1px solid rgba(255, 255, 255, 0.11) !important;
+  border-radius: 16px !important;
+  color: var(--gv8-ink-2) !important;
+}
+
+html.theme-glassy-v8 .app-shell .lavagem-premium .lub-module .lub-origin {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  color: #ffffff !important;
+}
+
+html.theme-glassy-v8 .app-shell .lavagem-premium .lub-module .lub-origin.is-pcm {
+  background: rgba(79, 143, 247, 0.24) !important;
+  border-color: rgba(121, 172, 255, 0.46) !important;
+  color: #e0edff !important;
+}
+
+html.theme-glassy-v8 .app-shell .lavagem-premium .lub-module .lub-os {
+  color: var(--gv8-teal) !important;
+}
+
+html.theme-glassy-v8 .app-shell .lavagem-premium .lub-module .lub-empty {
+  color: var(--gv8-muted) !important;
 }
 
 html.theme-glassy-v8 .app-shell .lavagem-premium .lub-module .lub-fleet {
@@ -2644,6 +3002,20 @@ html.theme-glassy-v8 .app-shell .lavagem-premium .lub-module .lub-narrative {
   color: #ffffff !important;
 }
 
+/* Quadro (Kanban) smooth scroll & compact column fit inside Glassy V8 */
+html.theme-glassy-v8 .app-shell .lavagem-premium .lub-module .snap-x.overflow-x-auto {
+  max-width: 100%;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding: 2px 2px 12px !important;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.30) rgba(255, 255, 255, 0.06);
+}
+
+html.theme-glassy-v8 .app-shell .lavagem-premium .lub-module .snap-x.overflow-x-auto > .snap-start {
+  width: 224px !important;
+}
+
 html.theme-glassy-v8 .app-shell .lavagem-premium .lavagem-perf-soft-warning {
   background: rgba(255, 210, 122, 0.16) !important;
   border: 1px solid rgba(255, 210, 122, 0.36) !important;
@@ -2657,21 +3029,53 @@ html.theme-glassy-v8 .app-shell .apoio-module,
 html.theme-glassy-v8 .app-shell .apoio-premium,
 html.theme-glassy-v8 .app-shell .apoio-reference,
 html.theme-glassy-v8 .app-shell .apoio-like-reformas {
+  /* Re-override semantic tokens overridden by apoio.css / maintenance-premium.css (#fff / #eee7d3 / #5e6e63) */
+  --bg-primary: rgba(24, 20, 17, 0.62) !important;
+  --bg-secondary: rgba(34, 29, 25, 0.68) !important;
+  --bg-tertiary: rgba(28, 24, 20, 0.62) !important;
+  --bg-card: rgba(30, 26, 22, 0.68) !important;
+  --bg-hover: rgba(255, 255, 255, 0.08) !important;
+  --bg-accent: rgba(79, 143, 247, 0.20) !important;
+  --border-primary: rgba(255, 255, 255, 0.15) !important;
+  --border-secondary: rgba(255, 255, 255, 0.09) !important;
+  --text-primary: #ffffff !important;
+  --text-secondary: rgba(255, 255, 255, 0.88) !important;
+  --text-muted: rgba(255, 255, 255, 0.74) !important;
+  --brand-green: #93c5fd !important;
+  --brand-green-light: #7de9d8 !important;
+
   --mt-bg: transparent !important;
-  --mt-surface: rgba(255, 255, 255, 0.08) !important;
-  --mt-soft: rgba(20, 17, 14, 0.44) !important;
-  --mt-line: rgba(255, 255, 255, 0.13) !important;
+  --mt-ivory: transparent !important;
+  --mt-surface: rgba(30, 26, 22, 0.66) !important;
+  --mt-soft: rgba(20, 17, 14, 0.54) !important;
+  --mt-line: rgba(255, 255, 255, 0.14) !important;
   --mt-ink: #ffffff !important;
-  --mt-muted: rgba(255, 255, 255, 0.74) !important;
-  --mt-green: #7de9d8 !important;
+  --mt-text: #ffffff !important;
+  --mt-muted: rgba(255, 255, 255, 0.76) !important;
+  --mt-green: #93c5fd !important;
+  --mt-green-deep: #3b7ef0 !important;
+  --mt-green-mid: #4f8ff7 !important;
   --mt-green-dark: #4f8ff7 !important;
-  --apoio-surface: rgba(255, 255, 255, 0.08) !important;
-  --apoio-soft: rgba(20, 17, 14, 0.44) !important;
-  --apoio-line: rgba(255, 255, 255, 0.13) !important;
+  --mt-gold: rgba(255, 255, 255, 0.18) !important;
+  --mt-gold-light: rgba(121, 172, 255, 0.28) !important;
+
+  --apoio-ivory: transparent !important;
+  --apoio-surface: rgba(30, 26, 22, 0.66) !important;
+  --apoio-surface-soft: rgba(24, 20, 17, 0.56) !important;
+  --apoio-soft: rgba(20, 17, 14, 0.54) !important;
+  --apoio-line: rgba(255, 255, 255, 0.14) !important;
+  --apoio-border: rgba(255, 255, 255, 0.16) !important;
+  --apoio-border-strong: rgba(121, 172, 255, 0.45) !important;
   --apoio-ink: #ffffff !important;
-  --apoio-muted: rgba(255, 255, 255, 0.74) !important;
-  --apoio-green: #7de9d8 !important;
+  --apoio-text: #ffffff !important;
+  --apoio-heading: #ffffff !important;
+  --apoio-muted: rgba(255, 255, 255, 0.76) !important;
+  --apoio-green: #93c5fd !important;
+  --apoio-medium: #93c5fd !important;
+  --apoio-danger: #ffb4b4 !important;
+
   background: transparent !important;
+  background-image: none !important;
   color: #ffffff !important;
   color-scheme: dark !important;
 }
@@ -2684,35 +3088,312 @@ html.theme-glassy-v8 .app-shell .maintenance-tracking .mt-hero::after {
   display: none !important;
 }
 
+/* Main glass panels & cards across Apoio, Reformas (all 5), Preventivas & Lubrificação Canavieiras */
 html.theme-glassy-v8 .app-shell .maintenance-tracking :is(
   .mt-hero,
   .mt-kpi,
+  .apoio-kpi,
   .mt-toolbar,
   .mt-controls,
   .mt-filters,
   .mt-order,
   .mt-empty,
   .mt-history,
-  .mt-quadrant,
+  .mt-pagination,
+  .mt-method,
+  .mt-closure-summary,
   .mt-table-scroll,
   .apoio-hero,
   .apoio-command-center,
   .apoio-filter-center,
+  .apoio-order-filters,
+  .apoio-recency-panel,
   .apoio-sticky-search,
   .apoio-closed-toggle,
   .apoio-footer,
   .apoio-op-controls,
   .apoio-op-bucket,
   .apoio-op-inspector,
-  .apoio-table-shell
+  .apoio-table-shell,
+  .apoio-group-card,
+  section.p-5
 ),
-html.theme-glassy-v8 .app-shell .apoio-image-reports section[aria-label] {
-  background: var(--gv8-card-bg) !important;
+html.theme-glassy-v8 .app-shell .apoio-image-reports section[aria-label],
+html.theme-glassy-v8 .app-shell .apoio-reference .apoio-orders-panel > .p-4:last-child {
+  background: rgba(28, 24, 20, 0.56) !important;
   background-image: none !important;
-  border: 0 !important;
+  border: 1px solid rgba(255, 255, 255, 0.13) !important;
   border-radius: 26px !important;
   box-shadow: var(--gv8-card-shadow) !important;
   color: #ffffff !important;
+}
+
+/* Order Card Inner Sub-Surfaces (fixes white-on-white quadrants, narratives & observations) */
+html.theme-glassy-v8 .app-shell .maintenance-tracking .mt-order :is(
+  .mt-quadrants,
+  .mt-narrative-section,
+  .mt-observations,
+  .mt-closure-summary
+),
+html.theme-glassy-v8 .app-shell .apoio-module.apoio-reference .apoio-compact-cards :is(
+  .apoio-order-fields > div,
+  .apoio-narrative-section,
+  .apoio-observations
+) {
+  background: rgba(16, 13, 10, 0.56) !important;
+  background-image: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.13) !important;
+  border-radius: 18px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10) !important;
+  color: rgba(255, 255, 255, 0.90) !important;
+}
+
+html.theme-glassy-v8 .app-shell .maintenance-tracking .mt-order .mt-quadrant {
+  background: transparent !important;
+  background-image: none !important;
+  border-color: rgba(255, 255, 255, 0.10) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  color: rgba(255, 255, 255, 0.90) !important;
+}
+
+html.theme-glassy-v8 .app-shell .maintenance-tracking .mt-order .mt-quadrant > svg {
+  color: var(--gv8-blue-hi) !important;
+}
+
+html.theme-glassy-v8 .app-shell .maintenance-tracking .mt-order .mt-quadrant dt {
+  color: rgba(255, 255, 255, 0.66) !important;
+}
+
+html.theme-glassy-v8 .app-shell .maintenance-tracking .mt-order .mt-quadrant dd {
+  color: #ffffff !important;
+}
+
+html.theme-glassy-v8 .app-shell .maintenance-tracking .mt-order .mt-quadrant small {
+  color: rgba(255, 255, 255, 0.72) !important;
+}
+
+html.theme-glassy-v8 .app-shell .maintenance-tracking .mt-order .mt-quadrant--late :is(dd, small, svg) {
+  color: #ffb4b4 !important;
+}
+
+html.theme-glassy-v8 .app-shell .maintenance-tracking .mt-order .mt-narrative {
+  color: rgba(255, 255, 255, 0.92) !important;
+}
+
+html.theme-glassy-v8 .app-shell .maintenance-tracking .mt-order :is(.mt-closure-fact, .mt-closure-fact--detection) {
+  background: rgba(16, 13, 10, 0.48) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+html.theme-glassy-v8 .app-shell .maintenance-tracking .mt-order .mt-closure-fact span {
+  color: var(--gv8-blue-hi) !important;
+}
+
+html.theme-glassy-v8 .app-shell .maintenance-tracking .mt-filter-body {
+  background: rgba(16, 13, 10, 0.44) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.12) !important;
+}
+
+/* Order Card Pills: OS, Status, Days Observed, Ver Detalhes & Source Fact */
+html.theme-glassy-v8 .app-shell .maintenance-tracking .mt-order .mt-os {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(79, 143, 247, 0.22) !important;
+  border: 1px solid rgba(121, 172, 255, 0.44) !important;
+  color: #e0edff !important;
+}
+
+html.theme-glassy-v8 .app-shell .maintenance-tracking .mt-order .mt-status,
+html.theme-glassy-v8 .app-shell .apoio-reference .apoio-status {
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, 0.12) !important;
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+}
+
+html.theme-glassy-v8 .app-shell .maintenance-tracking .mt-order .mt-status--programado,
+html.theme-glassy-v8 .app-shell .apoio-reference .apoio-status-scheduled {
+  background: rgba(79, 143, 247, 0.24) !important;
+  border-color: rgba(121, 172, 255, 0.50) !important;
+  color: #e0edff !important;
+}
+
+html.theme-glassy-v8 .app-shell .maintenance-tracking .mt-order .mt-status--andamento {
+  background: rgba(185, 164, 255, 0.24) !important;
+  border-color: rgba(185, 164, 255, 0.50) !important;
+  color: #f0ebff !important;
+}
+
+html.theme-glassy-v8 .app-shell .maintenance-tracking .mt-order .mt-status--outros {
+  background: rgba(255, 210, 122, 0.20) !important;
+  border-color: rgba(255, 210, 122, 0.46) !important;
+  color: #fff3d6 !important;
+}
+
+html.theme-glassy-v8 .app-shell .maintenance-tracking .mt-order .mt-status--encerrado,
+html.theme-glassy-v8 .app-shell .maintenance-tracking .mt-order--closed .mt-status--encerrado,
+html.theme-glassy-v8 .app-shell .apoio-reference .apoio-status-closed,
+html.theme-glassy-v8 .app-shell .apoio-reference .apoio-closed-seal {
+  background: rgba(125, 233, 216, 0.22) !important;
+  border-color: rgba(125, 233, 216, 0.48) !important;
+  color: #dcfff9 !important;
+}
+
+html.theme-glassy-v8 .app-shell .maintenance-tracking .mt-order .mt-days,
+html.theme-glassy-v8 .app-shell .apoio-reference .apoio-days {
+  background: rgba(79, 143, 247, 0.24) !important;
+  border: 1px solid rgba(121, 172, 255, 0.48) !important;
+  border-radius: 999px !important;
+  color: #e0edff !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.20) !important;
+}
+
+html.theme-glassy-v8 .app-shell .maintenance-tracking .mt-order .mt-days :is(strong, small) {
+  color: #ffffff !important;
+}
+
+html.theme-glassy-v8 .app-shell .maintenance-tracking .mt-order .mt-days.mt-days--late,
+html.theme-glassy-v8 .app-shell .apoio-reference .apoio-days.apoio-age-critical {
+  background: rgba(255, 110, 120, 0.26) !important;
+  border: 1px solid rgba(255, 138, 138, 0.56) !important;
+  color: #ffe4e6 !important;
+}
+
+html.theme-glassy-v8 .app-shell .maintenance-tracking .mt-order .mt-days.mt-days--late :is(strong, small) {
+  color: #ffffff !important;
+}
+
+html.theme-glassy-v8 .app-shell .maintenance-tracking .mt-order .mt-source-fact {
+  color: rgba(255, 255, 255, 0.74) !important;
+}
+
+html.theme-glassy-v8 .app-shell .maintenance-tracking .mt-order .mt-full-history > summary,
+html.theme-glassy-v8 .app-shell .maintenance-tracking .mt-order .mt-order-bottom button,
+html.theme-glassy-v8 .app-shell .maintenance-tracking .apoio-orders-table .apoio-table-details-button,
+html.theme-glassy-v8 .app-shell .maintenance-tracking .apoio-group-card__edit {
+  background: var(--gv8-fill-2) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  border-radius: 999px !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+}
+
+html.theme-glassy-v8 .app-shell .maintenance-tracking .mt-order .mt-full-history > summary:hover,
+html.theme-glassy-v8 .app-shell .maintenance-tracking .mt-order .mt-order-bottom button:hover,
+html.theme-glassy-v8 .app-shell .maintenance-tracking .apoio-group-card__edit:hover {
+  background: var(--gv8-fill-3) !important;
+}
+
+/* Smoked Amber Alerts & Info Notices (replaces bright cream banners with white text) */
+html.theme-glassy-v8 .app-shell .maintenance-tracking :is(.mt-alert, .apoio-stale) {
+  background: rgba(255, 210, 122, 0.16) !important;
+  border: 1px solid rgba(255, 210, 122, 0.44) !important;
+  border-left: 4px solid #ffd27a !important;
+  border-radius: 20px !important;
+  color: #fff3d6 !important;
+  box-shadow: var(--gv8-card-shadow) !important;
+}
+
+html.theme-glassy-v8 .app-shell .maintenance-tracking :is(.mt-alert strong, .mt-alert svg, .apoio-stale strong) {
+  color: #ffe09a !important;
+}
+
+html.theme-glassy-v8 .app-shell .maintenance-tracking :is(.mt-alert p, .apoio-stale p) {
+  color: rgba(255, 243, 214, 0.90) !important;
+}
+
+html.theme-glassy-v8 .app-shell .maintenance-tracking :is(.mt-notice, .apoio-notice, .apoio-recency-summary) {
+  background: rgba(79, 143, 247, 0.18) !important;
+  border: 1px solid rgba(121, 172, 255, 0.42) !important;
+  border-radius: 18px !important;
+  color: #e0edff !important;
+}
+
+html.theme-glassy-v8 .app-shell .maintenance-tracking .mt-history-summary {
+  background: rgba(20, 17, 14, 0.40) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 14px !important;
+  padding: 9px 14px !important;
+  color: rgba(255, 255, 255, 0.84) !important;
+}
+
+/* Pagination Bar (replaces cream bar with white text) */
+html.theme-glassy-v8 .app-shell .maintenance-tracking .mt-pagination {
+  padding: 12px 16px !important;
+  color: rgba(255, 255, 255, 0.88) !important;
+}
+
+html.theme-glassy-v8 .app-shell .maintenance-tracking .mt-pagination :is(span, strong) {
+  color: #ffffff !important;
+}
+
+/* Cadastros Tab: Grupos Apoio & Frotas sob nosso controle table */
+html.theme-glassy-v8 .app-shell .maintenance-tracking section.p-5 table {
+  color: #ffffff !important;
+}
+
+html.theme-glassy-v8 .app-shell .maintenance-tracking section.p-5 table thead th {
+  color: rgba(255, 255, 255, 0.72) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
+}
+
+html.theme-glassy-v8 .app-shell .maintenance-tracking section.p-5 table tbody tr {
+  border-top-color: rgba(255, 255, 255, 0.10) !important;
+  transition: background-color 0.2s ease;
+}
+
+html.theme-glassy-v8 .app-shell .maintenance-tracking section.p-5 table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.06) !important;
+}
+
+html.theme-glassy-v8 .app-shell .maintenance-tracking section.p-5 table tbody td {
+  color: rgba(255, 255, 255, 0.90) !important;
+}
+
+html.theme-glassy-v8 .app-shell .maintenance-tracking section.p-5 table tbody td button {
+  color: #ffffff !important;
+}
+
+html.theme-glassy-v8 .app-shell .maintenance-tracking .apoio-group-card {
+  background: rgba(255, 255, 255, 0.07) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 18px !important;
+}
+
+html.theme-glassy-v8 .app-shell .maintenance-tracking button[style*="--brand-green"] {
+  background: linear-gradient(180deg, #6aa6ff, #3b7ef0) !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 10px 24px -10px rgba(59, 126, 240, 0.85) !important;
+}
+
+html.theme-glassy-v8 .app-shell .maintenance-tracking button[style*="--brand-green"] * {
+  color: #ffffff !important;
+}
+
+/* Toolbar & sort select proportions (prevents full-width lone Excel button & clipped select text) */
+html.theme-glassy-v8 .app-shell .maintenance-tracking .mt-toolbar-actions {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+html.theme-glassy-v8 .app-shell .maintenance-tracking .mt-toolbar-actions > button {
+  flex: 0 1 auto !important;
+}
+
+html.theme-glassy-v8 .app-shell .maintenance-tracking .mt-sort select {
+  min-width: 178px !important;
 }
 
 html.theme-glassy-v8 .app-shell .maintenance-tracking .apoio-direct-search-control {
@@ -2810,15 +3491,15 @@ html.theme-glassy-v8 .app-shell .maintenance-tracking .mt-source-tag {
 }
 
 html.theme-glassy-v8 .app-shell .maintenance-tracking .mt-source-line {
-  background: rgba(24, 20, 17, 0.36) !important;
-  border: 1px solid rgba(255, 255, 255, 0.10) !important;
+  background: rgba(24, 20, 17, 0.42) !important;
+  border: 1px solid rgba(255, 255, 255, 0.11) !important;
   border-radius: 18px !important;
   color: var(--gv8-muted) !important;
 }
 
 html.theme-glassy-v8 .app-shell .maintenance-tracking .mt-visibility-bar {
-  background: var(--gv8-card-bg) !important;
-  border: 0 !important;
+  background: rgba(28, 24, 20, 0.56) !important;
+  border: 1px solid rgba(255, 255, 255, 0.13) !important;
   border-radius: 20px !important;
   box-shadow: var(--gv8-card-shadow) !important;
   color: #ffffff !important;
@@ -2934,6 +3615,24 @@ html.theme-glassy-v8 .app-shell .apoio-module .apoio-group-fleet-picker {
   color: #ffffff !important;
 }
 
+html.theme-glassy-v8 .app-shell .apoio-image-reports .apoio-image-preview {
+  background: rgba(16, 13, 10, 0.52) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 18px !important;
+}
+
+html.theme-glassy-v8 .app-shell .apoio-image-reports .apoio-image-preview-row {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 14px !important;
+  color: #ffffff !important;
+}
+
+html.theme-glassy-v8 .app-shell .apoio-image-reports .apoio-image-preview-row.is-unmarked {
+  opacity: 0.52 !important;
+  background: rgba(255, 255, 255, 0.03) !important;
+}
+
 html.theme-glassy-v8 .app-shell .apoio-op-item.is-selected {
   background: rgba(79, 143, 247, 0.20) !important;
 }
@@ -2951,7 +3650,7 @@ html.theme-glassy-v8 .tv-monitor {
   color: #ffffff !important;
 }
 
-html.theme-glassy-v8 .tv-monitor :is(.tv-summary, .tv-order),
+html.theme-glassy-v8 .tv-monitor :is(.tv-summary, .tv-order, .tv-board-tabs),
 html.theme-glassy-v8 .tv-dialog,
 html.theme-glassy-v8 .app-shell .equipment-image-manager :is(
   .equipment-image-manager__header,
@@ -2959,11 +3658,52 @@ html.theme-glassy-v8 .app-shell .equipment-image-manager :is(
   .equipment-image-manager__form,
   .equipment-image-manager__login
 ) {
-  background: var(--gv8-card-bg) !important;
-  border: 0 !important;
+  background: rgba(28, 24, 20, 0.58) !important;
+  border: 1px solid rgba(255, 255, 255, 0.13) !important;
   border-radius: 26px !important;
   box-shadow: var(--gv8-card-shadow) !important;
   color: #ffffff !important;
+}
+
+/* Fix squished Modo TV equipment identity column (gives generous width to equipment name + OS) */
+html.theme-glassy-v8 .tv-monitor .tv-equipment {
+  grid-template-columns: minmax(74px, auto) minmax(0, 1fr) !important;
+  gap: 10px !important;
+  align-items: center !important;
+}
+
+html.theme-glassy-v8 .tv-monitor .tv-equipment > div:first-child strong {
+  font-size: clamp(22px, 2vw, 32px) !important;
+}
+
+html.theme-glassy-v8 .tv-monitor .tv-equipment-name {
+  padding-left: 10px !important;
+  border-left-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+html.theme-glassy-v8 .tv-monitor .tv-equipment-identity {
+  gap: 9px !important;
+  align-items: center !important;
+}
+
+html.theme-glassy-v8 .tv-monitor .tv-equipment-name .tv-equipment-identity .equipment-thumbnail {
+  width: 62px !important;
+  height: 44px !important;
+  max-width: 62px !important;
+  padding: 3px 4px !important;
+  border-radius: 10px !important;
+}
+
+html.theme-glassy-v8 .tv-monitor .tv-equipment-name h3 {
+  font-size: 13.5px !important;
+  line-height: 1.25 !important;
+  overflow-wrap: break-word !important;
+  word-break: normal !important;
+}
+
+html.theme-glassy-v8 .tv-monitor .tv-equipment-name .tv-equipment-identity > :last-child > span {
+  color: var(--gv8-teal) !important;
+  overflow-wrap: break-word !important;
 }
 
 html.theme-glassy-v8 .app-shell .equipment-image-manager {
@@ -2972,8 +3712,27 @@ html.theme-glassy-v8 .app-shell .equipment-image-manager {
   --eim-line: rgba(255, 255, 255, 0.14) !important;
   --eim-panel: rgba(255, 255, 255, 0.08) !important;
   --eim-soft: rgba(255, 255, 255, 0.08) !important;
-  --eim-green: #79acff !important;
+  --eim-green: #93c5fd !important;
   --eim-green-dark: #ffffff !important;
+  color: #ffffff !important;
+}
+
+html.theme-glassy-v8 .app-shell .equipment-image-manager .equipment-image-manager__checker {
+  background-color: rgba(20, 17, 14, 0.72) !important;
+  background-image:
+    linear-gradient(45deg, rgba(255, 255, 255, 0.06) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(255, 255, 255, 0.06) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(255, 255, 255, 0.06) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(255, 255, 255, 0.06) 75%) !important;
+}
+
+html.theme-glassy-v8 .app-shell .equipment-image-manager .equipment-image-manager__preview-caption {
+  background: rgba(20, 17, 14, 0.82) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.12) !important;
+  color: #ffffff !important;
+}
+
+html.theme-glassy-v8 .app-shell .equipment-image-manager .equipment-image-manager__preview-caption :is(span, small, strong) {
   color: #ffffff !important;
 }
 
