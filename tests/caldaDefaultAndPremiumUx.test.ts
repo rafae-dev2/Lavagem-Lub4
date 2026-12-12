@@ -65,20 +65,21 @@ function makeTrackingRow(overrides: Partial<TrackingRow> = {}): TrackingRow {
   };
 }
 
-test("Calda App Glass is configured as the default theme across ThemeContext and index.html", () => {
+test("Glassy Dashboard V8 is configured as the default theme across ThemeContext and index.html while preserving Calda", () => {
   const themeCtx = fs.readFileSync(path.join(ROOT, "src/contexts/ThemeContext.tsx"), "utf8");
   const indexHtml = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
   const layoutTsx = fs.readFileSync(path.join(ROOT, "src/components/Layout.tsx"), "utf8");
 
-  assert.match(themeCtx, /const DEFAULT_THEME: Theme = 'calda';/);
-  assert.match(themeCtx, /const THEME_DEFAULT_VERSION = 'calda-v10\.30';/);
+  assert.match(themeCtx, /const DEFAULT_THEME: Theme = 'glassy-v8';/);
+  assert.match(themeCtx, /const THEME_DEFAULT_VERSION = 'glassy-v8-v10\.31';/);
+  assert.match(themeCtx, /key:\s*'calda'/);
   assert.match(themeCtx, /DEFAULT_THEME_INFO/);
 
-  assert.match(indexHtml, /<html lang="pt-BR" class="dark theme-calda">/);
-  assert.match(indexHtml, /<meta name="theme-color" content="#2a2c2f" \/>/);
-  assert.match(indexHtml, /v === 'calda-v10\.30'.*:\s*'calda'/);
+  assert.match(indexHtml, /<html lang="pt-BR" class="dark theme-glassy-v8">/);
+  assert.match(indexHtml, /<meta name="theme-color" content="#36302a" \/>/);
+  assert.match(indexHtml, /v === 'glassy-v8-v10\.31'.*:\s*'glassy-v8'/);
 
-  assert.match(layoutTsx, /t\.key === "calda"[\s\S]*?Padrão/);
+  assert.match(layoutTsx, /t\.key === "glassy-v8"[\s\S]*?Padrão/);
 });
 
 test("quickCommandPalette normalizes accents, scores module queries, and filters quick actions", () => {

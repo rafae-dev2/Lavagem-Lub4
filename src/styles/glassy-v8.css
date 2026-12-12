@@ -1,0 +1,3383 @@
+/* ============================================================================
+ * GLASSY DASHBOARD V8 — Spatial visionOS Curved Glass Theme
+ * Faithful recreation of Glassy Dashboard V8 tailored for Branco Peres Agro:
+ *   - Full-bleed ultra-realistic sugar & ethanol mill + heavy workshop backdrop
+ *     (Scania trucks inside service bays, industrial wash bay, tire shop,
+ *     sugarcane harvesters, New Holland T8 dual-wheel tractors)
+ *   - 3D curved spatial panels (rotateY ±16deg, perspective 1700px, pointer
+ *     head-tracking, live draggable visionOS grabber bar, recenter toasts)
+ *   - Warm frosted taupe glass (rgb 54 48 42 / 0.30, blur 34px saturate 1.7)
+ *     with specular visionOS inner rims and royal-blue caustic liquid widget
+ *   - Editorial Fraunces serif display & KPI numerals + crisp Inter/SF Pro UI
+ *   - Full boot choreography & spring-physics menu-to-menu transitions
+ * Strictly scoped under html.theme-glassy-v8 so all other themes and report
+ * print/export canvases outside .app-shell remain completely untouched.
+ * ============================================================================ */
+
+html.theme-glassy-v8 {
+  /* Core Glassy V8 typography */
+  --gv8-font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Segoe UI', Roboto, sans-serif;
+  --gv8-serif: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --gv8-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Core Glassy V8 inks & fills (WCAG AA compliant over warm smoked glass) */
+  --gv8-ink: #ffffff;
+  --gv8-ink-2: rgba(255, 255, 255, 0.90);
+  --gv8-muted: rgba(255, 255, 255, 0.74);
+  --gv8-faint: rgba(255, 255, 255, 0.52);
+  --gv8-line: rgba(255, 255, 255, 0.13);
+  --gv8-fill: rgba(255, 255, 255, 0.08);
+  --gv8-fill-2: rgba(255, 255, 255, 0.14);
+  --gv8-fill-3: rgba(255, 255, 255, 0.22);
+
+  /* Signature Glassy V8 data & accent palette */
+  --gv8-teal: #7de9d8;
+  --gv8-blue: #4f8ff7;
+  --gv8-blue-hi: #79acff;
+  --gv8-sky: #b3d0fa;
+  --gv8-violet: #b9a4ff;
+  --gv8-amber: #ffd27a;
+  --gv8-red: #ff8a8a;
+  --gv8-green: #79e6a8;
+  --gv8-hatch: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.5) 0 1.3px,
+    transparent 1.3px 5.5px
+  );
+
+  /* Live adjustable spatial & glass parameters */
+  --gv8-tint: 0.3;
+  --gv8-glass-rgb: 54 48 42;
+  --gv8-glass-deep: 40 35 30;
+  --gv8-frost: 34px;
+  --gv8-glass-filter: blur(var(--gv8-frost)) saturate(1.7) brightness(0.84);
+  --gv8-rim:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.5),
+    inset 1px 0 0.5px rgba(255, 255, 255, 0.2),
+    inset -1px 0 0.5px rgba(255, 255, 255, 0.1),
+    inset 0 -1px 0.5px rgba(255, 255, 255, 0.1);
+  --gv8-drop: 0 40px 90px -40px rgba(4, 10, 20, 0.55);
+  --gv8-card-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.055));
+  --gv8-card-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.07),
+    0 18px 40px -30px rgba(0, 0, 0, 0.52);
+
+  /* Easing & spatial defaults */
+  --gv8-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --gv8-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --gv8-curve: 16deg;
+  --gv8-depth: 1700px;
+
+  /* Semantic tokens consumed by Tailwind & existing app modules (WCAG AA checked) */
+  --font-display: var(--gv8-serif);
+  --font-family: var(--gv8-font);
+  --font-sans: var(--gv8-font);
+  --font-mono: var(--gv8-mono);
+
+  --bg-primary: #2d2722 !important;
+  --bg-secondary: rgba(48, 42, 37, 0.86) !important;
+  --bg-tertiary: rgba(34, 29, 25, 0.72) !important;
+  --bg-card: rgba(34, 30, 26, 0.76) !important;
+  --bg-sidebar: rgba(40, 35, 30, 0.52) !important;
+  --bg-hover: rgba(255, 255, 255, 0.10) !important;
+  --bg-accent: rgba(79, 143, 247, 0.22) !important;
+
+  --text-primary: #ffffff !important;
+  --text-secondary: #f2f4f8 !important;
+  --text-tertiary: #e2e6ee !important;
+  --text-muted: #d6dce6 !important;
+  --text-inverse: #15181e !important;
+
+  --border-primary: rgba(255, 255, 255, 0.16) !important;
+  --border-secondary: rgba(255, 255, 255, 0.09) !important;
+  --border-accent: rgba(121, 172, 255, 0.46) !important;
+
+  --brand-green: #4f8ff7 !important;
+  --brand-green-hover: #6aa6ff !important;
+  --brand-green-light: #7de9d8 !important;
+  --brand-yellow: #ffd27a !important;
+  --brand-red: #ff8a8a !important;
+  --brand-dark: #25201b !important;
+  --brand-accent: #79acff !important;
+
+  --sidebar-text: #ffffff !important;
+  --sidebar-text-muted: rgba(255, 255, 255, 0.74) !important;
+  --sidebar-active-bg: rgba(255, 255, 255, 0.16) !important;
+  --sidebar-hover-bg: rgba(255, 255, 255, 0.07) !important;
+  --sidebar-border: rgba(255, 255, 255, 0.13) !important;
+  --sidebar-logo-ring: #7de9d8 !important;
+
+  --status-atrasado-bg: rgba(255, 138, 138, 0.20) !important;
+  --status-atrasado-text: #ffe4e4 !important;
+  --status-atrasado-border: rgba(255, 138, 138, 0.46) !important;
+  --status-pendente-bg: rgba(255, 210, 122, 0.20) !important;
+  --status-pendente-text: #fff3d6 !important;
+  --status-pendente-border: rgba(255, 210, 122, 0.46) !important;
+  --status-programado-bg: rgba(79, 143, 247, 0.24) !important;
+  --status-programado-text: #e0edff !important;
+  --status-programado-border: rgba(121, 172, 255, 0.48) !important;
+  --status-encerrado-bg: rgba(125, 233, 216, 0.20) !important;
+  --status-encerrado-text: #dcfff9 !important;
+  --status-encerrado-border: rgba(125, 233, 216, 0.46) !important;
+  --status-andamento-bg: rgba(185, 164, 255, 0.22) !important;
+  --status-andamento-text: #f0ebff !important;
+  --status-andamento-border: rgba(185, 164, 255, 0.48) !important;
+
+  --glass-card-bg: rgba(34, 30, 26, 0.68) !important;
+  --glass-card-border: rgba(255, 255, 255, 0.16) !important;
+  --glass-card-shadow: var(--gv8-card-shadow) !important;
+  --glass-blur: 34px;
+  --glass-input-bg: rgba(22, 19, 16, 0.54) !important;
+  --glass-input-border: rgba(255, 255, 255, 0.16) !important;
+  --glass-button-bg: rgba(255, 255, 255, 0.11) !important;
+  --glass-button-border: rgba(255, 255, 255, 0.18) !important;
+  --glass-button-hover-bg: rgba(255, 255, 255, 0.19) !important;
+  --glass-button-hover-color: #ffffff !important;
+  --shell-header-bg: transparent !important;
+  --shell-header-border: transparent !important;
+  --shell-header-text: #ffffff !important;
+
+  --scrollbar-track: transparent !important;
+  --scrollbar-thumb: rgba(255, 255, 255, 0.25) !important;
+  --scrollbar-thumb-hover: rgba(255, 255, 255, 0.42) !important;
+  --wm-halo-opacity: 0;
+
+  color-scheme: dark;
+  font-family: var(--gv8-font);
+}
+
+html.theme-glassy-v8 body {
+  margin: 0;
+  background: #2b241e !important;
+  color: var(--gv8-ink) !important;
+  font-family: var(--gv8-font) !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+html.theme-glassy-v8 ::selection {
+  background: rgba(121, 172, 255, 0.45);
+  color: #ffffff;
+}
+
+/* Preserve full original colors on company logo everywhere */
+html.theme-glassy-v8 img[src*="logo.png"] {
+  filter: none !important;
+  mix-blend-mode: normal !important;
+}
+
+/* Keep ambient watermark hidden so the ultra-realistic sugar mill backdrop shines cleanly */
+html.theme-glassy-v8 .verdan-watermark-stage {
+  display: none !important;
+}
+
+/* ── 1. Background Environment (.gv8-env) ──────────────────────────────────── */
+html.theme-glassy-v8 .gv8-env {
+  position: fixed;
+  inset: -40px;
+  z-index: 0;
+  pointer-events: none;
+  animation: gv8EnvIn 1.8s var(--gv8-ease) backwards;
+}
+
+html.theme-glassy-v8 .gv8-env-photo {
+  position: absolute;
+  inset: 0;
+  background: url('/glassy-v8-usina-bg.jpg') center / cover no-repeat;
+  transform: scale(1.01);
+}
+
+html.theme-glassy-v8 .gv8-env-veil {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(120% 80% at 50% 45%, transparent 52%, rgba(24, 16, 8, 0.36)),
+    linear-gradient(180deg, rgba(30, 22, 14, 0.10), rgba(30, 22, 14, 0.28));
+}
+
+/* ── 2. Spatial 3D Stage & Grid (.gv8-stage & .gv8-space) ──────────────────── */
+html.theme-glassy-v8 .app-shell.gv8-stage {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: transparent !important;
+}
+
+html.theme-glassy-v8 .app-shell.gv8-stage::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: radial-gradient(70% 60% at 50% 50%, rgba(24, 16, 8, 0.22), rgba(24, 16, 8, 0.48));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s var(--gv8-ease);
+}
+
+html.theme-glassy-v8 .app-shell.gv8-stage.gv8-sheet-open::after {
+  opacity: 1;
+}
+
+html.theme-glassy-v8 .gv8-space {
+  --gv8-side-w: 236px;
+  --gv8-right-w: 320px;
+  --gv8-gap-r: 20px;
+  --gv8-r: 40px;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1840px;
+  height: 100dvh;
+  max-height: 100dvh;
+  padding: clamp(12px, 1.8vh, 22px) clamp(20px, 3.2vw, 72px) 10px;
+  display: grid;
+  grid-template-columns: var(--gv8-side-w) minmax(0, 1fr) var(--gv8-right-w);
+  grid-template-rows: minmax(0, 1fr) 26px;
+  grid-template-areas:
+    'side main right'
+    '. grab .';
+  row-gap: 10px;
+  perspective: var(--gv8-depth);
+  perspective-origin: 50% 42%;
+  overflow: hidden;
+  transition: grid-template-columns 0.8s var(--gv8-ease);
+}
+
+html.theme-glassy-v8 .gv8-space.no-right {
+  --gv8-right-w: 0px;
+}
+
+html.theme-glassy-v8 .gv8-space > * {
+  min-height: 0;
+  transition: transform 0.8s var(--gv8-ease), translate 0.7s var(--gv8-ease);
+}
+
+html.theme-glassy-v8 .gv8-bending .gv8-space > * {
+  transition: none !important;
+}
+
+html.theme-glassy-v8 .gv8-sheet-open .gv8-space > :not(.gv8-grabber) {
+  translate: 0 0 -90px;
+}
+
+/* Shared visionOS glass window shell */
+html.theme-glassy-v8 .gv8-win {
+  position: relative;
+  isolation: isolate;
+  border-radius: var(--gv8-r);
+  color: var(--gv8-ink);
+}
+
+html.theme-glassy-v8 .gv8-win::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.02) 38%, rgba(255, 255, 255, 0) 70%),
+    rgb(var(--gv8-glass-rgb) / var(--gv8-tint));
+  backdrop-filter: var(--gv8-glass-filter);
+  -webkit-backdrop-filter: var(--gv8-glass-filter);
+  box-shadow: var(--gv8-rim), var(--gv8-drop);
+  pointer-events: none;
+  animation: gv8Fade 1s var(--gv8-ease) var(--gd, 0.15s) backwards;
+  transition: opacity 0.5s var(--gv8-ease), border-radius 0.6s var(--gv8-ease);
+}
+
+/* Pointer Spotlight (.gv8-hl) */
+html.theme-glassy-v8 .gv8-hl {
+  position: relative;
+  overflow: hidden;
+}
+
+html.theme-glassy-v8 .gv8-hl::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 255, 255, 0.14),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.4s;
+  z-index: 0;
+}
+
+html.theme-glassy-v8 .gv8-hl.lit::after {
+  opacity: 1;
+}
+
+/* Floating glass tooltips ([data-tip]) */
+html.theme-glassy-v8 [data-tip]::after {
+  content: attr(data-tip);
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  translate: -50% -4px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: rgba(30, 26, 22, 0.86);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s, translate 0.3s var(--gv8-ease);
+  z-index: 20;
+}
+
+html.theme-glassy-v8 [data-tip]:hover::after {
+  opacity: 1;
+  translate: -50% 0;
+  transition-delay: 0.32s;
+}
+
+/* ── 3. Left Curved Glass Sidebar (.shell-sidebar.gv8-side) ────────────────── */
+html.theme-glassy-v8 .app-shell .shell-sidebar.gv8-side {
+  grid-area: side;
+  justify-self: end;
+  z-index: 2;
+  position: relative;
+  flex: none;
+  width: var(--gv8-side-w) !important;
+  min-width: var(--gv8-side-w) !important;
+  height: 100%;
+  max-height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  border-radius: var(--gv8-r) 0 0 var(--gv8-r);
+  overflow: visible;
+  --gd: 0.25s;
+  transform-origin: 100% 50%;
+  transform: rotateY(var(--gv8-curve));
+  animation: gv8SideIn 1.3s var(--gv8-ease) 0.1s backwards;
+}
+
+html.theme-glassy-v8 .app-shell .shell-sidebar.gv8-side::before {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0) 45%),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05), transparent 30%),
+    rgb(var(--gv8-glass-deep) / calc(var(--gv8-tint) + 0.12));
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.5),
+    inset 1px 0 0.5px rgba(255, 255, 255, 0.24),
+    inset 0 -1px 0.5px rgba(255, 255, 255, 0.1),
+    var(--gv8-drop);
+}
+
+/* Neutralize legacy hover-expand rail inside Glassy V8 so sidebar is permanently crisp & full-width */
+html.theme-glassy-v8 .app-shell .shell-sidebar.gv8-side .shell-sidebar__panel,
+html.theme-glassy-v8 .app-shell .shell-sidebar.gv8-side .shell-sidebar__panel:hover,
+html.theme-glassy-v8 .app-shell .shell-sidebar.gv8-side .shell-sidebar__panel:focus-within {
+  position: relative !important;
+  inset: auto !important;
+  width: 100% !important;
+  min-width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  display: flex;
+  flex-direction: column;
+  padding: 18px 12px 12px !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: inherit !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  overflow: hidden !important;
+}
+
+/* Circular Company Logo header (.gv8-ws) */
+html.theme-glassy-v8 .app-shell .shell-sidebar__brand.gv8-ws {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 12px !important;
+  min-height: auto !important;
+  padding: 0 6px 12px !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09) !important;
+  margin-bottom: 6px;
+  animation: gv8Rise 0.8s var(--gv8-ease) 0.5s backwards;
+}
+
+html.theme-glassy-v8 .app-shell .shell-sidebar__logo {
+  width: 48px !important;
+  height: 48px !important;
+  flex: 0 0 48px !important;
+  border-radius: 50% !important;
+  object-fit: cover !important;
+  padding: 2px !important;
+  background: radial-gradient(circle at 30% 25%, #ffffff 0%, #f3efe6 100%) !important;
+  border: 0 !important;
+  box-shadow:
+    0 0 0 2px rgba(255, 255, 255, 0.42),
+    0 6px 18px -4px rgba(0, 0, 0, 0.55) !important;
+  transition: transform 0.4s var(--gv8-spring);
+}
+
+html.theme-glassy-v8 .app-shell .shell-sidebar__brand.gv8-ws:hover .shell-sidebar__logo {
+  transform: scale(1.06);
+}
+
+html.theme-glassy-v8 .app-shell .shell-sidebar__brand-copy,
+html.theme-glassy-v8 .app-shell .shell-nav-label,
+html.theme-glassy-v8 .app-shell .shell-nav-section__label,
+html.theme-glassy-v8 .app-shell .shell-nav-item__label,
+html.theme-glassy-v8 .app-shell .shell-sidebar__status-label,
+html.theme-glassy-v8 .app-shell .shell-sidebar__status-detail,
+html.theme-glassy-v8 .app-shell .shell-sidebar__last-sync,
+html.theme-glassy-v8 .app-shell .shell-sidebar__version {
+  max-width: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+  overflow: visible !important;
+}
+
+html.theme-glassy-v8 .app-shell .shell-sidebar__brand-name {
+  color: #ffffff !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  letter-spacing: -0.2px !important;
+}
+
+html.theme-glassy-v8 .app-shell .shell-sidebar__brand-subtitle {
+  color: var(--gv8-muted) !important;
+  font-size: 12px !important;
+  margin-top: 2px !important;
+}
+
+html.theme-glassy-v8 .app-shell .shell-sidebar__close {
+  display: none !important;
+}
+
+/* Sidebar Scrollable Nav + Spring Sliding Frosted Pill Indicator */
+html.theme-glassy-v8 .app-shell .shell-sidebar__nav.gv8-nav {
+  position: relative !important;
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  padding: 2px 2px 10px !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.20) transparent;
+}
+
+html.theme-glassy-v8 .app-shell .shell-sidebar__nav.gv8-nav::-webkit-scrollbar {
+  width: 4px;
+}
+
+html.theme-glassy-v8 .app-shell .shell-sidebar__nav.gv8-nav::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+}
+
+/* Exact Glassy V8 sliding spring glass indicator */
+html.theme-glassy-v8 .gv8-nav-ind {
+  position: absolute;
+  top: 0;
+  left: 2px;
+  right: 2px;
+  z-index: 0;
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.17);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    0 8px 20px -12px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+  transition:
+    transform 0.55s var(--gv8-spring),
+    height 0.35s var(--gv8-ease),
+    opacity 0.3s ease;
+  animation: gv8Fade 0.6s var(--gv8-ease) 0.9s backwards;
+}
+
+/* Sleek minimalist section headings inside V8 sidebar */
+html.theme-glassy-v8 .app-shell .shell-nav-section {
+  position: relative;
+  z-index: 1;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  width: auto !important;
+  min-height: 0 !important;
+  margin: 10px 6px 3px !important;
+  padding: 2px 6px !important;
+  border: 0 !important;
+  border-left: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--gv8-faint) !important;
+  font-size: 10px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.6px !important;
+  text-transform: uppercase !important;
+  gap: 6px !important;
+}
+
+html.theme-glassy-v8 .app-shell .shell-nav-section:first-of-type {
+  margin-top: 2px !important;
+}
+
+html.theme-glassy-v8 .app-shell .shell-nav-section.is-current-section {
+  background: transparent !important;
+  box-shadow: none !important;
+  color: rgba(255, 255, 255, 0.88) !important;
+}
+
+html.theme-glassy-v8 .app-shell .shell-nav-section__marker {
+  width: 4px !important;
+  height: 4px !important;
+  flex: 0 0 4px !important;
+  background: rgba(255, 255, 255, 0.36) !important;
+}
+
+html.theme-glassy-v8 .app-shell .shell-nav-section.is-current-section .shell-nav-section__marker {
+  background: var(--gv8-teal) !important;
+  box-shadow: 0 0 8px rgba(125, 233, 216, 0.75);
+}
+
+/* Nav Items matching exact Glassy V8 .nav-item */
+html.theme-glassy-v8 .app-shell .shell-nav-item.gv8-nav-item {
+  position: relative !important;
+  z-index: 1 !important;
+  display: flex !important;
+  align-items: center !important;
+  width: 100% !important;
+  min-height: 40px !important;
+  height: 40px !important;
+  margin: 1.5px 0 !important;
+  padding: 0 11px !important;
+  gap: 11px !important;
+  border: 0 !important;
+  border-radius: 15px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  color: var(--gv8-ink-2) !important;
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+  text-align: left !important;
+  transition:
+    color 0.25s,
+    background-color 0.25s,
+    transform 0.35s var(--gv8-spring) !important;
+  animation: gv8SlideIn 0.7s var(--gv8-ease) backwards;
+  animation-delay: calc(0.55s + var(--i, 0) * 0.032s);
+}
+
+html.theme-glassy-v8 .app-shell .shell-nav-item.gv8-nav-item:hover:not(.is-active) {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #ffffff !important;
+}
+
+html.theme-glassy-v8 .app-shell .shell-nav-item.gv8-nav-item:active {
+  transform: scale(0.97) !important;
+}
+
+html.theme-glassy-v8 .app-shell .shell-nav-item.gv8-nav-item.is-active {
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  background: transparent !important;
+}
+
+html.theme-glassy-v8 .app-shell .shell-nav-item.gv8-nav-item .shell-nav-item__icon {
+  width: 22px !important;
+  height: 22px !important;
+  flex: 0 0 22px !important;
+  color: inherit !important;
+  opacity: 0.84;
+  transform: none !important;
+}
+
+html.theme-glassy-v8 .app-shell .shell-nav-item.gv8-nav-item .shell-nav-item__icon svg {
+  width: 18px !important;
+  height: 18px !important;
+  stroke-width: 1.75;
+}
+
+html.theme-glassy-v8 .app-shell .shell-nav-item.gv8-nav-item.is-active .shell-nav-item__icon {
+  opacity: 1;
+  color: #ffffff !important;
+}
+
+html.theme-glassy-v8 .app-shell .shell-nav-item.gv8-nav-item .shell-nav-item__label {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+  font-size: 13.5px !important;
+  line-height: 1.25 !important;
+}
+
+html.theme-glassy-v8 .app-shell .shell-nav-item.gv8-nav-item .shell-nav-item__chevron {
+  display: none !important;
+}
+
+html.theme-glassy-v8 .app-shell .shell-nav-item__badge.gv8-badge {
+  margin-left: auto !important;
+  min-width: 22px !important;
+  height: 22px !important;
+  padding: 0 6px !important;
+  border-radius: 999px !important;
+  display: grid !important;
+  place-items: center !important;
+  background: var(--gv8-blue) !important;
+  color: #ffffff !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  box-shadow: 0 4px 12px -4px rgba(79, 143, 247, 0.9) !important;
+  animation: gv8Pop 0.5s var(--gv8-spring) 1.1s backwards;
+}
+
+/* Sidebar footer in Glassy V8 */
+html.theme-glassy-v8 .app-shell .shell-sidebar__footer {
+  padding: 10px 6px 2px !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.09) !important;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+html.theme-glassy-v8 .gv8-side-spatial-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 36px;
+  padding: 0 11px;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  color: var(--gv8-ink-2);
+  font-size: 12.5px;
+  font-weight: 500;
+  transition: background-color 0.25s, transform 0.35s var(--gv8-spring);
+}
+
+html.theme-glassy-v8 .gv8-side-spatial-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+}
+
+html.theme-glassy-v8 .gv8-side-spatial-btn:active {
+  transform: scale(0.97);
+}
+
+html.theme-glassy-v8 .app-shell .shell-sidebar__status-line {
+  width: auto !important;
+  margin: 0 !important;
+  padding: 2px 6px !important;
+  justify-content: flex-start !important;
+  background: transparent !important;
+  border: 0 !important;
+  font-size: 11.5px !important;
+  color: var(--gv8-muted) !important;
+}
+
+html.theme-glassy-v8 .app-shell .shell-sidebar__status-detail,
+html.theme-glassy-v8 .app-shell .shell-sync-sidebar {
+  display: none !important;
+}
+
+html.theme-glassy-v8 .app-shell .shell-sidebar__version {
+  padding: 0 6px !important;
+  font-size: 11px !important;
+  color: var(--gv8-faint) !important;
+}
+
+/* ── 4. Center Main Glass Panel (.calda-viewport-frame.gv8-main) ───────────── */
+html.theme-glassy-v8 .app-shell .calda-viewport-frame.gv8-main {
+  grid-area: main;
+  z-index: 2;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  border-radius: 0 var(--gv8-r) var(--gv8-r) 0;
+  --gd: 0.2s;
+  animation: gv8MainIn 1.2s var(--gv8-ease) 0.05s backwards;
+}
+
+/* Signature vertical glass seam where .side meets .main */
+html.theme-glassy-v8 .app-shell .calda-viewport-frame.gv8-main::after {
+  content: '';
+  position: absolute;
+  top: 18px;
+  bottom: 18px;
+  left: 0;
+  width: 1px;
+  z-index: 4;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(255, 255, 255, 0.24) 20%,
+    rgba(255, 255, 255, 0.24) 80%,
+    transparent
+  );
+  pointer-events: none;
+  transition: opacity 0.5s;
+}
+
+/* Top Header inside Main Panel (.gv8-ov-head) */
+html.theme-glassy-v8 .app-shell .shell-header.gv8-ov-head {
+  background: transparent !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  padding: 16px 22px 12px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  flex-shrink: 0;
+}
+
+html.theme-glassy-v8 .app-shell .shell-menu-toggle {
+  display: none !important;
+}
+
+html.theme-glassy-v8 .gv8-head-copy {
+  flex: 1 1 0%;
+  min-width: 0;
+  overflow: hidden;
+  padding-right: 4px;
+}
+
+html.theme-glassy-v8 .gv8-hello {
+  font-family: var(--gv8-serif) !important;
+  font-variation-settings: 'SOFT' 40, 'WONK' 0;
+  font-size: clamp(20px, 1.75vw, 31px);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.45px;
+  color: #ffffff;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.16);
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+html.theme-glassy-v8 .gv8-head-sub {
+  margin-top: 3px;
+  font-size: 12.5px;
+  color: var(--gv8-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+html.theme-glassy-v8 .gv8-word {
+  display: inline-block;
+  animation: gv8WordIn 0.9s var(--gv8-ease) backwards;
+  animation-delay: calc(var(--gv8-base, 0ms) + var(--i, 0) * 80ms);
+}
+
+html.theme-glassy-v8 .gv8-rv {
+  animation: gv8RiseBlur 0.7s var(--gv8-ease) backwards;
+  animation-delay: calc(var(--gv8-base, 0ms) + 120ms + var(--i, 0) * 75ms);
+}
+
+html.theme-glassy-v8 .gv8-booting .gv8-word,
+html.theme-glassy-v8 .gv8-booting .gv8-rv,
+html.theme-glassy-v8 .gv8-booting .gv8-page {
+  --gv8-base: 650ms;
+}
+
+html.theme-glassy-v8 .gv8-ov-tools {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+/* Circular Glass Buttons (.gv8-round-btn) */
+html.theme-glassy-v8 .gv8-round-btn,
+html.theme-glassy-v8 .app-shell .shell-header__notification > div > button {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  min-width: 34px !important;
+  min-height: 34px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  border: 0 !important;
+  display: grid !important;
+  place-items: center !important;
+  background: var(--gv8-fill-2) !important;
+  color: var(--gv8-ink) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  flex-shrink: 0;
+  transition: background-color 0.25s, transform 0.35s var(--gv8-spring) !important;
+}
+
+html.theme-glassy-v8 .gv8-round-btn.lg,
+html.theme-glassy-v8 .app-shell .shell-header__notification > div > button {
+  width: 40px !important;
+  height: 40px !important;
+  min-width: 40px !important;
+  min-height: 40px !important;
+}
+
+html.theme-glassy-v8 .gv8-round-btn:hover,
+html.theme-glassy-v8 .app-shell .shell-header__notification > div > button:hover {
+  background: var(--gv8-fill-3) !important;
+  transform: scale(1.06);
+}
+
+html.theme-glassy-v8 .gv8-round-btn:active,
+html.theme-glassy-v8 .app-shell .shell-header__notification > div > button:active {
+  transform: scale(0.92);
+}
+
+html.theme-glassy-v8 .gv8-round-btn.is-on {
+  background: rgba(121, 172, 255, 0.24) !important;
+  box-shadow: inset 0 0 0 1px rgba(121, 172, 255, 0.45);
+}
+
+/* Signature Last Sync Pill (.gv8-sync) */
+html.theme-glassy-v8 .gv8-sync {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 14px 0 12px;
+  border-radius: 999px;
+  background: var(--gv8-fill-2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  text-align: left;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 0.25s, transform 0.35s var(--gv8-spring);
+}
+
+html.theme-glassy-v8 .gv8-sync:hover:not(:disabled) {
+  background: var(--gv8-fill-3);
+}
+
+html.theme-glassy-v8 .gv8-sync:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+html.theme-glassy-v8 .gv8-sync small {
+  display: block;
+  font-size: 11.5px;
+  line-height: 1.2;
+  color: var(--gv8-ink-2);
+}
+
+html.theme-glassy-v8 .gv8-sync b {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--gv8-blue-hi);
+}
+
+html.theme-glassy-v8 .gv8-sync b::after {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: gv8Blink 2s ease-in-out infinite;
+}
+
+html.theme-glassy-v8 .gv8-sync.busy svg {
+  animation: gv8Spin 0.9s linear infinite;
+}
+
+/* Top-Right Circular Company Logo Avatar (.gv8-ov-me) */
+html.theme-glassy-v8 .gv8-ov-me {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  padding: 2px;
+  background: linear-gradient(140deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.24));
+  box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.55);
+  transition: transform 0.35s var(--gv8-spring);
+}
+
+html.theme-glassy-v8 .gv8-ov-me:hover {
+  transform: scale(1.07);
+}
+
+html.theme-glassy-v8 .gv8-ov-me:active {
+  transform: scale(0.94);
+}
+
+html.theme-glassy-v8 .gv8-ov-me img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #ffffff;
+}
+
+html.theme-glassy-v8 .gv8-ov-me::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 1px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--gv8-green);
+  border: 2px solid rgba(58, 52, 46, 0.92);
+}
+
+html.theme-glassy-v8 .gv8-ov-me.is-offline::after {
+  background: var(--gv8-amber);
+}
+
+/* Page Scroll & Menu-to-Menu Page Transition */
+html.theme-glassy-v8 .gv8-page-scroll {
+  padding: 18px 24px 26px !important;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+}
+
+html.theme-glassy-v8 .gv8-page-scroll--flush {
+  padding: 10px 14px 14px !important;
+}
+
+html.theme-glassy-v8 .gv8-page {
+  min-height: 100%;
+  animation: gv8PageIn 0.55s var(--gv8-ease);
+}
+
+/* Staggered card reveal on every menu transition (matches Glassy V8 .card.rise) */
+html.theme-glassy-v8 .gv8-page :is(
+  .glass-card,
+  .bi-kpi,
+  .bi-chart-panel,
+  .bi-panel,
+  .mt-kpi,
+  .mt-order,
+  .lub-kpi,
+  .lub-filter-panel,
+  .lub-table-panel,
+  .dashboard-kpi,
+  .verdan-widget-card,
+  .apoio-op-bucket,
+  .gv8-card
+) {
+  animation: gv8CardIn 0.72s var(--gv8-ease) backwards;
+}
+
+html.theme-glassy-v8 .gv8-page :is(.bi-kpi, .mt-kpi, .lub-kpi, .dashboard-kpi, .gv8-card):nth-child(1) { animation-delay: calc(var(--gv8-base, 0ms) + 40ms); }
+html.theme-glassy-v8 .gv8-page :is(.bi-kpi, .mt-kpi, .lub-kpi, .dashboard-kpi, .gv8-card):nth-child(2) { animation-delay: calc(var(--gv8-base, 0ms) + 90ms); }
+html.theme-glassy-v8 .gv8-page :is(.bi-kpi, .mt-kpi, .lub-kpi, .dashboard-kpi, .gv8-card):nth-child(3) { animation-delay: calc(var(--gv8-base, 0ms) + 140ms); }
+html.theme-glassy-v8 .gv8-page :is(.bi-kpi, .mt-kpi, .lub-kpi, .dashboard-kpi, .gv8-card):nth-child(4) { animation-delay: calc(var(--gv8-base, 0ms) + 190ms); }
+html.theme-glassy-v8 .gv8-page :is(.bi-kpi, .mt-kpi, .lub-kpi, .dashboard-kpi, .gv8-card):nth-child(5) { animation-delay: calc(var(--gv8-base, 0ms) + 240ms); }
+html.theme-glassy-v8 .gv8-page :is(.bi-kpi, .mt-kpi, .lub-kpi, .dashboard-kpi, .gv8-card):nth-child(n + 6) { animation-delay: calc(var(--gv8-base, 0ms) + 290ms); }
+
+/* ── 5. Right Curved Widget Rail (.gv8-right) ──────────────────────────────── */
+html.theme-glassy-v8 .gv8-right {
+  grid-area: right;
+  z-index: 1;
+  width: calc(var(--gv8-right-w) - var(--gv8-gap-r));
+  height: 100%;
+  max-height: 100%;
+  justify-self: end;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  min-height: 0;
+  transform-origin: 0% 50%;
+  transform: rotateY(calc(var(--gv8-curve) * -1));
+  animation: gv8RightIn 1.3s var(--gv8-ease) 0.15s backwards;
+}
+
+html.theme-glassy-v8 .gv8-space.no-right .gv8-right {
+  transform: rotateY(100deg);
+  pointer-events: none;
+  width: 0;
+  overflow: hidden;
+}
+
+html.theme-glassy-v8 .gv8-right > * {
+  transition: opacity 0.4s var(--gv8-ease);
+}
+
+html.theme-glassy-v8 .gv8-space.no-right .gv8-right > *,
+html.theme-glassy-v8 .gv8-space.no-right .gv8-right .gv8-win::before {
+  opacity: 0;
+}
+
+html.theme-glassy-v8 .gv8-widget {
+  padding: 14px 18px 14px;
+  border-radius: 30px;
+  --gd: calc(0.3s + var(--n, 0) * 0.08s);
+}
+
+html.theme-glassy-v8 .gv8-widget > * {
+  position: relative;
+  z-index: 1;
+  animation: gv8Rise 0.8s var(--gv8-ease) backwards;
+  animation-delay: calc(0.75s + var(--n, 0) * 0.1s);
+}
+
+html.theme-glassy-v8 .gv8-widget > .gv8-water {
+  position: absolute;
+  z-index: 0;
+}
+
+html.theme-glassy-v8 .gv8-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 30px;
+  position: relative;
+  z-index: 4;
+}
+
+html.theme-glassy-v8 .gv8-card-head h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.1px;
+  color: #ffffff;
+  margin: 0;
+}
+
+html.theme-glassy-v8 .gv8-widget-title-btn {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  cursor: pointer;
+}
+
+html.theme-glassy-v8 .gv8-widget-title-btn:hover h3 {
+  opacity: 0.86;
+}
+
+html.theme-glassy-v8 .gv8-grip {
+  display: grid;
+  grid-template-columns: repeat(2, 4px);
+  gap: 4px;
+  padding: 4px;
+  opacity: 0.5;
+}
+
+html.theme-glassy-v8 .gv8-grip i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+html.theme-glassy-v8 .gv8-figure {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--gv8-serif) !important;
+  font-variation-settings: 'SOFT' 40, 'WONK' 0;
+  font-weight: 400;
+  font-size: clamp(28px, 2.3vw, 36px);
+  line-height: 1;
+  letter-spacing: -0.5px;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: #ffffff;
+}
+
+html.theme-glassy-v8 .gv8-sub {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 12.5px;
+  color: var(--gv8-ink-2);
+}
+
+html.theme-glassy-v8 .gv8-trend {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 22px;
+  padding: 0 8px 0 6px;
+  border-radius: 999px;
+  background: rgba(121, 172, 255, 0.22);
+  color: #b9d4ff;
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Widget 1: Royal Blue Liquid-Caustic Contacts Card */
+html.theme-glassy-v8 .gv8-contacts {
+  flex-shrink: 0;
+}
+
+html.theme-glassy-v8 .gv8-contacts::before {
+  background:
+    radial-gradient(120% 70% at 20% 0%, rgba(160, 205, 255, 0.45), transparent 60%),
+    linear-gradient(170deg, rgb(86 148 250 / 0.68), rgb(30 86 205 / 0.68));
+  backdrop-filter: blur(var(--gv8-frost)) saturate(1.6);
+  -webkit-backdrop-filter: blur(var(--gv8-frost)) saturate(1.6);
+}
+
+html.theme-glassy-v8 .gv8-water {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0.55;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.008 0.045' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 -0.35'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23w)'/%3E%3C/svg%3E");
+  background-size: 400px 400px;
+  animation: gv8Drift 26s linear infinite;
+}
+
+html.theme-glassy-v8 .gv8-contacts .gv8-trend {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+html.theme-glassy-v8 .gv8-pills {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  height: clamp(92px, 12vh, 132px);
+  margin-top: 10px;
+}
+
+html.theme-glassy-v8 .gv8-pill-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  transition: opacity 0.25s;
+}
+
+html.theme-glassy-v8 .gv8-pill-col.dim {
+  opacity: 0.55;
+}
+
+html.theme-glassy-v8 .gv8-pill-col > span {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+html.theme-glassy-v8 .gv8-pill-track {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+html.theme-glassy-v8 .gv8-pill {
+  width: 22px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffffff, rgba(255, 255, 255, 0.86));
+  box-shadow: 0 8px 20px -8px rgba(10, 40, 120, 0.6);
+  transform-origin: bottom;
+  transition: transform 0.4s var(--gv8-spring);
+  animation: gv8BarUp 0.9s var(--gv8-ease) backwards;
+  animation-delay: calc(0.2s + var(--i, 0) * 0.05s);
+}
+
+html.theme-glassy-v8 .gv8-booting .gv8-pill {
+  animation-delay: calc(1s + var(--i, 0) * 0.05s);
+}
+
+html.theme-glassy-v8 .gv8-pill-col.on .gv8-pill {
+  transform: scaleX(1.12);
+}
+
+html.theme-glassy-v8 .gv8-pill.live {
+  background: var(--gv8-hatch), rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.78);
+}
+
+html.theme-glassy-v8 .gv8-pill-dot {
+  width: 7px;
+  height: 7px;
+  margin-bottom: 5px;
+  border-radius: 50%;
+  background: var(--gv8-teal);
+  box-shadow: 0 0 0 4px rgba(125, 233, 216, 0.28);
+  animation: gv8Pulse 2s ease-in-out infinite;
+}
+
+/* Widget 2: Warm Frosted Glass Efficiency/Actions Card */
+html.theme-glassy-v8 .gv8-credits {
+  flex-shrink: 0;
+}
+
+html.theme-glassy-v8 .gv8-credits-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+html.theme-glassy-v8 .gv8-credits .gv8-figure {
+  margin: 0;
+  font-size: clamp(26px, 2.15vw, 34px);
+}
+
+html.theme-glassy-v8 .gv8-used {
+  font-size: 12.5px;
+  color: var(--gv8-faint);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+html.theme-glassy-v8 .gv8-plus-btn {
+  margin-left: auto;
+  align-self: center;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #ffffff;
+  color: #15181e;
+  box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.5);
+  transition: transform 0.4s var(--gv8-spring);
+}
+
+html.theme-glassy-v8 .gv8-plus-btn:hover {
+  transform: rotate(90deg) scale(1.08);
+}
+
+html.theme-glassy-v8 .gv8-plus-btn:active {
+  transform: rotate(90deg) scale(0.9);
+}
+
+/* Widget 3: Dark Obsidian Smoked Glass Trend Card */
+html.theme-glassy-v8 .gv8-texts {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+html.theme-glassy-v8 .gv8-texts::before {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0) 40%),
+    rgb(16 13 10 / calc(var(--gv8-tint) + 0.34));
+}
+
+html.theme-glassy-v8 .gv8-select {
+  position: relative;
+  z-index: 5;
+}
+
+html.theme-glassy-v8 .gv8-select-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 10px 0 12px;
+  border-radius: 999px;
+  background: var(--gv8-fill);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #ffffff;
+  transition: background-color 0.25s, transform 0.3s var(--gv8-spring);
+}
+
+html.theme-glassy-v8 .gv8-select-btn:hover {
+  background: var(--gv8-fill-2);
+}
+
+html.theme-glassy-v8 .gv8-select-btn svg {
+  transition: transform 0.4s var(--gv8-spring);
+}
+
+html.theme-glassy-v8 .gv8-select.open .gv8-select-btn {
+  background: var(--gv8-fill-3);
+}
+
+html.theme-glassy-v8 .gv8-select.open .gv8-select-btn svg {
+  transform: rotate(180deg);
+}
+
+html.theme-glassy-v8 .gv8-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 146px;
+  padding: 6px;
+  border-radius: 18px;
+  background: rgba(64, 57, 50, 0.88);
+  backdrop-filter: blur(28px) saturate(1.8);
+  -webkit-backdrop-filter: blur(28px) saturate(1.8);
+  box-shadow: var(--gv8-rim), 0 24px 50px -16px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  transform: translateY(-6px) scale(0.94);
+  transform-origin: top right;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.4s var(--gv8-spring);
+}
+
+html.theme-glassy-v8 .gv8-select.open .gv8-menu {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+html.theme-glassy-v8 .gv8-menu button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 34px;
+  padding: 0 11px;
+  border-radius: 11px;
+  font-size: 13px;
+  color: #ffffff;
+  text-align: left;
+  transition: background-color 0.2s;
+}
+
+html.theme-glassy-v8 .gv8-menu button:hover {
+  background: var(--gv8-fill-2);
+}
+
+html.theme-glassy-v8 .gv8-menu button.on {
+  font-weight: 600;
+}
+
+html.theme-glassy-v8 .gv8-select.open .gv8-menu button {
+  animation: gv8Rise 0.4s var(--gv8-ease) backwards;
+  animation-delay: calc(var(--i, 0) * 0.035s);
+}
+
+html.theme-glassy-v8 .gv8-area {
+  flex: 1 1 0;
+  min-height: 60px;
+  display: flex;
+  flex-direction: column;
+  margin: 8px -4px 0;
+}
+
+html.theme-glassy-v8 .gv8-area-plot {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+html.theme-glassy-v8 .gv8-area-plot svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+html.theme-glassy-v8 .gv8-area-fill {
+  animation: gv8Fade 1.2s var(--gv8-ease) 0.4s backwards;
+}
+
+html.theme-glassy-v8 .gv8-booting .gv8-area-fill {
+  animation-delay: 1.4s;
+}
+
+html.theme-glassy-v8 .gv8-area-line {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1;
+  animation: gv8Draw 1.4s var(--gv8-ease) backwards;
+}
+
+html.theme-glassy-v8 .gv8-booting .gv8-area-line {
+  animation-delay: 1s;
+}
+
+html.theme-glassy-v8 .gv8-area-dot {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.20), 0 0 18px rgba(255, 255, 255, 0.65);
+  transition: left 0.25s var(--gv8-ease), top 0.25s var(--gv8-ease);
+  animation: gv8Pop 0.5s var(--gv8-spring) 1.2s backwards;
+}
+
+html.theme-glassy-v8 .gv8-booting .gv8-area-dot {
+  animation-delay: 2s;
+}
+
+html.theme-glassy-v8 .gv8-area-cursor {
+  position: absolute;
+  top: -6px;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.5));
+  pointer-events: none;
+}
+
+html.theme-glassy-v8 .gv8-area-hit {
+  position: absolute;
+  inset: -10px 0 0;
+  display: flex;
+}
+
+html.theme-glassy-v8 .gv8-area-hit i {
+  flex: 1;
+  cursor: crosshair;
+}
+
+html.theme-glassy-v8 .gv8-area-x {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 11.5px;
+  color: var(--gv8-faint);
+}
+
+html.theme-glassy-v8 .gv8-chip-tip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  translate: -50% 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 11px;
+  background: rgba(26, 22, 18, 0.88);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14), 0 10px 24px -10px rgba(0, 0, 0, 0.55);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #ffffff;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 6;
+  animation: gv8TipIn 0.3s var(--gv8-spring) backwards;
+}
+
+html.theme-glassy-v8 .gv8-chip-tip.gv8-chip-tip-up {
+  top: 0;
+  left: 50%;
+  bottom: auto;
+  translate: -50% calc(-100% - 8px);
+}
+
+/* ── 6. Bottom visionOS Window Grabber Bar (.gv8-grabber) ──────────────────── */
+html.theme-glassy-v8 .gv8-grabber {
+  grid-area: grab;
+  justify-self: center;
+  align-self: center;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  z-index: 5;
+  animation: gv8Rise 0.8s var(--gv8-ease) 1s backwards;
+}
+
+html.theme-glassy-v8 .gv8-g-dot,
+html.theme-glassy-v8 .gv8-g-bar {
+  position: relative;
+  background: rgba(255, 255, 255, 0.58);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
+  transition:
+    background-color 0.25s,
+    width 0.4s var(--gv8-spring),
+    height 0.4s var(--gv8-spring);
+}
+
+html.theme-glassy-v8 .gv8-g-dot {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+}
+
+html.theme-glassy-v8 .gv8-g-bar {
+  width: 150px;
+  height: 11px;
+  border-radius: 999px;
+  cursor: grab;
+  touch-action: none;
+}
+
+html.theme-glassy-v8 .gv8-g-dot:hover,
+html.theme-glassy-v8 .gv8-g-bar:hover,
+html.theme-glassy-v8 .gv8-bending .gv8-g-bar {
+  background: rgba(255, 255, 255, 0.94);
+}
+
+html.theme-glassy-v8 .gv8-g-bar:hover,
+html.theme-glassy-v8 .gv8-bending .gv8-g-bar {
+  width: 190px;
+  height: 13px;
+}
+
+html.theme-glassy-v8 .gv8-bending,
+html.theme-glassy-v8 .gv8-bending * {
+  cursor: grabbing !important;
+}
+
+html.theme-glassy-v8 .gv8-g-dot[data-tip]::after,
+html.theme-glassy-v8 .gv8-g-bar[data-tip]::after {
+  top: auto;
+  bottom: calc(100% + 12px);
+}
+
+html.theme-glassy-v8 .gv8-bending .gv8-g-bar::after {
+  opacity: 1;
+  translate: -50% 0;
+  transition-delay: 0s;
+}
+
+/* ── 7. Floating Glass Toasts & Spatial Sheet Modal (.gv8-sheet) ───────────── */
+html.theme-glassy-v8 .gv8-toasts {
+  position: fixed;
+  bottom: 54px;
+  left: 50%;
+  translate: -50% 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+
+html.theme-glassy-v8 .gv8-toast {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 280px;
+  padding: 10px 20px 10px 10px;
+  border-radius: 999px;
+  background: rgba(56, 50, 44, 0.72);
+  backdrop-filter: blur(30px) saturate(1.8);
+  -webkit-backdrop-filter: blur(30px) saturate(1.8);
+  box-shadow: var(--gv8-rim), 0 24px 50px -20px rgba(0, 0, 0, 0.58);
+  color: #ffffff;
+  animation: gv8ToastIn 0.6s var(--gv8-spring) backwards;
+}
+
+html.theme-glassy-v8 .gv8-toast-ic {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(180deg, #6aa6ff, #3b7ef0);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  flex-shrink: 0;
+}
+
+html.theme-glassy-v8 .gv8-toast strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+html.theme-glassy-v8 .gv8-toast span:not(.gv8-toast-ic) {
+  display: block;
+  font-size: 12.5px;
+  color: var(--gv8-muted);
+}
+
+html.theme-glassy-v8 .gv8-sheet-wrap {
+  position: fixed;
+  inset: 0;
+  z-index: 9990;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+
+html.theme-glassy-v8 .gv8-sheet {
+  position: relative;
+  width: 820px;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100dvh - 48px);
+  overflow-y: auto;
+  padding: 24px;
+  border-radius: 34px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.02) 40%),
+    rgba(64, 57, 50, 0.64);
+  backdrop-filter: blur(40px) saturate(1.8) brightness(0.88);
+  -webkit-backdrop-filter: blur(40px) saturate(1.8) brightness(0.88);
+  box-shadow: var(--gv8-rim), 0 50px 100px -30px rgba(0, 0, 0, 0.65);
+  color: #ffffff;
+  animation: gv8SheetIn 0.6s var(--gv8-spring) backwards;
+}
+
+html.theme-glassy-v8 .gv8-spatial-modal__head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+html.theme-glassy-v8 .gv8-spatial-modal__head > div:not(.gv8-tu-ic) {
+  flex: 1;
+  min-width: 0;
+}
+
+html.theme-glassy-v8 .gv8-spatial-modal__head h2,
+html.theme-glassy-v8 .gv8-settings-title {
+  font-family: var(--gv8-serif) !important;
+  font-variation-settings: 'SOFT' 40, 'WONK' 0;
+  font-weight: 400;
+  font-size: 26px;
+  line-height: 1.15;
+  color: #ffffff;
+  margin: 0;
+}
+
+html.theme-glassy-v8 .gv8-spatial-modal__head p {
+  font-size: 13px;
+  color: var(--gv8-muted);
+  margin: 3px 0 0;
+}
+
+html.theme-glassy-v8 .gv8-tu-ic {
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  padding: 2px;
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.22));
+  flex-shrink: 0;
+}
+
+html.theme-glassy-v8 .gv8-tu-logo {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #ffffff;
+}
+
+html.theme-glassy-v8 .gv8-quick-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+html.theme-glassy-v8 .gv8-tu-amt {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 14px;
+  border-radius: 20px;
+  background: var(--gv8-fill);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.10);
+  color: #ffffff;
+  text-align: left;
+  transition: background-color 0.25s, box-shadow 0.25s, transform 0.35s var(--gv8-spring);
+  animation: gv8Rise 0.5s var(--gv8-ease) backwards;
+  animation-delay: calc(0.12s + var(--i, 0) * 0.05s);
+}
+
+html.theme-glassy-v8 .gv8-tu-amt:hover {
+  transform: translateY(-2px);
+  background: var(--gv8-fill-2);
+}
+
+html.theme-glassy-v8 .gv8-tu-amt.on {
+  background: rgba(121, 172, 255, 0.22);
+  box-shadow: inset 0 0 0 1.5px var(--gv8-blue-hi);
+}
+
+html.theme-glassy-v8 .gv8-tu-amt strong {
+  font-family: var(--gv8-serif) !important;
+  font-variation-settings: 'SOFT' 40, 'WONK' 0;
+  font-weight: 400;
+  font-size: 20px;
+}
+
+html.theme-glassy-v8 .gv8-tu-amt span {
+  font-size: 12px;
+  color: var(--gv8-muted);
+}
+
+html.theme-glassy-v8 .gv8-tu-amt em {
+  position: absolute;
+  top: -8px;
+  right: 10px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--gv8-teal);
+  color: #0d2b28;
+  font-size: 10.5px;
+  font-style: normal;
+  font-weight: 700;
+}
+
+/* Settings 3-Column Grid (exact match to Glassy V8 Settings page) */
+html.theme-glassy-v8 .gv8-card {
+  position: relative;
+  min-width: 0;
+  padding: 16px 20px 18px;
+  border-radius: 28px;
+  background: var(--gv8-card-bg);
+  box-shadow: var(--gv8-card-shadow);
+}
+
+html.theme-glassy-v8 .gv8-set-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+html.theme-glassy-v8 .gv8-set-group {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding: 18px 20px;
+}
+
+html.theme-glassy-v8 .gv8-set-group h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15.5px;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0;
+}
+
+html.theme-glassy-v8 .gv8-set-group h2 svg {
+  opacity: 0.78;
+}
+
+html.theme-glassy-v8 .gv8-slider {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+html.theme-glassy-v8 .gv8-slider-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13.5px;
+}
+
+html.theme-glassy-v8 .gv8-slider-top b {
+  font-weight: 500;
+  color: #ffffff;
+}
+
+html.theme-glassy-v8 .gv8-slider output {
+  font-variant-numeric: tabular-nums;
+  color: var(--gv8-ink-2);
+}
+
+html.theme-glassy-v8 .gv8-slider small {
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--gv8-faint);
+}
+
+html.theme-glassy-v8 .gv8-slider input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 26px;
+  margin: 0;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.88) var(--p, 50%), transparent var(--p, 50%)) 0 50% / 100% 6px no-repeat,
+    linear-gradient(rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.16)) 0 50% / 100% 6px no-repeat !important;
+  backdrop-filter: none !important;
+  cursor: pointer;
+}
+
+html.theme-glassy-v8 .gv8-slider input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.34);
+  transition: transform 0.3s var(--gv8-spring);
+}
+
+html.theme-glassy-v8 .gv8-slider input[type="range"]:active::-webkit-slider-thumb {
+  transform: scale(1.18);
+}
+
+html.theme-glassy-v8 .gv8-slider input[type="range"]::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border: 0;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.34);
+}
+
+html.theme-glassy-v8 .gv8-set-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding-top: 13px;
+  border-top: 1px solid var(--gv8-line);
+}
+
+html.theme-glassy-v8 .gv8-set-row--profile {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+
+html.theme-glassy-v8 .gv8-set-profile-top {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+html.theme-glassy-v8 .gv8-set-profile-top > div,
+html.theme-glassy-v8 .gv8-set-row > div {
+  flex: 1;
+  min-width: 0;
+}
+
+html.theme-glassy-v8 .gv8-set-row--profile .gv8-chip {
+  align-self: flex-start;
+}
+
+html.theme-glassy-v8 .gv8-set-row b {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+html.theme-glassy-v8 .gv8-set-row small {
+  display: block;
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: var(--gv8-faint);
+}
+
+html.theme-glassy-v8 .gv8-set-me {
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #ffffff;
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.36);
+}
+
+/* Signature iOS / visionOS Stretching Toggle Switch */
+html.theme-glassy-v8 .gv8-switch {
+  position: relative;
+  width: 50px;
+  height: 30px;
+  border-radius: 999px;
+  background: var(--gv8-fill-2);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+  flex-shrink: 0;
+  transition: background-color 0.3s;
+}
+
+html.theme-glassy-v8 .gv8-switch i {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.28);
+  transition: transform 0.45s var(--gv8-spring), width 0.25s;
+}
+
+html.theme-glassy-v8 .gv8-switch:active i {
+  width: 30px;
+}
+
+html.theme-glassy-v8 .gv8-switch.on {
+  background: #34c759;
+}
+
+html.theme-glassy-v8 .gv8-switch.on i {
+  transform: translateX(20px);
+}
+
+html.theme-glassy-v8 .gv8-switch.on:active i {
+  transform: translateX(14px);
+}
+
+html.theme-glassy-v8 .gv8-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--gv8-fill-2);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color 0.25s, transform 0.3s var(--gv8-spring);
+}
+
+html.theme-glassy-v8 .gv8-chip:hover {
+  background: var(--gv8-fill-3);
+  transform: translateY(-1px);
+}
+
+html.theme-glassy-v8 .gv8-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #6aa6ff, #3b7ef0);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    0 10px 24px -10px rgba(59, 126, 240, 0.9);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: transform 0.35s var(--gv8-spring), filter 0.25s;
+}
+
+html.theme-glassy-v8 .gv8-cta:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+html.theme-glassy-v8 .gv8-cta:active {
+  transform: scale(0.96);
+}
+
+html.theme-glassy-v8 .gv8-cta.ghost {
+  background: var(--gv8-fill-2);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+
+html.theme-glassy-v8 .gv8-cta.sm {
+  height: 36px;
+  padding: 0 16px;
+  font-size: 13px;
+}
+
+html.theme-glassy-v8 .gv8-spatial-modal__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+/* ── 8. Command Palette & Theme Picker Styled Identically to V8 .sheet ─────── */
+html.theme-glassy-v8 .cmd-palette-backdrop {
+  background: transparent !important;
+  backdrop-filter: none !important;
+}
+
+html.theme-glassy-v8 .cmd-palette-dialog {
+  width: 580px !important;
+  border-radius: 34px !important;
+  border: 0 !important;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.02) 40%),
+    rgba(64, 57, 50, 0.62) !important;
+  backdrop-filter: blur(40px) saturate(1.8) brightness(0.86) !important;
+  -webkit-backdrop-filter: blur(40px) saturate(1.8) brightness(0.86) !important;
+  box-shadow: var(--gv8-rim), 0 50px 100px -30px rgba(0, 0, 0, 0.65) !important;
+  animation: gv8SheetIn 0.55s var(--gv8-spring) backwards !important;
+}
+
+html.theme-glassy-v8 .cmd-palette-search {
+  min-height: 62px;
+  border-bottom: 1px solid var(--gv8-line) !important;
+}
+
+html.theme-glassy-v8 .cmd-palette-row {
+  border-radius: 14px !important;
+}
+
+html.theme-glassy-v8 .cmd-palette-row.is-active,
+html.theme-glassy-v8 .cmd-palette-row:hover {
+  background: var(--gv8-fill-2) !important;
+}
+
+html.theme-glassy-v8 .shell-theme-picker {
+  border-radius: 28px !important;
+  border: 0 !important;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.02) 42%),
+    rgba(58, 51, 44, 0.84) !important;
+  backdrop-filter: blur(36px) saturate(1.8) !important;
+  -webkit-backdrop-filter: blur(36px) saturate(1.8) !important;
+  box-shadow: var(--gv8-rim), 0 36px 80px -24px rgba(0, 0, 0, 0.62) !important;
+  color: #ffffff !important;
+  animation: gv8SheetIn 0.45s var(--gv8-spring) backwards;
+}
+
+html.theme-glassy-v8 .shell-theme-picker__heading {
+  border-bottom: 1px solid var(--gv8-line) !important;
+  color: var(--gv8-muted) !important;
+}
+
+html.theme-glassy-v8 .shell-theme-option:hover {
+  background: var(--gv8-fill-2) !important;
+}
+
+html.theme-glassy-v8 .shell-theme-option__description {
+  color: var(--gv8-muted) !important;
+}
+
+/* ── 9. Unified Module Typography & Fraunces Editorial KPIs Across ALL Menus ─ */
+html.theme-glassy-v8 :is(
+  .app-shell,
+  .lavagem-premium,
+  .lavagem-premium .lub-module,
+  .lavagem-premium .lavagem-premium-body,
+  .lavagem-premium .lavagem-premium-body button,
+  .lavagem-premium :is(input, select, textarea),
+  .lub-premium-modal,
+  .app-shell .maintenance-tracking,
+  .app-shell .apoio-module,
+  .app-shell .apoio-premium,
+  .app-shell .apoio-reference,
+  .bi-root,
+  .tv-monitor,
+  .tv-dialog,
+  .equipment-image-manager
+) {
+  font-family: var(--gv8-font) !important;
+}
+
+/* Editorial Fraunces serif on all major module headings & KPI figures */
+html.theme-glassy-v8 .app-shell :is(
+  .bi-brand h1,
+  .bi-kpi > strong,
+  .mt-hero h2,
+  .mt-kpi strong,
+  .lavagem-premium-brand h2,
+  .lub-kpi strong,
+  .dashboard-kpi p.text-2xl,
+  .tv-topbar h2,
+  .tv-summary strong
+) {
+  font-family: var(--gv8-serif) !important;
+  font-variation-settings: 'SOFT' 40, 'WONK' 0;
+  font-weight: 400 !important;
+  letter-spacing: -0.02em;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* ── 10. Global Frosted Glass Cards, Inputs, Tables & Badges Across ALL Pages */
+html.theme-glassy-v8 .app-shell .glass-card:not(.apoio-image-preview-row),
+html.theme-glassy-v8 .app-shell .dashboard-kpi,
+html.theme-glassy-v8 .app-shell .verdan-widget-card,
+html.theme-glassy-v8 .app-shell .verdan-overview-card {
+  background: var(--gv8-card-bg) !important;
+  background-image: none;
+  border: 0 !important;
+  border-radius: 26px !important;
+  box-shadow: var(--gv8-card-shadow) !important;
+  color: #ffffff !important;
+}
+
+html.theme-glassy-v8 .app-shell div:has(> .dashboard-kpi) {
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)) !important;
+}
+
+html.theme-glassy-v8 .app-shell .dashboard-kpi {
+  overflow: hidden !important;
+  padding: 14px 16px !important;
+}
+
+html.theme-glassy-v8 .app-shell .dashboard-kpi > div {
+  gap: 8px !important;
+  min-width: 0;
+}
+
+html.theme-glassy-v8 .app-shell .dashboard-kpi > div > div:first-child {
+  min-width: 0;
+}
+
+html.theme-glassy-v8 .app-shell .dashboard-kpi__icon {
+  flex-shrink: 0 !important;
+  border-radius: 12px !important;
+}
+
+html.theme-glassy-v8 .app-shell :is(.text-red-400, .text-red-500, .text-red-600) {
+  color: #ffb4b4 !important;
+}
+
+html.theme-glassy-v8 .app-shell :is(.text-amber-400, .text-amber-500, .text-amber-600) {
+  color: #ffe09a !important;
+}
+
+html.theme-glassy-v8 .app-shell :where(
+  .glass-input,
+  input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="range"]):not(.bg-transparent),
+  select,
+  textarea
+) {
+  background: rgba(20, 17, 14, 0.42) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 16px !important;
+  color: #ffffff !important;
+  color-scheme: dark !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.16);
+}
+
+html.theme-glassy-v8 .app-shell select option {
+  background: #2b2520 !important;
+  color: #ffffff !important;
+}
+
+/* Status pills matching Glassy V8 status dots */
+html.theme-glassy-v8 .app-shell .status-badge {
+  border-radius: 999px !important;
+  font-weight: 600 !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+}
+
+html.theme-glassy-v8 .app-shell .status-badge[data-status="ATRASADO"] {
+  background: rgba(255, 138, 138, 0.18) !important;
+  border-color: rgba(255, 138, 138, 0.44) !important;
+  color: #ffe3e3 !important;
+}
+
+html.theme-glassy-v8 .app-shell .status-badge[data-status="PENDENTE"] {
+  background: rgba(255, 210, 122, 0.18) !important;
+  border-color: rgba(255, 210, 122, 0.44) !important;
+  color: #fff3d6 !important;
+}
+
+html.theme-glassy-v8 .app-shell .status-badge[data-status="PROGRAMADO"] {
+  background: rgba(79, 143, 247, 0.22) !important;
+  border-color: rgba(121, 172, 255, 0.48) !important;
+  color: #e0edff !important;
+}
+
+html.theme-glassy-v8 .app-shell .status-badge[data-status="ANDAMENTO"] {
+  background: rgba(185, 164, 255, 0.20) !important;
+  border-color: rgba(185, 164, 255, 0.46) !important;
+  color: #f0ebff !important;
+}
+
+html.theme-glassy-v8 .app-shell .status-badge[data-status="ENCERRADO"] {
+  background: rgba(125, 233, 216, 0.18) !important;
+  border-color: rgba(125, 233, 216, 0.44) !important;
+  color: #dcfff9 !important;
+}
+
+/* ── 11. Central Gerencial (.bi-root) Glassy V8 Styling ────────────────────── */
+html.theme-glassy-v8 .bi-root {
+  --bi-ink: #ffffff !important;
+  --bi-muted: rgba(255, 255, 255, 0.72) !important;
+  --bi-green: #4f8ff7 !important;
+  --bi-line: rgba(255, 255, 255, 0.13) !important;
+  --bi-bg: transparent !important;
+  --text-primary: #ffffff !important;
+  --text-secondary: rgba(255, 255, 255, 0.88) !important;
+  --bg-card: rgba(34, 30, 26, 0.68) !important;
+  --bg-primary: rgba(22, 19, 16, 0.56) !important;
+  --brand-green: #4f8ff7 !important;
+  background: transparent !important;
+  color: #ffffff !important;
+  color-scheme: dark !important;
+  padding: 2px 0 !important;
+}
+
+html.theme-glassy-v8 .bi-root .bi-view-toolbar {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+html.theme-glassy-v8 .bi-root :is(
+  .bi-header,
+  .bi-filter-panel,
+  .bi-view-toolbar nav,
+  .bi-kpi,
+  .bi-chart-panel,
+  .bi-panel,
+  .bi-table-wrap,
+  .bi-empty-callout,
+  .bi-loading,
+  .bi-method-note,
+  .bi-select-popover,
+  .bi-tooltip
+) {
+  background: var(--gv8-card-bg) !important;
+  border: 0 !important;
+  border-radius: 26px !important;
+  color: #ffffff !important;
+  box-shadow: var(--gv8-card-shadow) !important;
+}
+
+html.theme-glassy-v8 .bi-root .bi-select-popover,
+html.theme-glassy-v8 .bi-root .bi-tooltip {
+  background: rgba(36, 31, 26, 0.94) !important;
+  backdrop-filter: blur(28px) saturate(1.8) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(1.8) !important;
+}
+
+html.theme-glassy-v8 .bi-root .bi-view-toolbar nav {
+  border-radius: 999px !important;
+  padding: 4px !important;
+  background: rgba(0, 0, 0, 0.18) !important;
+}
+
+html.theme-glassy-v8 .bi-root :is(.bi-source-line, .bi-footer) {
+  background: transparent !important;
+  border-color: var(--gv8-line) !important;
+  color: var(--gv8-muted) !important;
+}
+
+html.theme-glassy-v8 .bi-root .bi-eyebrow,
+html.theme-glassy-v8 .bi-root .bi-methodology h3,
+html.theme-glassy-v8 .bi-root .bi-premium-label {
+  color: var(--gv8-blue-hi) !important;
+}
+
+html.theme-glassy-v8 .bi-root .bi-premium-label {
+  background: rgba(121, 172, 255, 0.20) !important;
+  border: 1px solid rgba(121, 172, 255, 0.36) !important;
+  border-radius: 999px !important;
+}
+
+html.theme-glassy-v8 .bi-root :is(
+  .bi-brand h1,
+  .bi-kpi > strong,
+  .bi-chart-panel-header h3,
+  .bi-panel-heading h2,
+  .bi-methodology h2,
+  .bi-source-line strong,
+  .bi-tooltip > strong,
+  .bi-tooltip-row b,
+  .bi-orders-table td > strong,
+  .bi-order-details dd,
+  .bi-order-details h3
+) {
+  color: #ffffff !important;
+}
+
+html.theme-glassy-v8 .bi-root :is(
+  .bi-brand p,
+  .bi-field-label,
+  .bi-kpi > div,
+  .bi-kpi p,
+  .bi-filter-bottom p,
+  .bi-period-shortcuts,
+  .bi-filter-summary > span,
+  .bi-presets > span,
+  .bi-chart-panel-header p,
+  .bi-legend-item,
+  .bi-panel-heading p,
+  .bi-sort,
+  .bi-orders-table small,
+  .bi-order-details dt,
+  .bi-detail-note,
+  .bi-narrative-preview,
+  .bi-pagination,
+  .bi-methodology p,
+  .bi-loading p,
+  .bi-empty-callout p,
+  .bi-select-footer,
+  .bi-select-options p
+) {
+  color: var(--gv8-muted) !important;
+}
+
+html.theme-glassy-v8 .bi-root input,
+html.theme-glassy-v8 .bi-root select,
+html.theme-glassy-v8 .bi-root .bi-select-trigger,
+html.theme-glassy-v8 .bi-root .bi-search,
+html.theme-glassy-v8 .bi-root .bi-select-search,
+html.theme-glassy-v8 .bi-root .bi-chart-empty {
+  background: rgba(20, 17, 14, 0.42) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 999px !important;
+  color: #ffffff !important;
+  color-scheme: dark !important;
+}
+
+html.theme-glassy-v8 .bi-root .bi-search {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding: 0 14px !important;
+}
+
+html.theme-glassy-v8 .bi-root .bi-search > svg {
+  flex-shrink: 0 !important;
+  color: rgba(255, 255, 255, 0.72) !important;
+}
+
+html.theme-glassy-v8 .app-shell .bi-root .bi-search input:not([type="checkbox"]),
+html.theme-glassy-v8 .app-shell .bi-root .bi-select-search input:not([type="checkbox"]) {
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding-left: 4px !important;
+}
+
+html.theme-glassy-v8 .bi-root .bi-button-primary {
+  background: linear-gradient(180deg, #6aa6ff, #3b7ef0) !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 10px 24px -10px rgba(59, 126, 240, 0.85) !important;
+}
+
+html.theme-glassy-v8 .bi-root .bi-button.is-active,
+html.theme-glassy-v8 .bi-root .bi-view-toolbar nav button[aria-pressed="true"] {
+  background: var(--gv8-fill-3) !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  color: #ffffff !important;
+  box-shadow: var(--gv8-rim) !important;
+}
+
+html.theme-glassy-v8 .bi-root .bi-view-toolbar nav button:not([aria-pressed="true"]) {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  color: var(--gv8-muted) !important;
+}
+
+html.theme-glassy-v8 .bi-root :is(
+  .bi-button:not(.bi-button-primary):not(.is-active),
+  .bi-presets button,
+  .bi-period-shortcuts button,
+  .bi-filter-summary small,
+  .bi-pagination button,
+  .bi-detail-button,
+  .bi-chart-actions button,
+  .bi-select-options small
+) {
+  background: var(--gv8-fill) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 999px !important;
+  color: #ffffff !important;
+}
+
+html.theme-glassy-v8 .bi-root .bi-orders-table th {
+  background: rgba(34, 29, 25, 0.90) !important;
+  color: var(--gv8-faint) !important;
+  border-bottom: 1px solid var(--gv8-line) !important;
+}
+
+html.theme-glassy-v8 .bi-root .bi-orders-table td {
+  color: var(--gv8-ink-2) !important;
+  border-bottom-color: rgba(255, 255, 255, 0.07) !important;
+}
+
+html.theme-glassy-v8 .bi-root .bi-orders-table tbody tr:hover td {
+  background: rgba(255, 255, 255, 0.06) !important;
+}
+
+html.theme-glassy-v8 .bi-root .bi-full-narrative {
+  background: rgba(20, 17, 14, 0.44) !important;
+  border-color: var(--gv8-line) !important;
+  border-radius: 16px !important;
+  color: #ffffff !important;
+}
+
+html.theme-glassy-v8 .bi-charts {
+  --bi-green: #4f8ff7 !important;
+  --bi-slate-900: #ffffff !important;
+  --bi-slate-700: rgba(255, 255, 255, 0.88) !important;
+  --bi-slate-500: rgba(255, 255, 255, 0.68) !important;
+  --bi-slate-300: rgba(255, 255, 255, 0.15) !important;
+  --bi-slate-200: rgba(255, 255, 255, 0.09) !important;
+  --bi-slate-100: rgba(255, 255, 255, 0.05) !important;
+  color: #ffffff !important;
+}
+
+/* ── 12. Lavagem & Lubrificação Module (.lavagem-premium & .lub-module) ────── */
+html.theme-glassy-v8 .app-shell .lavagem-premium,
+html.dark.theme-glassy-v8 .app-shell .lavagem-premium {
+  --bg-primary: #2d2722 !important;
+  --bg-secondary: rgba(44, 38, 33, 0.82) !important;
+  --bg-tertiary: rgba(255, 255, 255, 0.08) !important;
+  --bg-card: rgba(34, 30, 26, 0.72) !important;
+  --bg-hover: rgba(255, 255, 255, 0.11) !important;
+  --border-primary: rgba(255, 255, 255, 0.15) !important;
+  --border-secondary: rgba(255, 255, 255, 0.09) !important;
+  --text-primary: #ffffff !important;
+  --text-secondary: rgba(255, 255, 255, 0.88) !important;
+  --text-tertiary: rgba(255, 255, 255, 0.74) !important;
+  --text-muted: rgba(255, 255, 255, 0.72) !important;
+  --brand-green: #4f8ff7 !important;
+  --glass-card-bg: rgba(34, 30, 26, 0.68) !important;
+  --glass-card-border: rgba(255, 255, 255, 0.16) !important;
+  --glass-input-bg: rgba(20, 17, 14, 0.46) !important;
+  --glass-input-border: rgba(255, 255, 255, 0.16) !important;
+
+  --lavagem-ivory: transparent !important;
+  --lavagem-ivory-deep: rgba(24, 20, 17, 0.56) !important;
+  --lavagem-surface: rgba(255, 255, 255, 0.08) !important;
+  --lavagem-surface-soft: rgba(255, 255, 255, 0.06) !important;
+  --lavagem-cream: rgba(255, 255, 255, 0.06) !important;
+  --lavagem-green: #ffffff !important;
+  --lavagem-green-deep: #ffffff !important;
+  --lavagem-green-medium: #79acff !important;
+  --lavagem-ink: #ffffff !important;
+  --lavagem-muted: rgba(255, 255, 255, 0.72) !important;
+  --lavagem-line: rgba(255, 255, 255, 0.13) !important;
+
+  --lub-green: #ffffff !important;
+  --lub-green-dark: #4f8ff7 !important;
+  --lub-green-soft: rgba(79, 143, 247, 0.20) !important;
+  --lub-muted: rgba(255, 255, 255, 0.72) !important;
+  --lub-text: #ffffff !important;
+  --lub-bg: transparent !important;
+  --lub-surface: rgba(255, 255, 255, 0.08) !important;
+  --lub-soft: rgba(20, 17, 14, 0.48) !important;
+  --lub-hover: rgba(255, 255, 255, 0.08) !important;
+  --lub-line: rgba(255, 255, 255, 0.11) !important;
+
+  background: transparent !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  color-scheme: dark !important;
+}
+
+html.theme-glassy-v8 .app-shell .lavagem-premium > .lavagem-premium-ribbons,
+html.theme-glassy-v8 .app-shell .apoio-reference > .apoio-reference-ribbons {
+  display: none !important;
+}
+
+html.theme-glassy-v8 .app-shell .lavagem-premium > .lavagem-premium-hero,
+html.theme-glassy-v8 .app-shell .lavagem-premium .lavagem-premium-header,
+html.theme-glassy-v8 .app-shell .lavagem-premium .lub-module :is(.lub-kpi, .lub-filter-panel, .lub-table-panel, .lub-schedule-card),
+html.theme-glassy-v8 .app-shell .lavagem-premium .lavagem-premium-body > p[role="note"],
+html.theme-glassy-v8 .app-shell .lavagem-premium .lavagem-premium-body section[style*="linear-gradient"] {
+  background: var(--gv8-card-bg) !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: 26px !important;
+  box-shadow: var(--gv8-card-shadow) !important;
+  color: #ffffff !important;
+}
+
+html.theme-glassy-v8 .app-shell .lavagem-premium > .lavagem-premium-hero {
+  min-height: auto !important;
+  margin: 0 auto 14px !important;
+  padding: 18px 22px !important;
+}
+
+html.theme-glassy-v8 .app-shell .lavagem-premium .lavagem-premium-brand h2 {
+  color: #ffffff !important;
+}
+
+html.theme-glassy-v8 .app-shell .lavagem-premium .lavagem-premium-brand p {
+  color: var(--gv8-blue-hi) !important;
+}
+
+/* Lavagem Tabs styled as Glassy V8 segmented control (.seg) */
+html.theme-glassy-v8 .app-shell .lavagem-premium .lavagem-premium-tabs {
+  background: rgba(0, 0, 0, 0.20) !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  padding: 4px !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.16) !important;
+}
+
+html.theme-glassy-v8 .app-shell .lavagem-premium .lavagem-premium-tabs > button[aria-current="page"] {
+  background: var(--gv8-fill-3) !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  color: #ffffff !important;
+  box-shadow: var(--gv8-rim) !important;
+}
+
+html.theme-glassy-v8 .app-shell .lavagem-premium .lavagem-premium-tabs > button:not([aria-current="page"]) {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  color: var(--gv8-muted) !important;
+}
+
+html.theme-glassy-v8 .app-shell .lavagem-premium .lavagem-premium-tabs > button:not([aria-current="page"]):hover {
+  color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+
+html.theme-glassy-v8 .app-shell .lavagem-premium .lavagem-premium-sync,
+html.theme-glassy-v8 .app-shell .lavagem-premium .lavagem-premium-body button[class*="bg-green-600"],
+html.theme-glassy-v8 .app-shell .lavagem-premium .lavagem-premium-body button[class*="bg-emerald-"],
+html.theme-glassy-v8 .app-shell .lavagem-premium .lavagem-premium-body .lub-edit,
+html.theme-glassy-v8 .lub-premium-modal .lub-modal button[class*="bg-green-600"] {
+  background: linear-gradient(180deg, #6aa6ff, #3b7ef0) !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 10px 24px -10px rgba(59, 126, 240, 0.85) !important;
+}
+
+html.theme-glassy-v8 .app-shell .lavagem-premium .lub-filter-panel .lub-chip.is-active,
+html.theme-glassy-v8 .app-shell .lavagem-premium .lavagem-premium-body .lub-toolbar button[class*="bg-[var(--brand-green)]"] {
+  background: #ffffff !important;
+  color: #1a1d23 !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  font-weight: 600 !important;
+}
+
+html.theme-glassy-v8 .app-shell .lavagem-premium .lub-filter-panel .lub-chip.is-active *,
+html.theme-glassy-v8 .app-shell .lavagem-premium .lavagem-premium-body .lub-toolbar button[class*="bg-[var(--brand-green)]"] * {
+  color: #1a1d23 !important;
+}
+
+html.theme-glassy-v8 .app-shell .lavagem-premium .lub-filter-panel .lub-chip:not(.is-active),
+html.theme-glassy-v8 .app-shell .lavagem-premium .lavagem-premium-body .lub-toolbar > div:last-child > button:not([class*="bg-[var(--brand-green)]"]):not([class*="bg-green-"]):not([class*="bg-amber-"]):not([aria-pressed="true"]) {
+  background: var(--gv8-fill) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 999px !important;
+  color: #ffffff !important;
+}
+
+html.theme-glassy-v8 .app-shell .lavagem-premium .lub-module .lub-table th,
+html.theme-glassy-v8 .app-shell .lavagem-premium .lub-module .lub-table th button,
+html.theme-glassy-v8 .app-shell .lavagem-premium .lub-module .lub-table thead .lub-actions-cell {
+  background: rgba(34, 29, 25, 0.94) !important;
+  color: var(--gv8-muted) !important;
+  border-bottom: 1px solid var(--gv8-line) !important;
+}
+
+html.theme-glassy-v8 .app-shell .lavagem-premium .lub-module .lub-table td {
+  background: transparent !important;
+  color: var(--gv8-ink-2) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07) !important;
+}
+
+html.theme-glassy-v8 .app-shell .lavagem-premium .lub-module .lub-table tbody tr:hover td {
+  background: rgba(255, 255, 255, 0.06) !important;
+}
+
+html.theme-glassy-v8 .app-shell .lavagem-premium .lub-module .lub-table .lub-actions-cell {
+  background: rgba(34, 29, 25, 0.92) !important;
+  border-left: 1px solid rgba(255, 255, 255, 0.10) !important;
+}
+
+html.theme-glassy-v8 .app-shell .lavagem-premium .lub-module .lub-fleet {
+  color: var(--gv8-blue-hi) !important;
+}
+
+html.theme-glassy-v8 .app-shell .lavagem-premium .lub-module .lub-detail {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  min-height: 30px !important;
+  margin-top: 6px !important;
+  padding: 4px 10px !important;
+  background: rgba(79, 143, 247, 0.20) !important;
+  border: 1px solid rgba(121, 172, 255, 0.42) !important;
+  border-radius: 999px !important;
+  color: #e0edff !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+}
+
+html.theme-glassy-v8 .app-shell .lavagem-premium .lub-module .lub-detail:hover,
+html.theme-glassy-v8 .app-shell .lavagem-premium .lub-module .lub-detail[aria-expanded="true"] {
+  background: #ffffff !important;
+  color: #1a1d23 !important;
+}
+
+html.theme-glassy-v8 .app-shell .lavagem-premium .lub-module .lub-narrative {
+  margin-top: 8px !important;
+  padding: 10px 12px !important;
+  border-radius: 14px !important;
+  background: rgba(22, 18, 15, 0.66) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  color: #ffffff !important;
+}
+
+html.theme-glassy-v8 .app-shell .lavagem-premium .lavagem-perf-soft-warning {
+  background: rgba(255, 210, 122, 0.16) !important;
+  border: 1px solid rgba(255, 210, 122, 0.36) !important;
+  border-radius: 18px !important;
+  color: #fff3d6 !important;
+}
+
+/* ── 13. Apoio, Reformas & Canavieiras (.maintenance-tracking & .apoio-*) ─── */
+html.theme-glassy-v8 .app-shell .maintenance-tracking,
+html.theme-glassy-v8 .app-shell .apoio-module,
+html.theme-glassy-v8 .app-shell .apoio-premium,
+html.theme-glassy-v8 .app-shell .apoio-reference,
+html.theme-glassy-v8 .app-shell .apoio-like-reformas {
+  --mt-bg: transparent !important;
+  --mt-surface: rgba(255, 255, 255, 0.08) !important;
+  --mt-soft: rgba(20, 17, 14, 0.44) !important;
+  --mt-line: rgba(255, 255, 255, 0.13) !important;
+  --mt-ink: #ffffff !important;
+  --mt-muted: rgba(255, 255, 255, 0.74) !important;
+  --mt-green: #7de9d8 !important;
+  --mt-green-dark: #4f8ff7 !important;
+  --apoio-surface: rgba(255, 255, 255, 0.08) !important;
+  --apoio-soft: rgba(20, 17, 14, 0.44) !important;
+  --apoio-line: rgba(255, 255, 255, 0.13) !important;
+  --apoio-ink: #ffffff !important;
+  --apoio-muted: rgba(255, 255, 255, 0.74) !important;
+  --apoio-green: #7de9d8 !important;
+  background: transparent !important;
+  color: #ffffff !important;
+  color-scheme: dark !important;
+}
+
+html.theme-glassy-v8 .app-shell .maintenance-tracking > .mt-ribbon-layer,
+html.theme-glassy-v8 .app-shell .apoio-reference > .apoio-ribbon-layer,
+html.theme-glassy-v8 .app-shell .apoio-premium::before,
+html.theme-glassy-v8 .app-shell .apoio-premium::after,
+html.theme-glassy-v8 .app-shell .maintenance-tracking .mt-hero::after {
+  display: none !important;
+}
+
+html.theme-glassy-v8 .app-shell .maintenance-tracking :is(
+  .mt-hero,
+  .mt-kpi,
+  .mt-toolbar,
+  .mt-controls,
+  .mt-filters,
+  .mt-order,
+  .mt-empty,
+  .mt-history,
+  .mt-quadrant,
+  .mt-table-scroll,
+  .apoio-hero,
+  .apoio-command-center,
+  .apoio-filter-center,
+  .apoio-sticky-search,
+  .apoio-closed-toggle,
+  .apoio-footer,
+  .apoio-op-controls,
+  .apoio-op-bucket,
+  .apoio-op-inspector,
+  .apoio-table-shell
+),
+html.theme-glassy-v8 .app-shell .apoio-image-reports section[aria-label] {
+  background: var(--gv8-card-bg) !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: 26px !important;
+  box-shadow: var(--gv8-card-shadow) !important;
+  color: #ffffff !important;
+}
+
+html.theme-glassy-v8 .app-shell .maintenance-tracking .apoio-direct-search-control {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 9px !important;
+  padding: 0 14px !important;
+  background: rgba(20, 17, 14, 0.46) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: 999px !important;
+  color: #ffffff !important;
+}
+
+html.theme-glassy-v8 .app-shell .maintenance-tracking .apoio-direct-search-control > svg {
+  flex-shrink: 0 !important;
+  color: rgba(255, 255, 255, 0.72) !important;
+}
+
+html.theme-glassy-v8 .app-shell .maintenance-tracking .apoio-direct-search-control input {
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding-left: 2px !important;
+  color: #ffffff !important;
+}
+
+html.theme-glassy-v8 .app-shell .maintenance-tracking .mt-status-tabs button:not([aria-pressed="true"]) b {
+  background: rgba(255, 255, 255, 0.15) !important;
+  color: #ffffff !important;
+  border-radius: 999px !important;
+}
+
+html.theme-glassy-v8 .app-shell .maintenance-tracking .mt-status-tabs button[aria-pressed="true"] b {
+  background: rgba(26, 29, 35, 0.12) !important;
+  color: #1a1d23 !important;
+  border-radius: 999px !important;
+}
+
+html.theme-glassy-v8 .app-shell .maintenance-tracking .apoio-direct-clear,
+html.theme-glassy-v8 .app-shell .maintenance-tracking .apoio-report-scope-btn:not(.is-active) {
+  background: var(--gv8-fill) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: 999px !important;
+  color: #ffffff !important;
+}
+
+html.theme-glassy-v8 .app-shell .maintenance-tracking .apoio-report-scope-btn.is-active {
+  background: #ffffff !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  color: #1a1d23 !important;
+  font-weight: 600 !important;
+}
+
+html.theme-glassy-v8 .app-shell .maintenance-tracking :where(h2, h3, h4, strong, dt, label),
+html.theme-glassy-v8 .app-shell .apoio-reference :where(h2, h3, h4, strong, dt, label) {
+  color: #ffffff !important;
+}
+
+html.theme-glassy-v8 .app-shell .maintenance-tracking :where(p, dd, small, summary span),
+html.theme-glassy-v8 .app-shell .apoio-reference :where(p, dd, small) {
+  color: var(--gv8-muted) !important;
+}
+
+html.theme-glassy-v8 .app-shell .maintenance-tracking :is(.mt-eyebrow, .mt-card-kicker, .mt-label, .apoio-eyebrow) {
+  color: var(--gv8-blue-hi) !important;
+}
+
+html.theme-glassy-v8 .app-shell .maintenance-tracking .mt-btn.mt-btn-primary,
+html.theme-glassy-v8 .app-shell .maintenance-tracking .mt-btn-primary {
+  background: linear-gradient(180deg, #6aa6ff, #3b7ef0) !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 10px 24px -10px rgba(59, 126, 240, 0.85) !important;
+}
+
+html.theme-glassy-v8 .app-shell .maintenance-tracking .mt-btn.mt-btn-primary *,
+html.theme-glassy-v8 .app-shell .maintenance-tracking .mt-btn-primary * {
+  color: #ffffff !important;
+}
+
+html.theme-glassy-v8 .app-shell .maintenance-tracking .mt-source-tag {
+  background: rgba(255, 255, 255, 0.10) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: 999px !important;
+  color: rgba(255, 255, 255, 0.90) !important;
+}
+
+html.theme-glassy-v8 .app-shell .maintenance-tracking .mt-source-line {
+  background: rgba(24, 20, 17, 0.36) !important;
+  border: 1px solid rgba(255, 255, 255, 0.10) !important;
+  border-radius: 18px !important;
+  color: var(--gv8-muted) !important;
+}
+
+html.theme-glassy-v8 .app-shell .maintenance-tracking .mt-visibility-bar {
+  background: var(--gv8-card-bg) !important;
+  border: 0 !important;
+  border-radius: 20px !important;
+  box-shadow: var(--gv8-card-shadow) !important;
+  color: #ffffff !important;
+}
+
+html.theme-glassy-v8 .app-shell .maintenance-tracking .mt-visibility-bar > span {
+  color: var(--gv8-ink-2) !important;
+}
+
+html.theme-glassy-v8 .app-shell .maintenance-tracking .mt-visibility-action {
+  background: var(--gv8-fill-2) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  border-radius: 999px !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+}
+
+html.theme-glassy-v8 .app-shell .maintenance-tracking .mt-visibility-action:hover {
+  background: var(--gv8-fill-3) !important;
+}
+
+html.theme-glassy-v8 .app-shell .maintenance-tracking :is(
+  .apoio-section-switcher button[aria-pressed="true"],
+  .mt-status-tabs button[aria-pressed="true"],
+  .mt-view-toggle button[aria-pressed="true"],
+  .apoio-view-toggle button[aria-pressed="true"],
+  .apoio-op-chip.is-active,
+  .apoio-op-groupby__btn.is-active
+) {
+  background: #ffffff !important;
+  border: 0 !important;
+  border-color: #ffffff !important;
+  border-radius: 999px !important;
+  color: #1a1d23 !important;
+  font-weight: 600 !important;
+  box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.45) !important;
+}
+
+html.theme-glassy-v8 .app-shell .maintenance-tracking :is(
+  .apoio-section-switcher button[aria-pressed="true"] *,
+  .mt-status-tabs button[aria-pressed="true"] *,
+  .mt-view-toggle button[aria-pressed="true"] *,
+  .apoio-view-toggle button[aria-pressed="true"] *,
+  .apoio-op-chip.is-active *,
+  .apoio-op-groupby__btn.is-active *
+) {
+  color: #1a1d23 !important;
+}
+
+html.theme-glassy-v8 .app-shell .maintenance-tracking :is(
+  .apoio-section-switcher button:not([aria-pressed="true"]),
+  .mt-status-tabs button:not([aria-pressed="true"]),
+  .mt-toolbar-actions button,
+  .mt-btn:not(.mt-btn-primary),
+  .apoio-op-chip:not(.is-active),
+  .mt-dossier-copy-btn
+) {
+  background: var(--gv8-fill) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: 999px !important;
+  color: #ffffff !important;
+}
+
+html.theme-glassy-v8 .app-shell .maintenance-tracking .apoio-section-switcher button:not([aria-pressed="true"]) * {
+  color: #ffffff !important;
+}
+
+html.theme-glassy-v8 .app-shell .apoio-module .apoio-view-toggle,
+html.theme-glassy-v8 .app-shell .maintenance-tracking .mt-view-toggle,
+html.theme-glassy-v8 .app-shell .apoio-op-groupby {
+  background: rgba(0, 0, 0, 0.20) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 999px !important;
+}
+
+html.theme-glassy-v8 .app-shell .apoio-module .apoio-orders-table thead th,
+html.theme-glassy-v8 .app-shell .apoio-module .apoio-orders-table thead th:first-child,
+html.theme-glassy-v8 .app-shell .maintenance-tracking .mt-table thead th {
+  background: rgba(34, 29, 25, 0.94) !important;
+  color: var(--gv8-muted) !important;
+  border-bottom: 1px solid var(--gv8-line) !important;
+}
+
+html.theme-glassy-v8 .app-shell .apoio-module .apoio-orders-table tbody td,
+html.theme-glassy-v8 .app-shell .apoio-module .apoio-orders-table tbody th,
+html.theme-glassy-v8 .app-shell .maintenance-tracking .mt-table tbody td {
+  background: rgba(38, 33, 28, 0.56) !important;
+  color: var(--gv8-ink-2) !important;
+  border-bottom-color: rgba(255, 255, 255, 0.07) !important;
+}
+
+html.theme-glassy-v8 .app-shell .apoio-module .apoio-orders-table tbody tr.is-odd :is(td, th) {
+  background: rgba(46, 40, 34, 0.62) !important;
+}
+
+html.theme-glassy-v8 .app-shell .apoio-module .apoio-orders-table .apoio-table-fleet-cell {
+  background: rgba(32, 28, 24, 0.92) !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.10) !important;
+}
+
+html.theme-glassy-v8 .app-shell .apoio-module .apoio-orders-table .apoio-table-fleet-cell strong {
+  color: var(--gv8-blue-hi) !important;
+}
+
+html.theme-glassy-v8 .app-shell .apoio-module .apoio-multi-select-popover,
+html.theme-glassy-v8 .app-shell .apoio-module .apoio-group-fleet-picker {
+  background: rgba(46, 40, 34, 0.94) !important;
+  backdrop-filter: blur(32px) saturate(1.8) !important;
+  -webkit-backdrop-filter: blur(32px) saturate(1.8) !important;
+  border: 0 !important;
+  border-radius: 22px !important;
+  box-shadow: var(--gv8-rim), 0 28px 64px -20px rgba(0, 0, 0, 0.62) !important;
+  color: #ffffff !important;
+}
+
+html.theme-glassy-v8 .app-shell .apoio-op-item.is-selected {
+  background: rgba(79, 143, 247, 0.20) !important;
+}
+
+html.theme-glassy-v8 .app-shell .apoio-op-inline-dossier,
+html.theme-glassy-v8 .app-shell .apoio-dossier__grid > div,
+html.theme-glassy-v8 .app-shell .apoio-dossier__narrative {
+  background: rgba(22, 18, 15, 0.56) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+/* ── 14. Modo TV, Configurações (EquipmentImageManager) & Portaled Modals ──── */
+html.theme-glassy-v8 .tv-monitor {
+  background: transparent !important;
+  color: #ffffff !important;
+}
+
+html.theme-glassy-v8 .tv-monitor :is(.tv-summary, .tv-order),
+html.theme-glassy-v8 .tv-dialog,
+html.theme-glassy-v8 .app-shell .equipment-image-manager :is(
+  .equipment-image-manager__header,
+  .equipment-image-manager__preview-card,
+  .equipment-image-manager__form,
+  .equipment-image-manager__login
+) {
+  background: var(--gv8-card-bg) !important;
+  border: 0 !important;
+  border-radius: 26px !important;
+  box-shadow: var(--gv8-card-shadow) !important;
+  color: #ffffff !important;
+}
+
+html.theme-glassy-v8 .app-shell .equipment-image-manager {
+  --eim-ink: #ffffff !important;
+  --eim-muted: rgba(255, 255, 255, 0.72) !important;
+  --eim-line: rgba(255, 255, 255, 0.14) !important;
+  --eim-panel: rgba(255, 255, 255, 0.08) !important;
+  --eim-soft: rgba(255, 255, 255, 0.08) !important;
+  --eim-green: #79acff !important;
+  --eim-green-dark: #ffffff !important;
+  color: #ffffff !important;
+}
+
+html.theme-glassy-v8 .app-shell .equipment-image-manager__button.is-primary {
+  background: linear-gradient(180deg, #6aa6ff, #3b7ef0) !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  color: #ffffff !important;
+}
+
+html.theme-glassy-v8 .app-shell .equipment-image-manager__role,
+html.theme-glassy-v8 .app-shell .equipment-image-manager__role.is-viewer,
+html.theme-glassy-v8 .app-shell .equipment-image-manager__button.is-quiet {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border: 1px solid rgba(255, 255, 255, 0.20) !important;
+  border-radius: 999px !important;
+  color: #ffffff !important;
+}
+
+html.theme-glassy-v8 .app-shell .equipment-image-manager__role.is-editor {
+  background: rgba(125, 233, 216, 0.18) !important;
+  border-color: rgba(125, 233, 216, 0.42) !important;
+  color: #dcfff9 !important;
+}
+
+html.theme-glassy-v8 .lub-premium-modal {
+  background: rgba(18, 14, 10, 0.56) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  color-scheme: dark !important;
+}
+
+html.theme-glassy-v8 .historico-frota-modal .historico-frota-card,
+html.theme-glassy-v8 .lub-premium-modal .lub-modal,
+html.theme-glassy-v8 [role="dialog"] .rounded-2xl {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.02) 40%),
+    rgba(56, 49, 43, 0.90) !important;
+  backdrop-filter: blur(36px) saturate(1.8) !important;
+  -webkit-backdrop-filter: blur(36px) saturate(1.8) !important;
+  border: 0 !important;
+  border-radius: 28px !important;
+  box-shadow: var(--gv8-rim), 0 40px 90px -24px rgba(0, 0, 0, 0.65) !important;
+  color: #ffffff !important;
+}
+
+html.theme-glassy-v8 .lub-premium-modal .lub-modal :is(input, select, textarea) {
+  background: rgba(22, 18, 15, 0.66) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: 14px !important;
+  color: #ffffff !important;
+}
+
+/* ── 15. Responsive Flat Layout (Tablets & Mobile <= 1120px) ───────────────── */
+html.theme-glassy-v8 .app-shell.gv8-stage[data-gv8-layout="flat"] {
+  position: relative;
+  display: block;
+  place-items: normal;
+  height: auto;
+  min-height: 100dvh;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+html.theme-glassy-v8 [data-gv8-layout="flat"] .gv8-space {
+  width: 100%;
+  max-width: none;
+  height: auto;
+  max-height: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px 12px 26px;
+  perspective: none;
+}
+
+html.theme-glassy-v8 [data-gv8-layout="flat"] .gv8-space > * {
+  transform: none !important;
+  translate: none !important;
+  animation-name: gv8Rise;
+}
+
+html.theme-glassy-v8 [data-gv8-layout="flat"] .app-shell .shell-sidebar.gv8-side,
+html.theme-glassy-v8 [data-gv8-layout="flat"] .shell-sidebar.gv8-side {
+  order: 1;
+  width: 100% !important;
+  min-width: 0 !important;
+  height: auto !important;
+  border-radius: 26px !important;
+  transform: none !important;
+}
+
+html.theme-glassy-v8 [data-gv8-layout="flat"] .shell-sidebar.gv8-side .shell-sidebar__panel {
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 8px 10px !important;
+  height: auto !important;
+}
+
+html.theme-glassy-v8 [data-gv8-layout="flat"] .shell-sidebar__brand.gv8-ws {
+  padding: 0 6px 0 0 !important;
+  margin-bottom: 0 !important;
+  border-bottom: 0 !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+html.theme-glassy-v8 [data-gv8-layout="flat"] .shell-sidebar__brand.gv8-ws .shell-sidebar__brand-copy {
+  display: none !important;
+}
+
+html.theme-glassy-v8 [data-gv8-layout="flat"] .shell-sidebar__logo {
+  width: 38px !important;
+  height: 38px !important;
+  flex: 0 0 38px !important;
+}
+
+html.theme-glassy-v8 [data-gv8-layout="flat"] .shell-sidebar__nav.gv8-nav {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 4px !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  padding: 0 !important;
+  scrollbar-width: none;
+}
+
+html.theme-glassy-v8 [data-gv8-layout="flat"] .shell-sidebar__nav.gv8-nav::-webkit-scrollbar {
+  display: none;
+}
+
+html.theme-glassy-v8 [data-gv8-layout="flat"] .shell-nav-section,
+html.theme-glassy-v8 [data-gv8-layout="flat"] .shell-sidebar__footer,
+html.theme-glassy-v8 [data-gv8-layout="flat"] .gv8-nav-ind,
+html.theme-glassy-v8 [data-gv8-layout="flat"] .gv8-main::after,
+html.theme-glassy-v8 [data-gv8-layout="flat"] .gv8-grabber {
+  display: none !important;
+}
+
+html.theme-glassy-v8 [data-gv8-layout="flat"] .shell-nav-item.gv8-nav-item {
+  width: auto !important;
+  flex: 0 0 auto !important;
+  height: 38px !important;
+  min-height: 38px !important;
+  padding: 0 12px !important;
+  white-space: nowrap !important;
+}
+
+html.theme-glassy-v8 [data-gv8-layout="flat"] .shell-nav-item.gv8-nav-item.is-active {
+  background: rgba(255, 255, 255, 0.18) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24) !important;
+}
+
+html.theme-glassy-v8 [data-gv8-layout="flat"] .calda-viewport-frame.gv8-main {
+  order: 2;
+  border-radius: 28px !important;
+  height: auto !important;
+  overflow: visible !important;
+}
+
+html.theme-glassy-v8 [data-gv8-layout="flat"] .gv8-page-scroll {
+  overflow: visible !important;
+  padding: 16px !important;
+}
+
+html.theme-glassy-v8 [data-gv8-layout="flat"] .gv8-right {
+  order: 3;
+  width: 100% !important;
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+  transform: none !important;
+}
+
+html.theme-glassy-v8 [data-gv8-layout="flat"] .gv8-space.no-right .gv8-right {
+  display: none !important;
+}
+
+@media (max-width: 820px) {
+  html.theme-glassy-v8 .gv8-set-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  html.theme-glassy-v8 .gv8-quick-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  html.theme-glassy-v8 .app-shell .shell-header.gv8-ov-head {
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+    padding: 14px 16px !important;
+  }
+  html.theme-glassy-v8 .gv8-head-copy {
+    flex: 1 0 100% !important;
+    width: 100% !important;
+    padding-right: 0 !important;
+  }
+  html.theme-glassy-v8 .gv8-ov-tools {
+    width: 100%;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  html.theme-glassy-v8 .gv8-round-btn.lg,
+  html.theme-glassy-v8 .app-shell .shell-header__notification > div > button {
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    min-height: 36px !important;
+  }
+  html.theme-glassy-v8 .gv8-sync {
+    height: 36px;
+    padding: 0 11px;
+  }
+  html.theme-glassy-v8 .gv8-sync small {
+    display: none;
+  }
+  html.theme-glassy-v8 .gv8-ov-me {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+@media (max-width: 520px) {
+  html.theme-glassy-v8 .gv8-ov-tools {
+    flex-wrap: nowrap;
+    gap: 5px;
+  }
+  html.theme-glassy-v8 .gv8-round-btn.lg,
+  html.theme-glassy-v8 .app-shell .shell-header__notification > div > button {
+    width: 33px !important;
+    height: 33px !important;
+    min-width: 33px !important;
+    min-height: 33px !important;
+  }
+  html.theme-glassy-v8 .gv8-sync {
+    height: 33px;
+    padding: 0 9px;
+    gap: 5px;
+  }
+  html.theme-glassy-v8 .gv8-sync b {
+    font-size: 11px;
+  }
+  html.theme-glassy-v8 .gv8-ov-me {
+    width: 35px;
+    height: 35px;
+  }
+}
+
+/* ── 16. Exact Glassy Dashboard V8 Keyframes & Motion Controls ─────────────── */
+@keyframes gv8EnvIn {
+  from {
+    opacity: 0;
+    transform: scale(1.1);
+    filter: blur(16px);
+  }
+}
+
+@keyframes gv8MainIn {
+  from {
+    transform: translateZ(-320px);
+  }
+}
+
+@keyframes gv8SideIn {
+  from {
+    transform: translateZ(-240px) rotateY(calc(var(--gv8-curve) + 40deg));
+  }
+}
+
+@keyframes gv8RightIn {
+  from {
+    transform: translateZ(-240px) rotateY(calc(var(--gv8-curve) * -1 - 40deg));
+  }
+}
+
+@keyframes gv8SlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-14px);
+  }
+}
+
+@keyframes gv8PageIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.995);
+  }
+}
+
+@keyframes gv8CardIn {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.975);
+  }
+}
+
+@keyframes gv8WordIn {
+  from {
+    opacity: 0;
+    transform: translateY(70%) rotate(2deg);
+    filter: blur(10px);
+  }
+}
+
+@keyframes gv8RiseBlur {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+    filter: blur(6px);
+  }
+}
+
+@keyframes gv8Rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@keyframes gv8Fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes gv8Pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+@keyframes gv8BarUp {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes gv8Draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes gv8Drift {
+  to {
+    background-position: 400px 120px;
+  }
+}
+
+@keyframes gv8Pulse {
+  50% {
+    box-shadow: 0 0 0 7px rgba(125, 233, 216, 0);
+  }
+}
+
+@keyframes gv8Blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@keyframes gv8Spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes gv8TipIn {
+  from {
+    opacity: 0;
+    scale: 0.85;
+  }
+}
+
+@keyframes gv8SheetIn {
+  from {
+    opacity: 0;
+    transform: translateY(26px) scale(0.92);
+  }
+}
+
+@keyframes gv8ToastIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.85);
+  }
+}
+
+/* Toggleable Animations switch + OS prefers-reduced-motion */
+html.theme-glassy-v8 [data-gv8-motion="off"] *,
+html.theme-glassy-v8 [data-gv8-motion="off"] *::before,
+html.theme-glassy-v8 [data-gv8-motion="off"] *::after {
+  animation-duration: 0.001s !important;
+  animation-delay: 0s !important;
+  transition-duration: 0.001s !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.theme-glassy-v8 .app-shell *,
+  html.theme-glassy-v8 .app-shell *::before,
+  html.theme-glassy-v8 .app-shell *::after {
+    animation-duration: 0.001s !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.001s !important;
+  }
+}

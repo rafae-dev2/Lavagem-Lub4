@@ -23,6 +23,7 @@ const LIGHT_THEMES = new Set<Theme>(['light', 'rose', 'arctic', 'lavender', 'gla
 const EMERALD_THEMES = new Set<Theme>(['verdan', 'forest']);
 
 const THEME_HALO_OPACITIES: Record<Theme, number> = {
+  'glassy-v8': 0.16,
   verdan: 0.42,
   'black-cyan': 0.34,
   forest: 0.44,
@@ -47,6 +48,7 @@ const THEME_HALO_OPACITIES: Record<Theme, number> = {
 const THEME_PALETTES: Partial<
   Record<Theme, { accentColor: string; secondaryColor: string; glowColor: string }>
 > = {
+  'glassy-v8': { accentColor: '#4f8ff7', secondaryColor: '#7de9d8', glowColor: 'rgba(79, 143, 247, 0.22)' },
   verdan: { accentColor: '#b7ed40', secondaryColor: '#4ade80', glowColor: 'rgba(183, 237, 64, 0.24)' },
   'black-cyan': { accentColor: '#06b6d4', secondaryColor: '#0284c7', glowColor: 'rgba(6, 182, 212, 0.22)' },
   forest: { accentColor: '#4ade80', secondaryColor: '#22c55e', glowColor: 'rgba(74, 222, 128, 0.24)' },

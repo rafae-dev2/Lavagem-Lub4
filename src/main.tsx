@@ -17,6 +17,7 @@ import './styles/liquid-glass-v18.css';
 import './styles/dashboard-v32.css';
 import './styles/vitrea.css';
 import './styles/calda.css';
+import './styles/glassy-v8.css';
 import './styles/card-tilt.css';
 import { registerAppServiceWorker } from './lib/serviceWorkerRegistration';
 

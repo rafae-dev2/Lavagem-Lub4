@@ -689,6 +689,8 @@ const AppInner = React.memo(function AppInner() {
       onMarkAsRead={markAsRead}
       onMarkAllAsRead={markAllAsRead}
       onClearAll={clearAll}
+      schedules={visibleSchedules}
+      dashboardStats={visibleStats}
     >
       {showPendingBanner && (
         <div

@@ -1,6 +1,6 @@
 import EquipmentImageManager from '../components/EquipmentImageManager';
 import PWAInstallButton from '../components/PWAInstallButton';
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { getStoredConfig, testSupabaseConnection } from "../lib/sheetsService";
 import {
   SUPABASE_URL,
@@ -18,19 +18,41 @@ import {
   Truck,
 } from "lucide-react";
 import { useTheme } from "../contexts/ThemeContext";
+import { GlassyV8SpatialControlsGrid } from "../components/GlassyV8SpatialSheet";
+import {
+  GLASSY_V8_DEFAULTS,
+  GLASSY_V8_EVENT,
+  readGlassyV8Settings,
+  saveGlassyV8Settings,
+  type GlassyV8SpatialSettings,
+} from "../lib/glassyV8Spatial";
 
 interface Props {
   onRefresh: () => void;
 }
 
 export default function Configuracoes({ onRefresh }: Props) {
-  const { isDark } = useTheme();
+  const { isDark, theme } = useTheme();
+  const isGlassyV8 = theme === "glassy-v8";
   const config = getStoredConfig();
   const [testing, setTesting] = useState(false);
+  const [gv8Spatial, setGv8Spatial] = useState<GlassyV8SpatialSettings>(() =>
+    readGlassyV8Settings(),
+  );
   const [testResult, setTestResult] = useState<{
     ok: boolean;
     msg: string;
   } | null>(null);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const onSpatial = (event: Event) => {
+      const detail = (event as CustomEvent<GlassyV8SpatialSettings>).detail;
+      if (detail) setGv8Spatial(detail);
+    };
+    window.addEventListener(GLASSY_V8_EVENT, onSpatial);
+    return () => window.removeEventListener(GLASSY_V8_EVENT, onSpatial);
+  }, []);
 
   const testSupabase = async () => {
     setTesting(true);
@@ -60,7 +82,32 @@ export default function Configuracoes({ onRefresh }: Props) {
     SUPABASE_ANON_KEY.substring(0, 24) + "…" + SUPABASE_ANON_KEY.slice(-8);
 
   return (
-    <div className="space-y-6 fade-in max-w-2xl">
+    <div className={`space-y-6 fade-in ${isGlassyV8 ? "max-w-5xl" : "max-w-2xl"}`}>
+      {isGlassyV8 && (
+        <section className="space-y-3" aria-label="Configurações espaciais Glassy Dashboard V8">
+          <div className="flex items-end justify-between gap-4 flex-wrap">
+            <div>
+              <h2 className="gv8-settings-title">Espaço &amp; Vidro V8</h2>
+              <p className="text-sm text-[var(--text-muted)]">
+                Molde a curvatura 3D, profundidade, desfoque e animações ao redor da usina
+              </p>
+            </div>
+            <button
+              type="button"
+              className="gv8-chip"
+              onClick={() => setGv8Spatial(saveGlassyV8Settings({ ...GLASSY_V8_DEFAULTS }))}
+            >
+              Restaurar padrão
+            </button>
+          </div>
+          <GlassyV8SpatialControlsGrid
+            spatial={gv8Spatial}
+            onChange={(next) => setGv8Spatial(saveGlassyV8Settings(next))}
+            onReset={() => setGv8Spatial(saveGlassyV8Settings({ ...GLASSY_V8_DEFAULTS }))}
+          />
+        </section>
+      )}
+
       <div>
         <h2
           className={`text-xl font-bold ${isDark ? "text-[var(--text-primary)]" : "text-gray-900"}`}

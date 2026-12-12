@@ -71,6 +71,7 @@ function renderCustomPieLabel({
 
 export default function Dashboard({ schedules, allSchedules, stats, loading, error }: Props) {
   const { isDark, theme } = useTheme();
+  const isGlassyV8 = theme === 'glassy-v8';
   const isVerdan = theme === 'verdan';
   const isLiquidGlassV18 = theme === 'liquid-glass-v18';
   const isDashboardV32 = theme === 'dashboard-v32';
@@ -153,17 +154,17 @@ export default function Dashboard({ schedules, allSchedules, stats, loading, err
 
   // ─── Paleta de cores dinâmica ────────────────────────────────────────────────
   const C = {
-    atrasado:   isCalda ? '#f47c67' : isVitrea ? '#f6a59c' : isDashboardV32 ? '#fb7185' : isLiquidGlassV18 ? '#fb7185' : isVerdan ? '#f87171' : isDark ? '#fc8181' : '#ef4444',
-    pendente:   isCalda ? '#f4be5e' : isVitrea ? '#f3cd7e' : isDashboardV32 ? '#fbbf24' : isLiquidGlassV18 ? '#fbbf24' : isVerdan ? '#fbbf24' : isDark ? '#fbbf24' : '#f59e0b',
-    programado: isCalda ? '#1e9bf0' : isVitrea ? '#7aaef0' : isDashboardV32 ? '#f97316' : isLiquidGlassV18 ? '#60a5fa' : isVerdan ? '#38bdf8' : isDark ? '#4fd1c5' : '#3b82f6',
-    encerrado:  isCalda ? '#34d399' : isVitrea ? '#68c0b8' : isDashboardV32 ? '#10b981' : isLiquidGlassV18 ? '#34d399' : isVerdan ? '#b7ed40' : isDark ? '#38b2ac' : '#22c55e',
-    grid:       isCalda ? 'rgba(255, 255, 255, 0.09)' : isVitrea ? 'rgba(255, 255, 255, 0.08)' : isDashboardV32 ? 'rgba(255, 255, 255, 0.06)' : isLiquidGlassV18 ? 'rgba(255, 255, 255, 0.08)' : isDark ? 'rgba(208, 236, 182, 0.08)' : '#f0f0f0',
-    axis:       isCalda ? '#c2c7d0' : isVitrea ? '#b6c0d1' : isDashboardV32 ? '#9ca3af' : isLiquidGlassV18 ? 'rgba(241, 245, 249, 0.70)' : isVerdan ? '#8ea594' : isDark ? '#9a9a9a' : '#9ca3af',
+    atrasado:   isGlassyV8 ? '#ff8a8a' : isCalda ? '#f47c67' : isVitrea ? '#f6a59c' : isDashboardV32 ? '#fb7185' : isLiquidGlassV18 ? '#fb7185' : isVerdan ? '#f87171' : isDark ? '#fc8181' : '#ef4444',
+    pendente:   isGlassyV8 ? '#ffd27a' : isCalda ? '#f4be5e' : isVitrea ? '#f3cd7e' : isDashboardV32 ? '#fbbf24' : isLiquidGlassV18 ? '#fbbf24' : isVerdan ? '#fbbf24' : isDark ? '#fbbf24' : '#f59e0b',
+    programado: isGlassyV8 ? '#4f8ff7' : isCalda ? '#1e9bf0' : isVitrea ? '#7aaef0' : isDashboardV32 ? '#f97316' : isLiquidGlassV18 ? '#60a5fa' : isVerdan ? '#38bdf8' : isDark ? '#4fd1c5' : '#3b82f6',
+    encerrado:  isGlassyV8 ? '#7de9d8' : isCalda ? '#34d399' : isVitrea ? '#68c0b8' : isDashboardV32 ? '#10b981' : isLiquidGlassV18 ? '#34d399' : isVerdan ? '#b7ed40' : isDark ? '#38b2ac' : '#22c55e',
+    grid:       isGlassyV8 ? 'rgba(255, 255, 255, 0.10)' : isCalda ? 'rgba(255, 255, 255, 0.09)' : isVitrea ? 'rgba(255, 255, 255, 0.08)' : isDashboardV32 ? 'rgba(255, 255, 255, 0.06)' : isLiquidGlassV18 ? 'rgba(255, 255, 255, 0.08)' : isDark ? 'rgba(208, 236, 182, 0.08)' : '#f0f0f0',
+    axis:       isGlassyV8 ? 'rgba(255, 255, 255, 0.64)' : isCalda ? '#c2c7d0' : isVitrea ? '#b6c0d1' : isDashboardV32 ? '#9ca3af' : isLiquidGlassV18 ? 'rgba(241, 245, 249, 0.70)' : isVerdan ? '#8ea594' : isDark ? '#9a9a9a' : '#9ca3af',
     tooltip:    {
-      background: isCalda ? 'rgba(42, 44, 49, 0.96)' : isVitrea ? 'rgba(28, 28, 32, 0.94)' : isDashboardV32 ? 'rgba(20, 21, 25, 0.96)' : isLiquidGlassV18 ? 'rgba(20, 19, 23, 0.92)' : isVerdan ? 'rgba(10, 21, 14, 0.94)' : isDark ? '#253347' : '#ffffff',
-      border: `1px solid ${isCalda ? 'rgba(255, 255, 255, 0.22)' : isVitrea ? 'rgba(255, 255, 255, 0.18)' : isDashboardV32 ? 'rgba(255, 255, 255, 0.12)' : isLiquidGlassV18 ? 'rgba(255, 255, 255, 0.18)' : isVerdan ? 'rgba(183, 237, 64, 0.35)' : isDark ? 'rgba(255,255,255,0.08)' : '#e5e7eb'}`,
-      borderRadius: isCalda || isVitrea ? 16 : 14,
-      color: isCalda ? '#ffffff' : isVitrea ? '#f3f3f6' : isDark ? '#eef6ec' : '#111827',
+      background: isGlassyV8 ? 'rgba(26, 22, 18, 0.90)' : isCalda ? 'rgba(42, 44, 49, 0.96)' : isVitrea ? 'rgba(28, 28, 32, 0.94)' : isDashboardV32 ? 'rgba(20, 21, 25, 0.96)' : isLiquidGlassV18 ? 'rgba(20, 19, 23, 0.92)' : isVerdan ? 'rgba(10, 21, 14, 0.94)' : isDark ? '#253347' : '#ffffff',
+      border: `1px solid ${isGlassyV8 ? 'rgba(255, 255, 255, 0.14)' : isCalda ? 'rgba(255, 255, 255, 0.22)' : isVitrea ? 'rgba(255, 255, 255, 0.18)' : isDashboardV32 ? 'rgba(255, 255, 255, 0.12)' : isLiquidGlassV18 ? 'rgba(255, 255, 255, 0.18)' : isVerdan ? 'rgba(183, 237, 64, 0.35)' : isDark ? 'rgba(255,255,255,0.08)' : '#e5e7eb'}`,
+      borderRadius: isGlassyV8 ? 14 : isCalda || isVitrea ? 16 : 14,
+      color: isGlassyV8 || isCalda ? '#ffffff' : isVitrea ? '#f3f3f6' : isDark ? '#eef6ec' : '#111827',
       fontSize: 12,
     },
     card:       isDark ? 'glass-card' : 'bg-white rounded-xl border border-gray-200 shadow-md hover:shadow-lg transition-shadow duration-200',
@@ -175,9 +176,9 @@ export default function Dashboard({ schedules, allSchedules, stats, loading, err
     { name: 'Atrasado',   value: stats.atrasado,       color: C.atrasado },
     { name: 'Pendente',   value: stats.pendente ?? 0,   color: C.pendente },
     { name: 'Programado', value: stats.programado,      color: C.programado },
-    { name: 'Andamento',  value: stats.andamento ?? 0,  color: isCalda ? '#56b8ff' : isVitrea ? '#a9cdfc' : isDashboardV32 ? '#818cf8' : isLiquidGlassV18 ? '#818cf8' : isDark ? '#c084fc' : '#9333ea' },
+    { name: 'Andamento',  value: stats.andamento ?? 0,  color: isGlassyV8 ? '#b9a4ff' : isCalda ? '#56b8ff' : isVitrea ? '#a9cdfc' : isDashboardV32 ? '#818cf8' : isLiquidGlassV18 ? '#818cf8' : isDark ? '#c084fc' : '#9333ea' },
     { name: 'Encerrado',  value: stats.encerrado,       color: C.encerrado },
-  ].filter(d => d.value > 0), [stats, isDark, isLiquidGlassV18, isDashboardV32, isVitrea, isCalda]);
+  ].filter(d => d.value > 0), [stats, isDark, isGlassyV8, isLiquidGlassV18, isDashboardV32, isVitrea, isCalda]);
 
   // ─── Dados mensais (últimos 6 meses) ────────────────────────────────────────
   const monthlyData = useMemo(() => {
@@ -434,7 +435,7 @@ export default function Dashboard({ schedules, allSchedules, stats, loading, err
                 <div>
                   <p className={`text-xs font-medium ${isDark ? 'text-[var(--text-muted)]' : 'opacity-70'}`}>{sc.label}</p>
                   <p className={`text-2xl font-black mt-1 tabular-nums ${isDark ? 'text-[var(--text-primary)]' : ''}`}>
-                    {(isVerdan || isLiquidGlassV18 || isDashboardV32 || isVitrea || isCalda) && typeof sc.value === 'number' ? <VerdanCountUp value={sc.value} /> : sc.value}
+                    {(isGlassyV8 || isVerdan || isLiquidGlassV18 || isDashboardV32 || isVitrea || isCalda) && typeof sc.value === 'number' ? <VerdanCountUp value={sc.value} /> : sc.value}
                   </p>
                 </div>
                 <div className={`dashboard-kpi__icon p-2 rounded-lg ${isDark ? 'bg-white/5' : 'bg-white/60'}`}>
@@ -649,8 +650,8 @@ export default function Dashboard({ schedules, allSchedules, stats, loading, err
               <YAxis type="category" dataKey="name" tick={{ fontSize: 11, fill: isDark ? '#c8c8c8' : '#374151' }} width={80} axisLine={false} tickLine={false} />
               <Tooltip contentStyle={C.tooltip} cursor={{ fill: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.03)' }} />
               <Legend formatter={(v) => <span style={{ color: C.axis, fontSize: 11 }}>{v}</span>} />
-              <Bar dataKey="total"     name="Total"     fill={isCalda ? '#1e9bf0' : isVitrea ? '#7aaef0' : isDashboardV32 ? '#f97316' : isLiquidGlassV18 ? '#60a5fa' : isDark ? '#4fd1c5' : '#1a7a2e'} radius={isCalda || isVitrea || isLiquidGlassV18 ? [6,6,6,6] : isDashboardV32 ? [0,6,6,0] : [0,4,4,0]} maxBarSize={18} />
-              <Bar dataKey="encerrado" name="Encerrado" fill={isCalda ? '#34d399' : isVitrea ? '#68c0b8' : isDashboardV32 ? '#10b981' : isLiquidGlassV18 ? '#34d399' : isDark ? '#38b2ac' : '#22c55e'} radius={isCalda || isVitrea || isLiquidGlassV18 ? [6,6,6,6] : isDashboardV32 ? [0,6,6,0] : [0,4,4,0]} maxBarSize={18} />
+              <Bar dataKey="total"     name="Total"     fill={isGlassyV8 ? '#4f8ff7' : isCalda ? '#1e9bf0' : isVitrea ? '#7aaef0' : isDashboardV32 ? '#f97316' : isLiquidGlassV18 ? '#60a5fa' : isDark ? '#4fd1c5' : '#1a7a2e'} radius={isGlassyV8 || isCalda || isVitrea || isLiquidGlassV18 ? [8,8,8,8] : isDashboardV32 ? [0,6,6,0] : [0,4,4,0]} maxBarSize={18} />
+              <Bar dataKey="encerrado" name="Encerrado" fill={isGlassyV8 ? '#7de9d8' : isCalda ? '#34d399' : isVitrea ? '#68c0b8' : isDashboardV32 ? '#10b981' : isLiquidGlassV18 ? '#34d399' : isDark ? '#38b2ac' : '#22c55e'} radius={isGlassyV8 || isCalda || isVitrea || isLiquidGlassV18 ? [8,8,8,8] : isDashboardV32 ? [0,6,6,0] : [0,4,4,0]} maxBarSize={18} />
             </BarChart>
           </ResponsiveContainer>
         </div>
