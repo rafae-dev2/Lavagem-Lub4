@@ -1,6 +1,6 @@
 const STATIC_CACHE = 'bp-static-assets-v1';
 const SHELL_CACHE = 'bp-app-shell-v1';
-const CSS_CACHE_VERSION = 'liquid-glass-v18-9';
+const CSS_CACHE_VERSION = 'liquid-glass-v18-10';
 const CSS_CACHE = `bp-css-styles-${CSS_CACHE_VERSION}`;
 const CACHE_PREFIXES = ['bp-static-assets-', 'bp-app-shell-', 'bp-css-styles-'];
 

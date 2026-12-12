@@ -59,13 +59,20 @@ export function resetCardTilt(element: HTMLElement | null): void {
   writeTiltVariables(element, NEUTRAL_CARD_TILT, false);
 }
 
+function isGlassyV8Active(): boolean {
+  return (
+    typeof document !== 'undefined' &&
+    document.documentElement.classList.contains('theme-glassy-v8')
+  );
+}
+
 function scheduleTiltAtPoint(
   element: HTMLElement,
   clientX: number,
   clientY: number,
   options: CardTiltOptions,
 ): void {
-  if (prefersReducedMotion()) return;
+  if (prefersReducedMotion() || isGlassyV8Active()) return;
   clearScheduledFrame(element);
   const frameId = window.requestAnimationFrame(() => {
     activeFrames.delete(element);

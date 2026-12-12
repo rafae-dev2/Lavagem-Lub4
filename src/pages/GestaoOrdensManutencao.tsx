@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { ExternalLink, Moon, Sun } from 'lucide-react';
+import React from 'react';
+import { ExternalLink } from 'lucide-react';
 import { useTheme } from '../contexts/ThemeContext';
 
 const ORDENS_URL = 'https://ti.usinabrancoperes.com.br/ordens-pims/';
@@ -7,8 +7,6 @@ const ORDENS_URL = 'https://ti.usinabrancoperes.com.br/ordens-pims/';
 export default function GestaoOrdensManutencao() {
   const { theme } = useTheme();
   const isGlassyV8 = theme === 'glassy-v8';
-  const [darkFilter, setDarkFilter] = useState(true);
-  const applyV8Dark = isGlassyV8 && darkFilter;
 
   return (
     <div className={`gv8-iframe-shell flex-1 min-h-0 flex flex-col p-2 sm:p-3 lg:p-4 bg-transparent${isGlassyV8 ? ' is-gv8' : ''}`}>
@@ -20,16 +18,6 @@ export default function GestaoOrdensManutencao() {
             <small>ti.usinabrancoperes.com.br</small>
           </div>
           <div className="gv8-iframe-bar__actions">
-            <button
-              type="button"
-              className={`gv8-chip${darkFilter ? ' is-on' : ''}`}
-              onClick={() => setDarkFilter((v) => !v)}
-              aria-pressed={darkFilter}
-              title="Alternar adaptação escura do portal externo para o Glassy V8"
-            >
-              {darkFilter ? <Moon size={14} /> : <Sun size={14} />}
-              <span>{darkFilter ? 'Vidro escuro V8' : 'Portal claro original'}</span>
-            </button>
             <a
               href={ORDENS_URL}
               target="_blank"
@@ -43,16 +31,18 @@ export default function GestaoOrdensManutencao() {
           </div>
         </div>
       )}
-      <div className={`gv8-iframe-frame flex-1 min-h-0 flex flex-col rounded-2xl overflow-hidden border border-emerald-400/20 shadow-2xl bg-transparent${applyV8Dark ? ' is-dark-adapted' : ''}`}>
+      <div
+        className="gv8-iframe-frame flex-1 min-h-0 flex flex-col rounded-2xl overflow-hidden border border-emerald-400/20 shadow-2xl bg-white"
+        style={{ backgroundColor: '#ffffff', colorScheme: 'light' }}
+      >
         <iframe
           src={ORDENS_URL}
           title="Gestão de Ordens Manutenção"
-          className="block w-full flex-1 min-h-0 border-0"
+          className="block w-full flex-1 min-h-0 border-0 bg-white"
           style={{
-            backgroundColor: applyV8Dark ? '#1c1815' : 'transparent',
-            filter: applyV8Dark
-              ? 'invert(0.91) hue-rotate(180deg) saturate(0.92) brightness(0.94) contrast(0.96)'
-              : 'none',
+            backgroundColor: '#ffffff',
+            colorScheme: 'light',
+            filter: 'none',
           }}
           // Permite o funcionamento do site, mas impede pop-ups e navegação
           // da janela principal para fora do aplicativo.

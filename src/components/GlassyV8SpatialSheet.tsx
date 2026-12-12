@@ -86,7 +86,7 @@ export const GlassyV8SpatialControlsGrid = React.memo(function GlassyV8SpatialCo
         <div className="gv8-set-row">
           <div>
             <b>Head tracking</b>
-            <small>A perspectiva acompanha suavemente o movimento do ponteiro.</small>
+            <small>Opcional: inclina a perspectiva ao mover o mouse (desligado por padrão para máxima fluidez).</small>
           </div>
           <button
             type="button"
@@ -194,7 +194,7 @@ export const GlassyV8SpatialControlsGrid = React.memo(function GlassyV8SpatialCo
             type="button"
             className="gv8-chip"
             onClick={onReset}
-            title="Restaurar padrão Glassy V8 (16°, 1700px, 34px, 30%)"
+            title="Restaurar padrão Glassy V8 (16°, 1700px, 22px, 30%)"
           >
             <RotateCcw size={13} aria-hidden="true" />
             Restaurar padrão

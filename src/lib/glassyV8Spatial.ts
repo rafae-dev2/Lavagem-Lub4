@@ -3,7 +3,7 @@ import type { DashboardStats, Programacao } from "../types";
 export interface GlassyV8SpatialSettings {
   curvature: number; // degrees: 0..24 (default 16)
   depth: number; // perspective px: 1100..2600 (default 1700)
-  frost: number; // blur px: 12..48 (default 34)
+  frost: number; // blur px: 12..48 (default 22)
   tint: number; // percent: 10..60 (default 30)
   headTracking: boolean;
   animations: boolean;
@@ -13,14 +13,15 @@ export interface GlassyV8SpatialSettings {
 export const GLASSY_V8_DEFAULTS: Readonly<GlassyV8SpatialSettings> = {
   curvature: 16,
   depth: 1700,
-  frost: 34,
+  frost: 22,
   tint: 30,
-  headTracking: true,
+  headTracking: false,
   animations: true,
   showRightRail: true,
 };
 
 export const GLASSY_V8_STORAGE_KEY = "bp-glassy-v8-spatial";
+const GLASSY_V8_PERF_PROFILE_KEY = "bp-glassy-v8-perf-v2";
 export const GLASSY_V8_EVENT = "bp:glassy-v8-spatial-changed";
 
 function clamp(value: number, min: number, max: number): number {
@@ -74,7 +75,22 @@ export function readGlassyV8Settings(): GlassyV8SpatialSettings {
     const raw = window.localStorage.getItem(GLASSY_V8_STORAGE_KEY);
     if (!raw) return { ...GLASSY_V8_DEFAULTS };
     const parsed = JSON.parse(raw) as Partial<GlassyV8SpatialSettings>;
-    return sanitizeGlassyV8Settings(parsed);
+    const clean = sanitizeGlassyV8Settings(parsed);
+
+    // One-time performance migration for browsers that persisted the legacy heavy defaults
+    if (!window.localStorage.getItem(GLASSY_V8_PERF_PROFILE_KEY)) {
+      window.localStorage.setItem(GLASSY_V8_PERF_PROFILE_KEY, "1");
+      if (clean.frost === 34 && clean.headTracking === true) {
+        const migrated: GlassyV8SpatialSettings = {
+          ...clean,
+          frost: GLASSY_V8_DEFAULTS.frost,
+          headTracking: GLASSY_V8_DEFAULTS.headTracking,
+        };
+        window.localStorage.setItem(GLASSY_V8_STORAGE_KEY, JSON.stringify(migrated));
+        return migrated;
+      }
+    }
+    return clean;
   } catch {
     return { ...GLASSY_V8_DEFAULTS };
   }
@@ -84,6 +100,7 @@ export function saveGlassyV8Settings(next: GlassyV8SpatialSettings): GlassyV8Spa
   const clean = sanitizeGlassyV8Settings(next);
   if (typeof window !== "undefined") {
     try {
+      window.localStorage.setItem(GLASSY_V8_PERF_PROFILE_KEY, "1");
       window.localStorage.setItem(GLASSY_V8_STORAGE_KEY, JSON.stringify(clean));
     } catch {
       // ignore storage quota/privacy mode failures

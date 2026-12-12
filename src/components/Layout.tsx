@@ -346,7 +346,7 @@ function Layout({
     return () => window.removeEventListener(GLASSY_V8_EVENT, onSpatialChange);
   }, []);
 
-  // Glassy V8 initial boot choreography (2.2s staggered entrance, then instant 0ms base for menu switches)
+  // Glassy V8 initial boot choreography (950ms crisp entrance, then instant 0ms base for menu switches)
   useEffect(() => {
     if (!isGlassyV8 || typeof window === "undefined") {
       setGv8Booting(false);
@@ -354,7 +354,7 @@ function Layout({
       return;
     }
     setGv8Booting(true);
-    const timer = window.setTimeout(() => setGv8Booting(false), 2200);
+    const timer = window.setTimeout(() => setGv8Booting(false), 950);
     return () => window.clearTimeout(timer);
   }, [isGlassyV8]);
 
@@ -397,31 +397,33 @@ function Layout({
     };
   }, [isGlassyV8, currentPage, gv8FlatLayout, sidebarOpen]);
 
-  // Glassy V8 pointer head-tracking (perspective-origin) + .gv8-hl spotlight glow
+  // Glassy V8 optional pointer head-tracking (zero pointermove overhead when disabled)
   useEffect(() => {
     if (!isGlassyV8 || typeof window === "undefined") return;
+    const spaceEl = gv8SpaceRef.current;
+    if (!gv8Spatial.headTracking || gv8FlatLayout || gv8Bending) {
+      if (spaceEl) {
+        spaceEl.style.perspectiveOrigin = "50% 42%";
+      }
+      return;
+    }
+
     let rafId = 0;
-    let activeLit: HTMLElement | null = null;
+    let lastTs = 0;
+    let lastX = -999;
+    let lastY = -999;
 
     const onPointerMove = (event: PointerEvent) => {
       if (event.pointerType === "touch") return;
+      const now = performance.now();
+      if (now - lastTs < 32) return;
       const clientX = event.clientX;
       const clientY = event.clientY;
-      const targetEl = (event.target as HTMLElement | null)?.closest?.(".gv8-hl") as HTMLElement | null;
+      if (Math.abs(clientX - lastX) < 8 && Math.abs(clientY - lastY) < 8) return;
+      lastTs = now;
+      lastX = clientX;
+      lastY = clientY;
 
-      if (activeLit && activeLit !== targetEl) {
-        activeLit.classList.remove("lit");
-        activeLit = null;
-      }
-      if (targetEl) {
-        const rect = targetEl.getBoundingClientRect();
-        targetEl.style.setProperty("--mx", `${(clientX - rect.left).toFixed(1)}px`);
-        targetEl.style.setProperty("--my", `${(clientY - rect.top).toFixed(1)}px`);
-        targetEl.classList.add("lit");
-        activeLit = targetEl;
-      }
-
-      if (!gv8Spatial.headTracking || gv8FlatLayout || gv8Bending || !gv8SpaceRef.current) return;
       if (rafId) return;
       rafId = window.requestAnimationFrame(() => {
         rafId = 0;
@@ -429,26 +431,16 @@ function Layout({
         if (!space) return;
         const nx = clientX / Math.max(1, window.innerWidth) - 0.5;
         const ny = clientY / Math.max(1, window.innerHeight) - 0.5;
-        const ox = (50 - nx * 16).toFixed(2);
-        const oy = (42 - ny * 14).toFixed(2);
+        const ox = (50 - nx * 14).toFixed(1);
+        const oy = (42 - ny * 12).toFixed(1);
         space.style.perspectiveOrigin = `${ox}% ${oy}%`;
       });
     };
 
-    const onPointerLeave = () => {
-      if (activeLit) {
-        activeLit.classList.remove("lit");
-        activeLit = null;
-      }
-    };
-
     window.addEventListener("pointermove", onPointerMove, { passive: true });
-    document.addEventListener("pointerleave", onPointerLeave);
     return () => {
       window.removeEventListener("pointermove", onPointerMove);
-      document.removeEventListener("pointerleave", onPointerLeave);
       if (rafId) window.cancelAnimationFrame(rafId);
-      if (activeLit) activeLit.classList.remove("lit");
     };
   }, [isGlassyV8, gv8Spatial.headTracking, gv8FlatLayout, gv8Bending]);
 

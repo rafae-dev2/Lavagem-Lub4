@@ -153,3 +153,23 @@ test("sanitizeGlassyV8Settings clamps bounds and buildGlassyV8Telemetry builds 8
   assert.equal(telemetry.trendSeries["30d"].length, 7);
   assert.equal(telemetry.trendSeries.all.length, 7);
 });
+
+test("Glassy V8 preserves 60fps single-pass GPU glass, native white Gestão de Ordens iframe, and normal company-logo favicon", () => {
+  const css = fs.readFileSync(path.join(ROOT, "src/styles/glassy-v8.css"), "utf8");
+  const ordensTsx = fs.readFileSync(path.join(ROOT, "src/pages/GestaoOrdensManutencao.tsx"), "utf8");
+  const indexHtml = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+
+  assert.equal(GLASSY_V8_DEFAULTS.frost, 22);
+  assert.equal(GLASSY_V8_DEFAULTS.headTracking, false);
+
+  assert.ok(css.includes(".gv8-space *"), "Single-pass glass strip rule must exist");
+  assert.ok(!/(?:^|[\s{;])filter:\s*blur\(/m.test(css), "Keyframes must not animate filter: blur()");
+  assert.ok(!css.includes("data:image/svg+xml"), "Caustic overlay must not use SVG feTurbulence repaints");
+  assert.ok(css.includes("content-visibility: auto;"), "Long lists must virtualize offscreen cards");
+
+  assert.ok(!ordensTsx.includes("invert("), "Gestão de Ordens iframe must stay in native white mode");
+  assert.match(ordensTsx, /colorScheme:\s*'light'/);
+  assert.match(ordensTsx, /#ffffff/);
+
+  assert.match(indexHtml, /<link rel="icon" type="image\/png" href="\/logo\.png\?v=2" \/>/);
+});
