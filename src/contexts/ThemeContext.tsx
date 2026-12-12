@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 
-export type Theme = 'glassy-v8' | 'verdan' | 'liquid-glass-v18' | 'dashboard-v32' | 'vitrea' | 'calda' | 'black-cyan' | 'ios-liquid-glass' | 'light' | 'dark' | 'ocean' | 'sunset' | 'forest' | 'midnight' | 'rose' | 'arctic' | 'copper' | 'lavender' | 'glass' | 'glassy-v18';
+export type Theme = 'beacon' | 'beacon-dark' | 'glassy-v8' | 'verdan' | 'liquid-glass-v18' | 'dashboard-v32' | 'vitrea' | 'calda' | 'black-cyan' | 'ios-liquid-glass' | 'light' | 'dark' | 'ocean' | 'sunset' | 'forest' | 'midnight' | 'rose' | 'arctic' | 'copper' | 'lavender' | 'glass' | 'glassy-v18';
 
 export interface ThemeInfo {
   key: Theme;
@@ -13,6 +13,8 @@ export interface ThemeInfo {
 }
 
 export const THEMES: ThemeInfo[] = [
+  { key: 'beacon', label: 'Beacon Claro', emoji: '🔆', description: 'Dashboard v65 Beacon — claro, bento limpo, dock flutuante e Geist', accentColor: '#0e8a63', previewBg: 'linear-gradient(135deg,#f2f1ee 0%,#ffffff 55%,#0e8a63 100%)', previewAccent: '#0e8a63' },
+  { key: 'beacon-dark', label: 'Beacon Escuro', emoji: '🌙', description: 'Dashboard v65 Beacon — modo escuro grafite com esmeralda', accentColor: '#22a877', previewBg: 'linear-gradient(135deg,#0d0d0f 0%,#18181b 55%,#22a877 100%)', previewAccent: '#22a877' },
   { key: 'glassy-v8', label: 'Glassy Dashboard V8', emoji: '✨', description: 'Vidro espacial 3D visionOS sobre a usina e oficina com animações fluidas', accentColor: '#4f8ff7', previewBg: 'linear-gradient(135deg,#36302a 0%,#54483c 48%,#4f8ff7 100%)', previewAccent: '#7de9d8' },
   { key: 'verdan',   label: 'Verdan Farm OS', emoji: '🌿', description: 'Vidro escuro botânico com lima e animações fluidas', accentColor: '#b7ed40', previewBg: 'linear-gradient(135deg,#06100a 0%,#0f2918 55%,#1a4224 100%)', previewAccent: '#b7ed40' },
   { key: 'liquid-glass-v18', label: 'Liquid Glass V18', emoji: '💎', description: 'Blur liquid glass premium fumê e glow azul real', accentColor: '#3B82F6', previewBg: 'linear-gradient(135deg,#2c231c 0%,#1f2634 48%,#2563eb 100%)', previewAccent: '#60A5FA' },
@@ -43,10 +45,10 @@ interface ThemeContextType {
   themeInfo: ThemeInfo;
 }
 
-const DEFAULT_THEME: Theme = 'glassy-v8';
+const DEFAULT_THEME: Theme = 'beacon';
 const THEME_STORAGE_KEY = 'bp-theme';
 const THEME_DEFAULT_VERSION_KEY = 'bp-theme-default-version';
-const THEME_DEFAULT_VERSION = 'glassy-v8-v10.31';
+const THEME_DEFAULT_VERSION = 'beacon-v11.0';
 const DEFAULT_THEME_INFO = THEMES.find(t => t.key === DEFAULT_THEME) ?? THEMES[0];
 
 const ThemeContext = createContext<ThemeContextType>({
@@ -57,8 +59,8 @@ const ThemeContext = createContext<ThemeContextType>({
   themeInfo: DEFAULT_THEME_INFO,
 });
 
-const DARK_THEMES: Theme[] = ['glassy-v8', 'verdan', 'liquid-glass-v18', 'dashboard-v32', 'vitrea', 'calda', 'black-cyan', 'ios-liquid-glass', 'dark', 'ocean', 'sunset', 'forest', 'midnight', 'copper', 'glassy-v18'];
-const LIGHT_THEMES: Theme[] = ['light', 'rose', 'arctic', 'lavender', 'glass'];
+const DARK_THEMES: Theme[] = ['beacon-dark', 'glassy-v8', 'verdan', 'liquid-glass-v18', 'dashboard-v32', 'vitrea', 'calda', 'black-cyan', 'ios-liquid-glass', 'dark', 'ocean', 'sunset', 'forest', 'midnight', 'copper', 'glassy-v18'];
+const LIGHT_THEMES: Theme[] = ['beacon', 'light', 'rose', 'arctic', 'lavender', 'glass'];
 
 const THEME_KEYS = new Set<Theme>(THEMES.map(t => t.key));
 
@@ -113,16 +115,31 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     if (typeof document !== 'undefined') {
       const root = document.documentElement;
       // Remover todas as classes de tema sem tocar em classes estruturais da aplicação.
-      root.classList.remove('dark', 'theme-glassy-v8', 'theme-verdan', 'theme-liquid-glass-v18', 'theme-dashboard-v32', 'theme-vitrea', 'theme-calda', 'theme-black-cyan', 'theme-ios-liquid-glass', 'theme-ocean', 'theme-sunset', 'theme-forest', 'theme-midnight', 'theme-rose', 'theme-arctic', 'theme-copper', 'theme-lavender', 'theme-glass', 'theme-glassy-v18');
+      root.classList.remove('dark', 'theme-beacon', 'theme-beacon-dark', 'theme-glassy-v8', 'theme-verdan', 'theme-liquid-glass-v18', 'theme-dashboard-v32', 'theme-vitrea', 'theme-calda', 'theme-black-cyan', 'theme-ios-liquid-glass', 'theme-ocean', 'theme-sunset', 'theme-forest', 'theme-midnight', 'theme-rose', 'theme-arctic', 'theme-copper', 'theme-lavender', 'theme-glass', 'theme-glassy-v18');
 
       if (DARK_THEMES.includes(appliedTheme)) root.classList.add('dark');
-      if (appliedTheme !== 'light' && appliedTheme !== 'dark') root.classList.add(`theme-${appliedTheme}`);
+      if (appliedTheme === 'beacon-dark') root.classList.add('theme-beacon', 'theme-beacon-dark');
+      else if (appliedTheme !== 'light' && appliedTheme !== 'dark') root.classList.add(`theme-${appliedTheme}`);
+      if (root.dataset) {
+        root.dataset.theme = appliedTheme === 'beacon-dark' ? 'dark' : appliedTheme === 'beacon' ? 'light' : '';
+      }
     }
 
     persistTheme(appliedTheme);
   }, [theme]);
 
-  const toggleTheme = () => setTheme(theme === 'light' ? 'dark' : 'light');
+  const toggleTheme = () => {
+    if (theme === 'beacon' || theme === 'beacon-dark') {
+      const root = typeof document !== 'undefined' ? document.documentElement : null;
+      root?.classList?.add('theme-fade');
+      if (typeof window !== 'undefined' && typeof window.setTimeout === 'function') {
+        window.setTimeout(() => root?.classList?.remove('theme-fade'), 520);
+      }
+      setTheme(theme === 'beacon' ? 'beacon-dark' : 'beacon');
+      return;
+    }
+    setTheme(theme === 'light' ? 'dark' : 'light');
+  };
   const isDark = DARK_THEMES.includes(theme);
   const themeInfo = THEMES.find(t => t.key === theme) ?? DEFAULT_THEME_INFO;
 

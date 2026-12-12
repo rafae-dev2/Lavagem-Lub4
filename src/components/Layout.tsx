@@ -36,6 +36,8 @@ import {
   Star,
   PanelRight,
   SlidersHorizontal,
+  Moon as BeaconMoonIcon,
+  Sun as BeaconSunIcon,
 } from "lucide-react";
 import { DashboardStats, Programacao } from "../types";
 import { useTheme, THEMES } from "../contexts/ThemeContext";
@@ -272,10 +274,45 @@ function Layout({
   const popupTriggerRef = useRef<HTMLButtonElement | null>(null);
   const popupCloseTimerRef = useRef<number | null>(null);
   const gv8ToastIdRef = useRef(0);
-  const { theme, setTheme, themeInfo } = useTheme();
+  const { theme, setTheme, toggleTheme, themeInfo } = useTheme();
+  const isBeacon = theme === "beacon" || theme === "beacon-dark";
+  const isBeaconDark = theme === "beacon-dark";
   const isGlassyV8 = theme === "glassy-v8";
   const isDashboardV32 = theme === "dashboard-v32";
   const isCalda = theme === "calda";
+  const bcDockRef = useRef<HTMLElement | null>(null);
+  const bcMagRafRef = useRef<number | null>(null);
+
+  const handleBeaconDockMove = useCallback((e: React.MouseEvent<HTMLElement>) => {
+    const nav = bcDockRef.current;
+    if (!nav) return;
+    const clientX = e.clientX;
+    if (bcMagRafRef.current !== null) return;
+    bcMagRafRef.current = window.requestAnimationFrame(() => {
+      bcMagRafRef.current = null;
+      const buttons = nav.querySelectorAll<HTMLButtonElement>(".bc-dock__btn");
+      buttons.forEach((btn) => {
+        const rect = btn.getBoundingClientRect();
+        const center = rect.left + rect.width / 2;
+        const dist = Math.abs(clientX - center);
+        const radius = 128;
+        const mag = dist < radius ? 1 + 0.34 * Math.cos((dist / radius) * (Math.PI / 2)) : 1;
+        btn.style.setProperty("--mag", mag.toFixed(3));
+      });
+    });
+  }, []);
+
+  const handleBeaconDockLeave = useCallback(() => {
+    if (bcMagRafRef.current !== null) {
+      window.cancelAnimationFrame(bcMagRafRef.current);
+      bcMagRafRef.current = null;
+    }
+    const nav = bcDockRef.current;
+    if (!nav) return;
+    nav.querySelectorAll<HTMLButtonElement>(".bc-dock__btn").forEach((btn) => {
+      btn.style.setProperty("--mag", "1");
+    });
+  }, []);
   const caldaPresentation = resolveCaldaShellPresentation({
     isCalda,
     isMobileViewport,
@@ -976,7 +1013,32 @@ function Layout({
         </button>
 
         {/* Page title */}
-        {isGlassyV8 ? (
+        {isBeacon ? (
+          <div className="bc-head flex-1 min-w-0">
+            <button
+              type="button"
+              className="bc-brand"
+              onClick={() => navigateFromSidebar("central-gerencial")}
+              title="Ir para Central Gerencial"
+            >
+              <span className="bc-brand__mark">
+                <img src="/logo.png" alt="" />
+              </span>
+              <span className="bc-brand__name">Branco Peres</span>
+            </button>
+            <div className="bc-head__copy min-w-0">
+              <span className="bc-head__badge" aria-hidden="true">BP</span>
+              <h1 key={currentPage} className="bc-head__title">
+                {(PAGE_LABELS[currentPage] ?? "Branco Peres").split(" ").map((word, idx, arr) => (
+                  <React.Fragment key={`${currentPage}-bw-${idx}`}>
+                    <span className="bc-word" style={{ "--i": idx } as React.CSSProperties}>{word}</span>
+                    {idx < arr.length - 1 ? " " : ""}
+                  </React.Fragment>
+                ))}
+              </h1>
+            </div>
+          </div>
+        ) : isGlassyV8 ? (
           <div className="gv8-head-copy flex-1 min-w-0">
             <h1 key={currentPage} className="gv8-hello">
               {gv8TitleWords.map((word, idx) => (
@@ -1152,6 +1214,22 @@ function Layout({
               )}
             </button>
           )}
+          {/* Alternador direto Claro/Escuro no tema Beacon */}
+          {isBeacon && (
+            <button
+              type="button"
+              onClick={toggleTheme}
+              className="shell-header__icon-button bc-theme-toggle"
+              aria-label={isBeaconDark ? "Alternar para modo claro" : "Alternar para modo escuro"}
+              title={isBeaconDark ? "Modo claro (Beacon)" : "Modo escuro (Beacon)"}
+            >
+              {isBeaconDark ? (
+                <BeaconSunIcon size={18} strokeWidth={1.75} />
+              ) : (
+                <BeaconMoonIcon size={18} strokeWidth={1.75} />
+              )}
+            </button>
+          )}
           {/* Seletor de Temas */}
           <div className="relative">
             <button
@@ -1168,7 +1246,7 @@ function Layout({
               title="Escolher tema"
             >
               <Palette size={18} />
-              {!isGlassyV8 && (
+              {!isGlassyV8 && !isBeacon && (
                 <span className="shell-header__theme-emoji text-xs font-medium hidden sm:inline">
                   {themeInfo.emoji}
                 </span>
@@ -1221,16 +1299,40 @@ function Layout({
                             <div className="shell-theme-option__label text-sm font-semibold flex items-center gap-1.5">
                               <span>{t.emoji}</span>
                               <span className="truncate">{t.label}</span>
+                              {t.key === "beacon" && (
+                                <span
+                                  className="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-md shrink-0"
+                                  style={{
+                                    background: "rgba(14, 138, 99, 0.16)",
+                                    color: "#0e8a63",
+                                    border: "1px solid rgba(14, 138, 99, 0.35)",
+                                  }}
+                                >
+                                  Padrão
+                                </span>
+                              )}
+                              {t.key === "beacon-dark" && (
+                                <span
+                                  className="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-md shrink-0"
+                                  style={{
+                                    background: "rgba(34, 168, 119, 0.18)",
+                                    color: "#22a877",
+                                    border: "1px solid rgba(34, 168, 119, 0.38)",
+                                  }}
+                                >
+                                  Dark
+                                </span>
+                              )}
                               {t.key === "glassy-v8" && (
                                 <span
                                   className="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-md shrink-0"
                                   style={{
-                                    background: "rgba(79, 143, 247, 0.28)",
-                                    color: "#b9d4ff",
-                                    border: "1px solid rgba(121, 172, 255, 0.55)",
+                                    background: "rgba(79, 143, 247, 0.22)",
+                                    color: "#4f8ff7",
+                                    border: "1px solid rgba(79, 143, 247, 0.4)",
                                   }}
                                 >
-                                  Padrão
+                                  V8
                                 </span>
                               )}
                               {t.key === "verdan" && (
@@ -1460,18 +1562,74 @@ function Layout({
         )}
         <div
           key={
-            isGlassyV8
+            isGlassyV8 || isBeacon
               ? currentPage
               : ["dashboard", "programacoes", "importar", "exportar"].includes(currentPage)
                 ? "lavagem-premium-module"
                 : currentPage
           }
           data-gv8-page={isGlassyV8 ? currentPage : undefined}
-          className={`shell-page-stage${isGlassyV8 ? " gv8-page" : ""} ${currentPage === "gestao-ordens-manutencao" ? "flex-1 min-h-0 flex flex-col" : ""}`}
+          data-bc-page={isBeacon ? currentPage : undefined}
+          className={`shell-page-stage${isGlassyV8 ? " gv8-page" : ""}${isBeacon ? " bc-page" : ""} ${currentPage === "gestao-ordens-manutencao" ? "flex-1 min-h-0 flex flex-col" : ""}`}
         >
           {children}
         </div>
       </main>
+
+      {/* Beacon floating dock (Dashboard v65) */}
+      {isBeacon && (
+        <nav
+          ref={bcDockRef}
+          className="bc-dock"
+          aria-label="Páginas"
+          onMouseMove={handleBeaconDockMove}
+          onMouseLeave={handleBeaconDockLeave}
+        >
+          <div className="bc-dock__group">
+            {navItems.filter((item) => item.id !== "configuracoes").map((item, idx) => {
+              const Icon = item.icon;
+              const active = currentPage === item.id ||
+                (item.id === "programacoes" && ["dashboard", "importar", "exportar"].includes(currentPage));
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  className={`bc-dock__btn${active ? " on" : ""}`}
+                  style={{ "--i": idx } as React.CSSProperties}
+                  aria-current={active ? "page" : undefined}
+                  aria-label={item.label}
+                  data-tip={item.label}
+                  onClick={() => navigateFromSidebar(item.id)}
+                >
+                  <Icon size={20} strokeWidth={1.7} />
+                  {item.id === "programacoes" && alertCount > 0 && <span className="bc-dock__live" aria-hidden="true" />}
+                </button>
+              );
+            })}
+          </div>
+          <span className="bc-dock__sep" aria-hidden="true" />
+          <button
+            type="button"
+            className="bc-dock__btn"
+            style={{ "--i": navItems.length } as React.CSSProperties}
+            aria-label={isBeaconDark ? "Tema claro" : "Tema escuro"}
+            data-tip={isBeaconDark ? "Tema claro" : "Tema escuro"}
+            onClick={toggleTheme}
+          >
+            {isBeaconDark ? <BeaconSunIcon size={20} strokeWidth={1.7} /> : <BeaconMoonIcon size={20} strokeWidth={1.7} />}
+          </button>
+          <button
+            type="button"
+            className={`bc-dock__btn${currentPage === "configuracoes" ? " on" : ""}`}
+            style={{ "--i": navItems.length + 1 } as React.CSSProperties}
+            aria-label="Configurações"
+            data-tip="Configurações"
+            onClick={() => navigateFromSidebar("configuracoes")}
+          >
+            <Settings size={20} strokeWidth={1.7} />
+          </button>
+        </nav>
+      )}
 
       {/* Calda Floating Bottom Navigation Bar (Mobile App Mode + Desktop Modo Celular) */}
       {caldaPresentation.showBottomTabBar && (
@@ -1509,7 +1667,7 @@ function Layout({
     <div
       data-gv8-layout={isGlassyV8 ? (gv8FlatLayout ? "flat" : "spatial") : undefined}
       data-gv8-motion={isGlassyV8 && !gv8Spatial.animations ? "off" : undefined}
-      className={`app-shell flex h-screen overflow-hidden ${currentPage === "controle-apoio" ? "app-shell--apoio-reference" : ["programacoes", "dashboard", "importar", "exportar"].includes(currentPage) ? "app-shell--lub" : ""}${caldaPresentation.isMobileAppMode ? " app-shell--calda-app-mode" : ""}${caldaPresentation.isDesktopPhoneFrame ? " app-shell--calda-phone-frame" : ""}${isGlassyV8 ? ` gv8-stage${gv8Booting ? " gv8-booting" : ""}${gv8Bending ? " gv8-bending" : ""}${gv8SheetOpen ? " gv8-sheet-open" : ""}` : ""}`}
+      className={`app-shell${isBeacon ? " bc-shell" : ""} flex h-screen overflow-hidden ${currentPage === "controle-apoio" ? "app-shell--apoio-reference" : ["programacoes", "dashboard", "importar", "exportar"].includes(currentPage) ? "app-shell--lub" : ""}${caldaPresentation.isMobileAppMode ? " app-shell--calda-app-mode" : ""}${caldaPresentation.isDesktopPhoneFrame ? " app-shell--calda-phone-frame" : ""}${isGlassyV8 ? ` gv8-stage${gv8Booting ? " gv8-booting" : ""}${gv8Bending ? " gv8-bending" : ""}${gv8SheetOpen ? " gv8-sheet-open" : ""}` : ""}`}
       style={{
         backgroundColor: isGlassyV8 ? "transparent" : "var(--bg-primary)",
         color: "var(--text-primary)",

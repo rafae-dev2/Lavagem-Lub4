@@ -254,15 +254,26 @@ function isParetoAggregate(row: { id?: string; label?: string }): boolean {
 
 function ManagementCharts({ model, onGroup, onStatus, onAgeBand, onWorkshop }: ManagementChartsProps) {
   const { theme } = useTheme();
+  const isBeaconLight = theme === 'beacon';
+  const isBeaconDark = theme === 'beacon-dark';
+  const isBeacon = isBeaconLight || isBeaconDark;
   const isGlassyV8 = theme === 'glassy-v8';
-  const primaryBarColor = isGlassyV8 ? '#5ba3ff' : '#174d32';
-  const areaFillColor = isGlassyV8 ? 'rgba(91, 163, 255, 0.24)' : '#d8e8dd';
-  const accentLineColor = isGlassyV8 ? '#ffd27a' : '#d97706';
-  const aggregateBarColor = isGlassyV8 ? '#b9a4ff' : '#ae8a2d';
-  const workshopBarColor = isGlassyV8 ? '#7de9d8' : '#3478a6';
-  const gridStroke = isGlassyV8 ? 'rgba(255, 255, 255, 0.12)' : '#e5e9e5';
-  const tickFill = isGlassyV8 ? 'rgba(255, 255, 255, 0.80)' : '#667085';
-  const chartStatusColors = isGlassyV8
+  const primaryBarColor = isBeaconDark ? '#22a877' : isBeaconLight ? '#0e8a63' : isGlassyV8 ? '#5ba3ff' : '#174d32';
+  const areaFillColor = isBeaconDark ? 'rgba(34, 168, 119, 0.22)' : isBeaconLight ? 'rgba(14, 138, 99, 0.14)' : isGlassyV8 ? 'rgba(91, 163, 255, 0.24)' : '#d8e8dd';
+  const accentLineColor = isBeaconDark ? '#c8921c' : isBeaconLight ? '#c08a0b' : isGlassyV8 ? '#ffd27a' : '#d97706';
+  const aggregateBarColor = isBeaconDark ? '#a06be0' : isBeaconLight ? '#9150cf' : isGlassyV8 ? '#b9a4ff' : '#ae8a2d';
+  const workshopBarColor = isBeaconDark ? '#b8457f' : isBeaconLight ? '#9b2d6b' : isGlassyV8 ? '#7de9d8' : '#3478a6';
+  const gridStroke = isBeaconDark ? 'rgba(255, 255, 255, 0.08)' : isBeaconLight ? 'rgba(20, 20, 22, 0.075)' : isGlassyV8 ? 'rgba(255, 255, 255, 0.12)' : '#e5e9e5';
+  const tickFill = isBeaconDark ? '#8d8d96' : isBeaconLight ? '#86868e' : isGlassyV8 ? 'rgba(255, 255, 255, 0.80)' : '#667085';
+  const chartStatusColors = isBeacon
+    ? {
+        programado: isBeaconDark ? '#a06be0' : '#9150cf',
+        aguardando: isBeaconDark ? '#c8921c' : '#c08a0b',
+        andamento: isBeaconDark ? '#22a877' : '#0e8a63',
+        encerrado: isBeaconDark ? '#5d5d65' : '#86868e',
+        outros: isBeaconDark ? '#b8457f' : '#9b2d6b',
+      }
+    : isGlassyV8
     ? {
         programado: '#5ba3ff',
         aguardando: '#ffd27a',
@@ -271,7 +282,14 @@ function ManagementCharts({ model, onGroup, onStatus, onAgeBand, onWorkshop }: M
         outros: '#b9a4ff',
       }
     : STATUS_COLORS;
-  const chartPortfolioColors = isGlassyV8
+  const chartPortfolioColors = isBeacon
+    ? {
+        waiting: isBeaconDark ? '#c8921c' : '#c08a0b',
+        inProgress: isBeaconDark ? '#22a877' : '#0e8a63',
+        closed: isBeaconDark ? '#5d5d65' : '#b5b5bb',
+        other: isBeaconDark ? '#a06be0' : '#9150cf',
+      }
+    : isGlassyV8
     ? {
         waiting: '#ffd27a',
         inProgress: '#7de9d8',

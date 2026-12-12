@@ -163,16 +163,16 @@ function flushEffect(mounted) {
   mounted.effect();
 }
 
-assert.match(contextSource, /const DEFAULT_THEME: Theme = 'glassy-v8';/);
-assert.match(contextSource, /const THEME_DEFAULT_VERSION = 'glassy-v8-v10\.31';/);
+assert.match(contextSource, /const DEFAULT_THEME: Theme = 'beacon';/);
+assert.match(contextSource, /const THEME_DEFAULT_VERSION = 'beacon-v11\.0';/);
 assert.match(contextSource, /const THEME_DEFAULT_VERSION_KEY = 'bp-theme-default-version';/);
 
-const defaultThemeInfo = themeApi.THEMES.find((t) => t.key === 'glassy-v8');
+const defaultThemeInfo = themeApi.THEMES.find((t) => t.key === 'beacon');
 
 {
   const mounted = mount({ documentEnabled: false });
-  assert.equal(mounted.value.theme, 'glassy-v8', 'SSR sem window deve iniciar em glassy-v8');
-  assert.equal(mounted.value.isDark, true, 'SSR sem window deve expor isDark=true');
+  assert.equal(mounted.value.theme, 'beacon', 'SSR sem window deve iniciar em beacon');
+  assert.equal(mounted.value.isDark, false, 'SSR sem window deve expor isDark=false');
   assert.equal(mounted.value.themeInfo, defaultThemeInfo);
   assert.doesNotThrow(() => flushEffect(mounted), 'SSR não deve quebrar se o stub executar o efeito');
 }
@@ -182,37 +182,39 @@ defaultEnvironment();
 {
   const storage = makeStorage();
   const mounted = mount({ storage });
-  assert.equal(mounted.value.theme, 'glassy-v8', 'instalação sem preferência deve iniciar em glassy-v8');
+  assert.equal(mounted.value.theme, 'beacon', 'instalação sem preferência deve iniciar em beacon');
   assert.deepEqual(storage.writes, [], 'initializer deve apenas ler, sem gravar o marcador');
   flushEffect(mounted);
-  assert.equal(storage.value('bp-theme'), 'glassy-v8');
-  assert.equal(storage.value('bp-theme-default-version'), 'glassy-v8-v10.31');
+  assert.equal(storage.value('bp-theme'), 'beacon');
+  assert.equal(storage.value('bp-theme-default-version'), 'beacon-v11.0');
 }
 
 defaultEnvironment();
 
 {
-  const storage = makeStorage({ 'bp-theme': 'calda', 'bp-theme-default-version': 'calda-v10.30' });
+  const storage = makeStorage({ 'bp-theme': 'glassy-v8', 'bp-theme-default-version': 'glassy-v8-v10.31' });
   const mounted = mount({ storage });
-  assert.equal(mounted.value.theme, 'glassy-v8', 'preferência antiga deve migrar uma única vez para glassy-v8');
+  assert.equal(mounted.value.theme, 'beacon', 'preferência antiga deve migrar uma única vez para beacon');
   flushEffect(mounted);
-  assert.equal(storage.value('bp-theme'), 'glassy-v8');
-  assert.equal(storage.value('bp-theme-default-version'), 'glassy-v8-v10.31');
+  assert.equal(storage.value('bp-theme'), 'beacon');
+  assert.equal(storage.value('bp-theme-default-version'), 'beacon-v11.0');
 }
 
 defaultEnvironment();
 
 {
   const storage = makeStorage({
-    'bp-theme': 'light',
-    'bp-theme-default-version': 'glassy-v8-v10.31',
+    'bp-theme': 'beacon-dark',
+    'bp-theme-default-version': 'beacon-v11.0',
   });
   const mounted = mount({ storage });
-  assert.equal(mounted.value.theme, 'light', 'tema manual deve sobreviver após o marcador atualizado');
-  assert.equal(mounted.value.isDark, false);
+  assert.equal(mounted.value.theme, 'beacon-dark', 'tema manual deve sobreviver após o marcador atualizado');
+  assert.equal(mounted.value.isDark, true);
   flushEffect(mounted);
-  assert.equal(storage.value('bp-theme'), 'light');
-  assert.equal(mounted.document.names.has('dark'), false);
+  assert.equal(storage.value('bp-theme'), 'beacon-dark');
+  assert.equal(mounted.document.names.has('dark'), true);
+  assert.equal(mounted.document.names.has('theme-beacon'), true);
+  assert.equal(mounted.document.names.has('theme-beacon-dark'), true);
 }
 
 defaultEnvironment();
@@ -220,13 +222,13 @@ defaultEnvironment();
 {
   const storage = makeStorage({
     'bp-theme': 'tema-inexistente',
-    'bp-theme-default-version': 'glassy-v8-v10.31',
+    'bp-theme-default-version': 'beacon-v11.0',
   });
   const mounted = mount({ storage });
-  assert.equal(mounted.value.theme, 'glassy-v8', 'valor persistido inválido deve cair no padrão glassy-v8');
+  assert.equal(mounted.value.theme, 'beacon', 'valor persistido inválido deve cair no padrão beacon');
   flushEffect(mounted);
-  assert.equal(storage.value('bp-theme'), 'glassy-v8');
-  assert.equal(storage.value('bp-theme-default-version'), 'glassy-v8-v10.31');
+  assert.equal(storage.value('bp-theme'), 'beacon');
+  assert.equal(storage.value('bp-theme-default-version'), 'beacon-v11.0');
 }
 
 defaultEnvironment();
@@ -234,15 +236,15 @@ defaultEnvironment();
 {
   const storage = makeStorage();
   const mounted = mount({ storage });
-  mounted.value.setTheme('light');
+  mounted.value.setTheme('beacon-dark');
   assert.deepEqual(
     storage.writes,
-    [['bp-theme', 'light'], ['bp-theme-default-version', 'glassy-v8-v10.31']],
+    [['bp-theme', 'beacon-dark'], ['bp-theme-default-version', 'beacon-v11.0']],
     'escolha antes do primeiro efeito deve persistir tema e marcador juntos',
   );
   flushEffect(mounted);
-  assert.equal(storage.value('bp-theme'), 'light', 'efeito inicial não pode desfazer escolha manual precoce');
-  assert.equal(mounted.document.names.has('dark'), false);
+  assert.equal(storage.value('bp-theme'), 'beacon-dark', 'efeito inicial não pode desfazer escolha manual precoce');
+  assert.equal(mounted.document.names.has('dark'), true);
 }
 
 defaultEnvironment();
@@ -250,10 +252,10 @@ defaultEnvironment();
 {
   const storage = makeStorage({}, { getThrows: true });
   const mounted = mount({ storage, classes: ['app-shell', 'dark', 'theme-ocean'] });
-  assert.equal(mounted.value.theme, 'glassy-v8');
+  assert.equal(mounted.value.theme, 'beacon');
   assert.doesNotThrow(() => flushEffect(mounted), 'falha de leitura do storage não deve quebrar o provider');
   assert.equal(mounted.document.names.has('theme-ocean'), false);
-  assert.equal(mounted.document.names.has('theme-glassy-v8'), true);
+  assert.equal(mounted.document.names.has('theme-beacon'), true);
 }
 
 defaultEnvironment();
@@ -261,10 +263,10 @@ defaultEnvironment();
 {
   const storage = makeStorage({}, { setThrows: true });
   const mounted = mount({ storage, classes: ['app-shell', 'dark', 'theme-ocean'] });
-  assert.equal(mounted.value.theme, 'glassy-v8');
+  assert.equal(mounted.value.theme, 'beacon');
   assert.doesNotThrow(() => flushEffect(mounted), 'falha de gravação do storage não deve quebrar o provider');
   assert.equal(mounted.document.names.has('theme-ocean'), false);
-  assert.equal(mounted.document.names.has('theme-glassy-v8'), true);
+  assert.equal(mounted.document.names.has('theme-beacon'), true);
 }
 
 defaultEnvironment();
@@ -272,14 +274,16 @@ defaultEnvironment();
 {
   const storage = makeStorage({
     'bp-theme': 'light',
-    'bp-theme-default-version': 'glassy-v8-v10.31',
+    'bp-theme-default-version': 'beacon-v11.0',
   });
   const mounted = mount({
     storage,
-    classes: ['app-shell', 'dark', 'theme-ocean', 'theme-glassy-v8', 'theme-calda', 'theme-verdan', 'classe-estrutural'],
+    classes: ['app-shell', 'dark', 'theme-beacon', 'theme-beacon-dark', 'theme-ocean', 'theme-glassy-v8', 'theme-calda', 'theme-verdan', 'classe-estrutural'],
   });
   flushEffect(mounted);
   assert.equal(mounted.document.names.has('dark'), false);
+  assert.equal(mounted.document.names.has('theme-beacon'), false);
+  assert.equal(mounted.document.names.has('theme-beacon-dark'), false);
   assert.equal(mounted.document.names.has('theme-ocean'), false);
   assert.equal(mounted.document.names.has('theme-glassy-v8'), false);
   assert.equal(mounted.document.names.has('theme-calda'), false);
@@ -299,13 +303,13 @@ defaultEnvironment();
   );
   assert.deepEqual(
     themeApi.THEMES.map((theme) => theme.key),
-    ['glassy-v8', 'verdan', 'liquid-glass-v18', 'dashboard-v32', 'vitrea', 'calda', 'black-cyan', 'ios-liquid-glass', 'light', 'dark', 'ocean', 'sunset', 'forest', 'midnight', 'rose', 'arctic', 'copper', 'lavender', 'glass', 'glassy-v18'],
-    'a lista de temas existente deve ser preservada com glassy-v8 registrado',
+    ['beacon', 'beacon-dark', 'glassy-v8', 'verdan', 'liquid-glass-v18', 'dashboard-v32', 'vitrea', 'calda', 'black-cyan', 'ios-liquid-glass', 'light', 'dark', 'ocean', 'sunset', 'forest', 'midnight', 'rose', 'arctic', 'copper', 'lavender', 'glass', 'glassy-v18'],
+    'a lista de temas existente deve ser preservada com beacon e beacon-dark registrados',
   );
 }
 
 defaultEnvironment();
-console.log('OK: padrão glassy-v8-v10.31, migração única, SSR, persistência sem corrida, classes e API do contexto validados.');
+console.log('OK: padrão beacon-v11.0, migração única, SSR, persistência sem corrida, classes e API do contexto validados.');
 }
 
 main().catch((error) => {

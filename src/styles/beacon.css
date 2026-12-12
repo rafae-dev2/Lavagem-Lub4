@@ -1,0 +1,1611 @@
+/* ============================================================================
+ * BEACON (Dashboard v65 · CodeXr UI) — Tema Completo Claro & Escuro
+ * Aplicado a todos os 15 módulos do Branco Peres Agro:
+ *   - Tipografia idêntica: Geist (ss01, cv11, tabular-nums) + Geist Mono
+ *   - Modo Claro (#f2f1ee / #ffffff) e Modo Escuro (#0d0d0f / #18181b)
+ *   - Esmeralda Beacon (#0e8a63 / #22a877) com gradiente radial de marca
+ *   - Bento cards (22px), tiles aninhados (14px), pílulas (999px)
+ *   - Dock flutuante inferior com magnificação por proximidade (--mag)
+ *   - Animações fluidas GPU-first (cardIn, rise, wordIn, dockIn, theme-fade)
+ * Estritamente escopado em html.theme-beacon / html.theme-beacon-dark.
+ * ============================================================================ */
+
+/* ── 1. Tokens Beacon Claro & Escuro ──────────────────────────────────────── */
+html.theme-beacon {
+  --font: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Superfícies & tintas — Modo Claro (idêntico ao Beacon v65) */
+  --page: #f2f1ee;
+  --shell: #f2f1ee;
+  --card: #ffffff;
+  --soft: #f4f3f0;
+  --soft-2: #eae8e4;
+  --ink: #141416;
+  --ink-2: #3a3a40;
+  --muted: #63636b;
+  --faint: #8e8e96;
+  --line: rgba(20, 20, 22, 0.08);
+  --line-2: rgba(20, 20, 22, 0.05);
+  --solid: #141416;
+  --on-solid: #ffffff;
+  --on-brand: #ffffff;
+
+  /* Paleta de gráficos & acentos */
+  --c1: #0e8a63;
+  --c2: #9150cf;
+  --c3: #c08a0b;
+  --c4: #9b2d6b;
+  --good: #12805c;
+  --bad: #cf3b2b;
+  --before: #b5b5bb;
+  --hatch: #dcdad5;
+  --brand:
+    radial-gradient(120% 90% at 92% 0%, rgba(150, 236, 196, 0.55) 0%, transparent 52%),
+    radial-gradient(90% 80% at 0% 100%, rgba(2, 44, 30, 0.5) 0%, transparent 60%),
+    linear-gradient(155deg, #17a273 0%, #0e8a63 48%, #07684a 100%);
+
+  /* Raios & elevação */
+  --r-xl: 36px;
+  --r-lg: 22px;
+  --r-md: 14px;
+  --r-sm: 10px;
+  --shadow-card: 0 1px 0 rgba(0, 0, 0, 0.018), 0 0 0 1px var(--line);
+  --shadow-lift: 0 0 0 1px var(--line), 0 10px 30px -12px rgba(23, 23, 26, 0.16);
+  --shadow-pop: 0 0 0 1px var(--line), 0 18px 50px -14px rgba(23, 23, 26, 0.26);
+
+  /* Mapeamento para tokens globais do app */
+  --font-family: var(--font) !important;
+  --font-display: var(--font) !important;
+  --font-mono: var(--mono) !important;
+  --brand-green: var(--c1) !important;
+  --brand-green-light: #17a273 !important;
+  --brand-accent: var(--c1) !important;
+  --brand-dark: #07684a !important;
+  --brand-yellow: var(--c3) !important;
+  --brand-red: var(--bad) !important;
+  --bg-primary: var(--page) !important;
+  --bg-secondary: var(--card) !important;
+  --bg-tertiary: var(--soft) !important;
+  --bg-card: var(--card) !important;
+  --bg-hover: var(--soft) !important;
+  --bg-accent: color-mix(in srgb, var(--c1) 10%, var(--card)) !important;
+  --bg-sidebar: var(--card) !important;
+  --sidebar-text: var(--ink) !important;
+  --sidebar-text-muted: var(--muted) !important;
+  --sidebar-active-bg: var(--soft) !important;
+  --sidebar-hover-bg: var(--soft) !important;
+  --sidebar-border: var(--line) !important;
+  --sidebar-logo-ring: var(--c1) !important;
+  --text-primary: var(--ink) !important;
+  --text-secondary: var(--ink-2) !important;
+  --text-tertiary: var(--muted) !important;
+  --text-muted: var(--muted) !important;
+  --text-inverse: var(--on-solid) !important;
+  --border-primary: var(--line) !important;
+  --border-secondary: var(--line-2) !important;
+  --border-accent: color-mix(in srgb, var(--c1) 36%, transparent) !important;
+  --glass-card-bg: var(--card) !important;
+  --glass-card-border: var(--line) !important;
+  --glass-card-shadow: var(--shadow-card) !important;
+  --glass-input-bg: var(--card) !important;
+  --glass-input-border: var(--line) !important;
+  --glass-blur: none !important;
+  --glass-blur-active: none !important;
+  --scrollbar-track: transparent !important;
+  --scrollbar-thumb: var(--soft-2) !important;
+  --scrollbar-thumb-hover: var(--faint) !important;
+  --status-atrasado-bg: color-mix(in srgb, var(--bad) 11%, var(--card)) !important;
+  --status-atrasado-text: var(--bad) !important;
+  --status-atrasado-border: color-mix(in srgb, var(--bad) 26%, transparent) !important;
+  --status-pendente-bg: color-mix(in srgb, var(--c3) 13%, var(--card)) !important;
+  --status-pendente-text: #855c00 !important;
+  --status-pendente-border: color-mix(in srgb, var(--c3) 28%, transparent) !important;
+  --status-programado-bg: color-mix(in srgb, var(--c2) 11%, var(--card)) !important;
+  --status-programado-text: #6f34ab !important;
+  --status-programado-border: color-mix(in srgb, var(--c2) 26%, transparent) !important;
+  --status-andamento-bg: color-mix(in srgb, var(--c1) 11%, var(--card)) !important;
+  --status-andamento-text: var(--good) !important;
+  --status-andamento-border: color-mix(in srgb, var(--c1) 26%, transparent) !important;
+  --status-encerrado-bg: color-mix(in srgb, var(--c1) 10%, var(--card)) !important;
+  --status-encerrado-text: var(--good) !important;
+  --status-encerrado-border: color-mix(in srgb, var(--c1) 24%, transparent) !important;
+  --wm-halo-opacity: 0 !important;
+  color-scheme: light;
+}
+
+html.theme-beacon.theme-beacon-dark,
+html.dark.theme-beacon.theme-beacon-dark {
+  --page: #0d0d0f;
+  --shell: #0d0d0f;
+  --card: #18181b;
+  --soft: #202024;
+  --soft-2: #29292e;
+  --ink: #f4f4f5;
+  --ink-2: #d0d0d5;
+  --muted: #9a9aa3;
+  --faint: #5c5c64;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-2: rgba(255, 255, 255, 0.05);
+  --solid: #f4f4f5;
+  --on-solid: #141416;
+  --c1: #22a877;
+  --c2: #a06be0;
+  --c3: #c8921c;
+  --c4: #b8457f;
+  --good: #34b98a;
+  --bad: #f0705f;
+  --before: #5d5d65;
+  --hatch: #3a3a40;
+  --shadow-card: 0 0 0 1px var(--line);
+  --shadow-lift: 0 0 0 1px var(--line), 0 12px 34px -12px rgba(0, 0, 0, 0.6);
+  --shadow-pop: 0 0 0 1px rgba(255, 255, 255, 0.1), 0 22px 60px -14px rgba(0, 0, 0, 0.75);
+  --status-atrasado-bg: color-mix(in srgb, var(--bad) 15%, var(--card)) !important;
+  --status-atrasado-text: #ff9486 !important;
+  --status-atrasado-border: color-mix(in srgb, var(--bad) 32%, transparent) !important;
+  --status-pendente-bg: color-mix(in srgb, var(--c3) 16%, var(--card)) !important;
+  --status-pendente-text: #f0be52 !important;
+  --status-pendente-border: color-mix(in srgb, var(--c3) 34%, transparent) !important;
+  --status-programado-bg: color-mix(in srgb, var(--c2) 16%, var(--card)) !important;
+  --status-programado-text: #c9a4f5 !important;
+  --status-programado-border: color-mix(in srgb, var(--c2) 32%, transparent) !important;
+  --status-andamento-bg: color-mix(in srgb, var(--c1) 16%, var(--card)) !important;
+  --status-andamento-text: #45d19e !important;
+  --status-andamento-border: color-mix(in srgb, var(--c1) 34%, transparent) !important;
+  --status-encerrado-bg: color-mix(in srgb, var(--c1) 14%, var(--card)) !important;
+  --status-encerrado-text: #45d19e !important;
+  --status-encerrado-border: color-mix(in srgb, var(--c1) 30%, transparent) !important;
+  color-scheme: dark;
+}
+
+/* ── 2. Tipografia Geist + Geist Mono (100% consistente em todos os textos) ── */
+html.theme-beacon body {
+  background: var(--page) !important;
+  color: var(--ink) !important;
+  font-family: var(--font) !important;
+  font-size: 14px;
+  line-height: 1.45;
+  font-feature-settings: 'ss01', 'cv11';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+html.theme-beacon .app-shell,
+html.theme-beacon .app-shell :is(
+  div, span, p, a, button, input, select, textarea, label,
+  td, th, li, h1, h2, h3, h4, h5, h6, small, strong, b, dd, dt, summary
+),
+html.theme-beacon :is(.shell-theme-picker, .cmd-palette, .lub-premium-modal, .tv-dialog) :is(
+  div, span, p, a, button, input, select, textarea, label, h1, h2, h3, h4, small, strong
+) {
+  font-family: var(--font) !important;
+}
+
+html.theme-beacon .app-shell :is(
+  code, kbd, pre, .font-mono,
+  .shell-cmd-trigger__kbd, .bi-os, .mt-os, .apoio-os, .lub-os,
+  .recharts-cartesian-axis-tick-value
+) {
+  font-family: var(--mono) !important;
+}
+
+html.theme-beacon .app-shell :is(h1, h2, h3, h4) {
+  color: var(--ink);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.22;
+}
+
+html.theme-beacon .app-shell :is(
+  .text-2xl, .text-3xl, .text-4xl, .text-5xl,
+  .bi-kpi > strong, .mt-kpi strong, .lub-kpi strong, .apoio-kpi strong,
+  .dashboard-kpi p.text-2xl, .tv-summary strong
+) {
+  font-weight: 600 !important;
+  letter-spacing: -0.04em !important;
+  font-variant-numeric: tabular-nums !important;
+  line-height: 1.05;
+}
+
+html.theme-beacon .app-shell :is(table, td, th, .tabular-nums) {
+  font-variant-numeric: tabular-nums;
+}
+
+html.theme-beacon .app-shell :is(.font-bold, .font-extrabold, .font-black) {
+  font-weight: 600 !important;
+}
+
+/* Impede módulos internos de sobrescreverem os tokens globais do shell */
+html.theme-beacon .bc-shell,
+html.theme-beacon .bc-shell.app-shell--lub,
+html.theme-beacon .bc-shell.app-shell--apoio,
+html.theme-beacon .bc-shell.app-shell--apoio-reference {
+  --shell-header-bg: transparent !important;
+  --shell-header-text: var(--ink) !important;
+  --shell-header-muted: var(--muted) !important;
+  --shell-header-action: var(--ink) !important;
+  --shell-header-action-bg: var(--card) !important;
+  --shell-header-action-border: transparent !important;
+  --shell-header-border: transparent !important;
+  --shell-popover-shadow: var(--shadow-pop) !important;
+}
+
+/* ── 3. Shell & Topbar Pílula (idêntica ao Beacon v65) ────────────────────── */
+html.theme-beacon .app-shell.bc-shell {
+  background: var(--page) !important;
+  color: var(--ink) !important;
+}
+
+html.theme-beacon .bc-shell .shell-sidebar,
+html.theme-beacon .bc-shell .shell-sidebar__overlay,
+html.theme-beacon .bc-shell .shell-menu-toggle,
+html.theme-beacon .bc-shell .calda-viewport-frame > .ambient-brand-watermark,
+html.theme-beacon .bc-shell :is(.calda-tabbar, .calda-top-dock) {
+  display: none !important;
+}
+
+html.theme-beacon .bc-shell .calda-viewport-frame {
+  background: transparent !important;
+}
+
+html.theme-beacon .bc-shell .shell-header {
+  background: transparent !important;
+  border-bottom: 0 !important;
+  padding: 20px clamp(14px, 3vw, 38px) 10px !important;
+  gap: 14px !important;
+  color: var(--ink) !important;
+  box-shadow: none !important;
+}
+
+html.theme-beacon .bc-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+html.theme-beacon .bc-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  transition: transform 0.3s var(--spring);
+}
+html.theme-beacon .bc-brand:hover {
+  transform: translateY(-1px);
+}
+
+html.theme-beacon .bc-brand__mark {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: var(--solid);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  flex-shrink: 0;
+}
+html.theme-beacon .bc-brand__mark img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+html.theme-beacon .bc-brand__name {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  animation: bcWipeIn 0.8s var(--ease) 0.25s both;
+}
+
+html.theme-beacon .bc-head__copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 20px 0 12px;
+  border-radius: 999px;
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+  max-width: min(100%, 520px);
+}
+
+html.theme-beacon .bc-head__badge {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: var(--brand);
+  color: var(--on-brand);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+html.theme-beacon .bc-head__title {
+  font-size: 14.5px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: var(--ink) !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 0;
+}
+
+html.theme-beacon .bc-word {
+  display: inline-block;
+  animation: bcWordIn 0.72s var(--ease) both;
+  animation-delay: calc(var(--i, 0) * 55ms);
+}
+
+/* Cápsula de ações do topo (idêntica à cápsula de utilitários do Beacon) */
+html.theme-beacon .bc-shell .shell-header > .flex.items-center.gap-2 {
+  background: var(--card);
+  border-radius: 999px;
+  padding: 5px;
+  gap: 3px !important;
+  box-shadow: var(--shadow-card);
+}
+
+html.theme-beacon .bc-shell .shell-header :is(
+  .shell-header__theme-button,
+  .shell-header__closed-button,
+  .shell-cmd-trigger,
+  .shell-header__icon-button,
+  .shell-header__notification > button
+) {
+  background: transparent !important;
+  border: 0 !important;
+  color: var(--ink) !important;
+  border-radius: 999px !important;
+  min-height: 42px;
+  min-width: 42px;
+  padding: 0 12px !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: none !important;
+  transition: background-color 0.2s var(--ease), transform 0.25s var(--spring), color 0.2s !important;
+}
+
+html.theme-beacon .bc-shell .shell-header :is(
+  .shell-header__theme-button,
+  .shell-header__closed-button,
+  .shell-cmd-trigger,
+  .shell-header__icon-button,
+  .shell-header__notification > button
+):hover {
+  background: var(--soft) !important;
+  transform: translateY(-1px);
+}
+
+html.theme-beacon .bc-shell .shell-header button.shell-header__sync-button {
+  background: var(--brand) !important;
+  border: 0 !important;
+  color: var(--on-brand) !important;
+  border-radius: 999px !important;
+  min-height: 42px;
+  padding: 0 16px !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 500 !important;
+  box-shadow: 0 6px 16px -6px color-mix(in oklab, var(--c1) 65%, transparent) !important;
+  transition: transform 0.25s var(--spring), filter 0.2s var(--ease) !important;
+}
+html.theme-beacon .bc-shell .shell-header button.shell-header__sync-button:hover {
+  background: var(--brand) !important;
+  filter: brightness(1.07);
+  transform: translateY(-1px);
+}
+html.theme-beacon .bc-shell .shell-header button.shell-header__sync-button,
+html.theme-beacon .bc-shell .shell-header button.shell-header__sync-button * {
+  color: var(--on-brand) !important;
+}
+
+html.theme-beacon .bc-shell .shell-cmd-trigger__kbd {
+  font-family: var(--mono) !important;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  line-height: 1.35;
+  white-space: nowrap;
+  background: var(--soft);
+  color: var(--muted);
+  border-radius: 8px;
+  padding: 2px 7px;
+  border: 0;
+}
+
+/* Indicador de sincronização no topo */
+html.theme-beacon .bc-shell .sync-freshness {
+  color: var(--muted) !important;
+  background: var(--soft) !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  padding: 6px 12px !important;
+  font-size: 12px !important;
+}
+
+/* Área principal de rolagem com respiro confortável para o dock flutuante */
+html.theme-beacon .bc-shell main {
+  background: transparent !important;
+  padding: 10px clamp(14px, 3vw, 38px) 120px !important;
+  scroll-behavior: smooth;
+}
+
+/* ── 4. Popovers, Theme Picker & Command Palette ──────────────────────────── */
+html.theme-beacon :is(.shell-theme-picker, .shell-sidebar__popup, .cmd-palette__panel) {
+  background: var(--card) !important;
+  color: var(--ink) !important;
+  border: 0 !important;
+  border-radius: var(--r-lg) !important;
+  box-shadow: var(--shadow-pop) !important;
+  animation: bcPop 0.32s var(--ease) both;
+}
+
+html.theme-beacon .shell-theme-picker__heading {
+  color: var(--muted) !important;
+  border-bottom: 1px solid var(--line) !important;
+  background: transparent !important;
+}
+
+html.theme-beacon .shell-theme-option {
+  color: var(--ink) !important;
+  border-radius: var(--r-md) !important;
+}
+html.theme-beacon .shell-theme-option:hover {
+  background: var(--soft) !important;
+}
+html.theme-beacon .shell-theme-option__label {
+  color: var(--ink) !important;
+}
+html.theme-beacon .shell-theme-option__description {
+  color: var(--muted) !important;
+}
+
+/* Notification panel popover */
+html.theme-beacon .shell-header__notification [role='dialog'],
+html.theme-beacon .shell-header__notification .rounded-2xl {
+  background: var(--card) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--r-lg) !important;
+  box-shadow: var(--shadow-pop) !important;
+}
+
+/* ── 5. Dock Flutuante Beacon v65 (com magnificação --mag) ────────────────── */
+html.theme-beacon .bc-dock {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  translate: -50% 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  max-width: calc(100vw - 20px);
+  border-radius: 26px;
+  background: color-mix(in srgb, var(--card) 78%, transparent);
+  backdrop-filter: blur(20px) saturate(1.6);
+  -webkit-backdrop-filter: blur(20px) saturate(1.6);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--card) 62%, transparent),
+    var(--shadow-pop);
+  animation: bcDockIn 0.78s var(--ease) 0.18s backwards;
+  will-change: transform;
+}
+
+html.theme-beacon .bc-dock__group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  overflow-y: visible;
+  scrollbar-width: none;
+}
+html.theme-beacon .bc-dock__group::-webkit-scrollbar {
+  display: none;
+}
+
+html.theme-beacon .bc-dock__sep {
+  width: 1px;
+  height: 28px;
+  background: var(--line);
+  flex-shrink: 0;
+}
+
+html.theme-beacon .bc-dock__btn {
+  --mag: 1;
+  position: relative;
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  color: var(--ink-2);
+  background: transparent;
+  isolation: isolate;
+  transform: translateY(calc(-12px * (var(--mag) - 1))) scale(var(--mag));
+  transform-origin: center bottom;
+  transition: transform 0.18s var(--ease), background-color 0.2s, color 0.2s, box-shadow 0.25s var(--ease);
+  animation: bcDockRise 0.56s var(--spring) both;
+  animation-delay: calc(0.32s + var(--i, 0) * 0.035s);
+}
+
+html.theme-beacon .bc-dock__btn > svg {
+  position: relative;
+  z-index: 1;
+}
+
+html.theme-beacon .bc-dock__btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--brand);
+  opacity: 0;
+  transform: scale(0.6);
+  z-index: 0;
+  transition: opacity 0.28s var(--ease), transform 0.42s var(--spring);
+}
+
+html.theme-beacon .bc-dock__btn:hover:not(.on) {
+  background: var(--soft);
+  color: var(--ink);
+}
+
+html.theme-beacon .bc-dock__btn.on {
+  color: var(--on-brand);
+  background: transparent;
+  box-shadow: 0 6px 16px -6px color-mix(in oklab, var(--c1) 70%, transparent);
+}
+
+html.theme-beacon .bc-dock__btn.on::before {
+  opacity: 1;
+  transform: scale(1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26);
+}
+
+html.theme-beacon .bc-dock__btn[data-tip]::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 50%;
+  translate: -50% 6px;
+  white-space: nowrap;
+  padding: 6px 10px;
+  border-radius: var(--r-sm);
+  background: var(--solid);
+  color: var(--on-solid);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 5;
+  box-shadow: var(--shadow-lift);
+  transition: opacity 0.16s var(--ease), translate 0.22s var(--ease);
+}
+
+html.theme-beacon .bc-dock__btn:hover::after,
+html.theme-beacon .bc-dock__btn:focus-visible::after {
+  opacity: 1;
+  translate: -50% 0;
+}
+
+html.theme-beacon .bc-dock__live {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--c1);
+  box-shadow: 0 0 0 2px var(--card);
+  z-index: 2;
+}
+html.theme-beacon .bc-dock__live::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--c1);
+  animation: bcPing 1.8s var(--ease) infinite;
+}
+
+@media (min-width: 1024px) {
+  html.theme-beacon .bc-dock__group {
+    overflow: visible;
+  }
+}
+
+/* ── 6. Superfícies Bento Globais (Tailwind & Cards Genéricos) ────────────── */
+html.theme-beacon .bc-page :is(
+  .card, .glass-card, .dashboard-panel, .dashboard-kpi, .dashboard-equipment-card,
+  .bg-white, .rounded-2xl.shadow-sm, .rounded-xl.shadow-sm, .rounded-xl.shadow-md, .rounded-2xl.shadow-md
+):not(.gv8-iframe-frame):not(.gv8-iframe-frame *) {
+  background-color: var(--card) !important;
+  border-color: var(--line) !important;
+  box-shadow: var(--shadow-card) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html.theme-beacon .bc-page :is(.card, .glass-card, .dashboard-panel, .rounded-2xl):not(.gv8-iframe-frame) {
+  border-radius: var(--r-lg) !important;
+}
+html.theme-beacon .bc-page .rounded-xl:not(.gv8-iframe-frame) {
+  border-radius: var(--r-md) !important;
+}
+html.theme-beacon .bc-page .rounded-lg:not(.gv8-iframe-frame) {
+  border-radius: var(--r-sm) !important;
+}
+
+/* Preservação do portal PIMS em branco (Gestão de Ordens Manutenção) */
+html.theme-beacon .bc-page .gv8-iframe-frame,
+html.theme-beacon .bc-page .gv8-iframe-frame iframe {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--r-lg) !important;
+  box-shadow: var(--shadow-card) !important;
+  color-scheme: light !important;
+}
+
+/* Utilidades Tailwind neutras mapeadas para Beacon Claro & Escuro */
+html.theme-beacon .bc-page :is(.bg-gray-50, .bg-slate-50, .bg-gray-100, .bg-slate-100):not(.gv8-iframe-frame) {
+  background-color: var(--soft) !important;
+}
+html.theme-beacon .bc-page :is(.bg-gray-200, .bg-slate-200) {
+  background-color: var(--soft-2) !important;
+}
+html.theme-beacon .bc-page :is(.text-gray-900, .text-gray-800, .text-slate-900, .text-slate-800, .text-slate-700) {
+  color: var(--ink) !important;
+}
+html.theme-beacon .bc-page :is(.text-gray-700, .text-gray-600, .text-slate-600) {
+  color: var(--ink-2) !important;
+}
+html.theme-beacon .bc-page :is(.text-gray-500, .text-gray-400, .text-slate-500, .text-slate-400) {
+  color: var(--muted) !important;
+}
+html.theme-beacon .bc-page .text-gray-300 {
+  color: var(--faint) !important;
+}
+html.theme-beacon .bc-page :is(.border-gray-100, .border-gray-200, .border-gray-300, .border-gray-400, .border-slate-200, .border-green-200) {
+  border-color: var(--line) !important;
+}
+
+/* Badges semânticos em modo escuro mantêm contraste WCAG AA */
+html.theme-beacon.theme-beacon-dark .bc-page :is(.bg-green-100, .bg-emerald-100, .bg-green-50, .bg-emerald-50) {
+  background-color: var(--status-encerrado-bg) !important;
+  color: var(--status-encerrado-text) !important;
+  border-color: var(--status-encerrado-border) !important;
+}
+html.theme-beacon.theme-beacon-dark .bc-page :is(.bg-red-100, .bg-red-50, .bg-rose-100) {
+  background-color: var(--status-atrasado-bg) !important;
+  color: var(--status-atrasado-text) !important;
+  border-color: var(--status-atrasado-border) !important;
+}
+html.theme-beacon.theme-beacon-dark .bc-page :is(.bg-amber-100, .bg-amber-50, .bg-yellow-100, .bg-yellow-50) {
+  background-color: var(--status-pendente-bg) !important;
+  color: var(--status-pendente-text) !important;
+  border-color: var(--status-pendente-border) !important;
+}
+html.theme-beacon.theme-beacon-dark .bc-page :is(.bg-blue-100, .bg-blue-50, .bg-purple-100, .bg-purple-50) {
+  background-color: var(--status-programado-bg) !important;
+  color: var(--status-programado-text) !important;
+  border-color: var(--status-programado-border) !important;
+}
+
+/* KPIs do Dashboard estilo metric-switcher do Beacon */
+html.theme-beacon .bc-page .dashboard-kpi {
+  border-radius: 18px !important;
+  background: var(--card) !important;
+  transition: transform 0.3s var(--spring), box-shadow 0.25s var(--ease) !important;
+}
+html.theme-beacon .bc-page .dashboard-kpi:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lift) !important;
+}
+html.theme-beacon .bc-page .dashboard-kpi:first-child {
+  background: var(--brand) !important;
+  border-color: transparent !important;
+  box-shadow: 0 12px 28px -12px color-mix(in oklab, var(--c1) 65%, transparent) !important;
+}
+html.theme-beacon .bc-page .dashboard-kpi:first-child,
+html.theme-beacon .bc-page .dashboard-kpi:first-child * {
+  color: var(--on-brand) !important;
+}
+html.theme-beacon .bc-page .dashboard-kpi:first-child .dashboard-kpi__icon {
+  background: rgba(255, 255, 255, 0.16) !important;
+}
+
+/* Tabelas, Inputs & Botões globais */
+html.theme-beacon .bc-page table {
+  border-color: var(--line) !important;
+}
+html.theme-beacon .bc-page thead th {
+  background: var(--soft) !important;
+  color: var(--muted) !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+  border-color: var(--line) !important;
+}
+html.theme-beacon .bc-page tbody td {
+  border-color: var(--line-2) !important;
+  color: var(--ink-2);
+}
+html.theme-beacon .bc-page tbody tr {
+  transition: background-color 0.18s var(--ease);
+}
+html.theme-beacon .bc-page tbody tr:hover {
+  background-color: var(--soft) !important;
+}
+
+html.theme-beacon .bc-page :is(
+  input:not([type='checkbox']):not([type='radio']):not([type='range']),
+  select,
+  textarea
+) {
+  background-color: var(--card) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+  transition: border-color 0.2s var(--ease), box-shadow 0.25s var(--ease) !important;
+}
+html.theme-beacon .bc-page :is(input, select, textarea):focus {
+  outline: none !important;
+  border-color: color-mix(in srgb, var(--c1) 55%, transparent) !important;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--c1) 14%, transparent) !important;
+}
+html.theme-beacon .bc-page ::placeholder {
+  color: var(--faint) !important;
+}
+html.theme-beacon .bc-page :is(input[type='checkbox'], input[type='radio']) {
+  accent-color: var(--c1);
+}
+html.theme-beacon.theme-beacon-dark .bc-page input[type='date'] {
+  color-scheme: dark;
+}
+
+html.theme-beacon .bc-page :is(.bg-green-600, .bg-green-700, .bg-emerald-600, .bg-emerald-700) {
+  background: var(--brand) !important;
+  color: var(--on-brand) !important;
+  border-color: transparent !important;
+}
+html.theme-beacon .bc-page button {
+  transition-timing-function: var(--ease);
+}
+html.theme-beacon .bc-page button:active:not(:disabled) {
+  transform: scale(0.975);
+}
+
+/* ── 7. Central Gerencial (.bi-root) — Bento Beacon Completo ─────────────── */
+html.theme-beacon .bi-root,
+html.dark.theme-beacon .bi-root {
+  --bi-ink: var(--ink) !important;
+  --bi-muted: var(--muted) !important;
+  --bi-green: var(--c1) !important;
+  --bi-line: var(--line) !important;
+  --bi-bg: transparent !important;
+  --bi-gold: var(--c3) !important;
+  --text-primary: var(--ink) !important;
+  --text-secondary: var(--ink-2) !important;
+  --bg-card: var(--card) !important;
+  --bg-primary: var(--page) !important;
+  --brand-green: var(--c1) !important;
+  background: transparent !important;
+  color: var(--ink) !important;
+  padding: 4px 0 0 !important;
+  border-radius: 0 !important;
+  font-family: var(--font) !important;
+  color-scheme: inherit !important;
+}
+
+html.theme-beacon .bi-root :is(
+  .bi-header, .bi-filter-panel, .bi-kpi, .bi-chart-panel, .bi-panel,
+  .bi-table-wrap, .bi-empty-callout, .bi-loading, .bi-method-note, .bi-methodology
+) {
+  background: var(--card) !important;
+  background-image: none !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--r-lg) !important;
+  box-shadow: var(--shadow-card) !important;
+}
+
+html.theme-beacon .bi-root .bi-header::before,
+html.theme-beacon .bi-root .bi-header::after {
+  display: none !important;
+}
+
+html.theme-beacon .bi-root .bi-brand h1 {
+  color: var(--ink) !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.03em !important;
+}
+html.theme-beacon .bi-root .bi-brand p {
+  color: var(--muted) !important;
+}
+html.theme-beacon .bi-root .bi-eyebrow {
+  color: var(--c1) !important;
+  letter-spacing: 0.08em;
+}
+html.theme-beacon .bi-root .bi-premium-label {
+  background: var(--soft) !important;
+  color: var(--ink-2) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 999px !important;
+}
+
+/* Linha de fonte e alertas — contraste total nos dois modos */
+html.theme-beacon .bi-root .bi-source-line,
+html.theme-beacon .bi-root .bi-footer {
+  background: var(--card) !important;
+  color: var(--muted) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 999px !important;
+  padding: 10px 18px !important;
+}
+html.theme-beacon .bi-root .bi-source-line strong,
+html.theme-beacon .bi-root .bi-source-line .bi-base-count {
+  color: var(--ink) !important;
+}
+
+html.theme-beacon .bi-root .bi-notice,
+html.theme-beacon .bi-root .bi-notice-warning,
+html.theme-beacon .bi-root .bi-filter-error {
+  background: color-mix(in srgb, var(--c3) 13%, var(--card)) !important;
+  color: var(--ink) !important;
+  border: 1px solid color-mix(in srgb, var(--c3) 34%, transparent) !important;
+  border-radius: var(--r-md) !important;
+}
+html.theme-beacon .bi-root :is(.bi-notice, .bi-notice-warning, .bi-filter-error) :is(strong, p, span, svg) {
+  color: var(--ink) !important;
+}
+html.theme-beacon .bi-root :is(.bi-notice, .bi-notice-warning) p {
+  color: var(--ink-2) !important;
+}
+
+/* Barra de filtros e multi-selects */
+html.theme-beacon .bi-root .bi-search {
+  background: var(--soft) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 999px !important;
+  color: var(--muted) !important;
+}
+html.theme-beacon .bi-root .bi-search input {
+  background: transparent !important;
+  border: 0 !important;
+  color: var(--ink) !important;
+  box-shadow: none !important;
+}
+html.theme-beacon .bi-root :is(.bi-select-trigger, input[type='date'], input[type='number'], select) {
+  background: var(--soft) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 12px !important;
+}
+html.theme-beacon .bi-root .bi-select-trigger:hover {
+  background: var(--soft-2) !important;
+}
+html.theme-beacon .bi-root .bi-select-popover,
+html.theme-beacon .bi-root .bi-tooltip {
+  background: var(--card) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--r-md) !important;
+  box-shadow: var(--shadow-pop) !important;
+}
+html.theme-beacon .bi-root .bi-select-popover label {
+  color: var(--ink) !important;
+}
+html.theme-beacon .bi-root .bi-select-popover label:hover {
+  background: var(--soft) !important;
+}
+html.theme-beacon .bi-root .bi-field-label,
+html.theme-beacon .bi-root .bi-filter-bottom,
+html.theme-beacon .bi-root .bi-filter-bottom p,
+html.theme-beacon .bi-root .bi-filter-summary span,
+html.theme-beacon .bi-root .bi-presets span,
+html.theme-beacon .bi-root .bi-period span,
+html.theme-beacon .bi-root .bi-age-range span {
+  color: var(--muted) !important;
+}
+html.theme-beacon .bi-root .bi-filter-bottom strong {
+  color: var(--ink) !important;
+}
+
+/* Botões, abas e chips da Central Gerencial */
+html.theme-beacon .bi-root .bi-button {
+  background: var(--soft) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 999px !important;
+  transition: background-color 0.2s var(--ease), transform 0.25s var(--spring) !important;
+}
+html.theme-beacon .bi-root .bi-button:hover:not(:disabled) {
+  background: var(--soft-2) !important;
+  transform: translateY(-1px);
+}
+html.theme-beacon .bi-root .bi-button-primary,
+html.theme-beacon .bi-root .bi-button.is-active {
+  background: var(--brand) !important;
+  color: var(--on-brand) !important;
+  border-color: transparent !important;
+  box-shadow: 0 6px 16px -6px color-mix(in oklab, var(--c1) 65%, transparent) !important;
+}
+html.theme-beacon .bi-root .bi-button-primary * {
+  color: var(--on-brand) !important;
+}
+
+html.theme-beacon .bi-root .bi-view-toolbar nav {
+  background: var(--card) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 999px !important;
+  padding: 5px !important;
+  box-shadow: var(--shadow-card) !important;
+}
+html.theme-beacon .bi-root .bi-view-toolbar nav button {
+  border-radius: 999px !important;
+  color: var(--ink-2) !important;
+  background: transparent !important;
+  border: 0 !important;
+  transition: background-color 0.2s var(--ease), color 0.2s !important;
+}
+html.theme-beacon .bi-root .bi-view-toolbar nav button[aria-pressed='true'] {
+  background: var(--brand) !important;
+  color: var(--on-brand) !important;
+  box-shadow: 0 6px 16px -6px color-mix(in oklab, var(--c1) 65%, transparent) !important;
+}
+html.theme-beacon .bi-root .bi-view-toolbar nav button[aria-pressed='true'] * {
+  color: var(--on-brand) !important;
+}
+
+html.theme-beacon .bi-root :is(.bi-period-shortcuts button, .bi-presets button, .bi-filter-summary small) {
+  background: var(--soft) !important;
+  color: var(--ink-2) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 999px !important;
+}
+html.theme-beacon .bi-root :is(.bi-period-shortcuts button, .bi-presets button):hover {
+  background: var(--soft-2) !important;
+  color: var(--ink) !important;
+}
+
+/* KPIs da Central Gerencial — 1º KPI em destaque esmeralda Beacon */
+html.theme-beacon .bi-root .bi-kpi {
+  border-radius: 18px !important;
+  transition: transform 0.3s var(--spring), box-shadow 0.25s var(--ease) !important;
+}
+html.theme-beacon .bi-root .bi-kpi:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lift) !important;
+}
+html.theme-beacon .bi-root .bi-kpi:first-child {
+  background: var(--brand) !important;
+  border-color: transparent !important;
+  box-shadow: 0 12px 28px -12px color-mix(in oklab, var(--c1) 65%, transparent) !important;
+}
+html.theme-beacon .bi-root .bi-kpi:first-child,
+html.theme-beacon .bi-root .bi-kpi:first-child * {
+  color: var(--on-brand) !important;
+}
+html.theme-beacon .bi-root .bi-kpi span,
+html.theme-beacon .bi-root .bi-kpi small,
+html.theme-beacon .bi-root .bi-chart-panel-header p,
+html.theme-beacon .bi-root .bi-loading p {
+  color: var(--muted) !important;
+}
+html.theme-beacon .bi-root .bi-kpi > strong,
+html.theme-beacon .bi-root .bi-chart-panel-header h3,
+html.theme-beacon .bi-root .bi-panel-heading h2,
+html.theme-beacon .bi-root .bi-loading h2 {
+  color: var(--ink) !important;
+}
+
+/* ── 8. Lavagem & Lubrificação (.lavagem-premium & .lub-module) ───────────── */
+html.theme-beacon .lavagem-premium,
+html.dark.theme-beacon .lavagem-premium,
+html.theme-beacon .app-shell .lavagem-premium {
+  --lavagem-ivory: transparent !important;
+  --lavagem-ivory-deep: var(--soft) !important;
+  --lavagem-surface: var(--card) !important;
+  --lavagem-surface-soft: var(--soft) !important;
+  --lavagem-cream: var(--soft) !important;
+  --lavagem-green: var(--c1) !important;
+  --lavagem-green-deep: #07684a !important;
+  --lavagem-green-medium: var(--c1) !important;
+  --lavagem-green-soft: color-mix(in srgb, var(--c1) 12%, var(--card)) !important;
+  --lavagem-gold: var(--c3) !important;
+  --lavagem-gold-mid: var(--c3) !important;
+  --lavagem-gold-light: color-mix(in srgb, var(--c3) 20%, var(--card)) !important;
+  --lavagem-ink: var(--ink) !important;
+  --lavagem-muted: var(--muted) !important;
+  --lavagem-line: var(--line) !important;
+  --lavagem-warning: var(--c3) !important;
+  --lavagem-warning-bg: var(--status-pendente-bg) !important;
+  --lavagem-danger: var(--bad) !important;
+  --lavagem-danger-bg: var(--status-atrasado-bg) !important;
+  --lavagem-blue: var(--c2) !important;
+  --lavagem-blue-bg: var(--status-programado-bg) !important;
+  --lub-surface: var(--card) !important;
+  --lub-soft: var(--soft) !important;
+  --lub-line: var(--line) !important;
+  --lub-text: var(--ink) !important;
+  --lub-muted: var(--muted) !important;
+  --lub-green: var(--c1) !important;
+  --lub-hover: var(--soft) !important;
+  --bg-primary: var(--page) !important;
+  --bg-secondary: var(--card) !important;
+  --bg-tertiary: var(--soft) !important;
+  --bg-card: var(--card) !important;
+  --bg-hover: var(--soft) !important;
+  --border-primary: var(--line) !important;
+  --border-secondary: var(--line-2) !important;
+  --text-primary: var(--ink) !important;
+  --text-secondary: var(--ink-2) !important;
+  --text-muted: var(--muted) !important;
+  --glass-card-bg: var(--card) !important;
+  --glass-card-border: var(--line) !important;
+  --glass-input-bg: var(--soft) !important;
+  --glass-input-border: var(--line) !important;
+  background: transparent !important;
+  color: var(--ink) !important;
+  color-scheme: inherit !important;
+  font-family: var(--font) !important;
+}
+
+/* Remove fundo creme fixo de .app-shell--lub > div > main e faixas decorativas */
+html.theme-beacon .bc-shell.app-shell--lub > div > main,
+html.dark.theme-beacon .bc-shell.app-shell--lub > div > main,
+html.theme-beacon .lavagem-premium,
+html.dark.theme-beacon .lavagem-premium,
+html.theme-beacon .lavagem-premium .lavagem-premium-body,
+html.theme-beacon .lavagem-premium .lub-module {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+html.theme-beacon .lavagem-premium-ribbons,
+html.theme-beacon .lavagem-premium > .lavagem-premium-ribbons {
+  display: none !important;
+}
+
+/* Hero de Lavagem transformado em card bento Beacon */
+html.theme-beacon .lavagem-premium .lavagem-premium-hero {
+  background: var(--card) !important;
+  background-image: none !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--r-lg) !important;
+  box-shadow: var(--shadow-card) !important;
+  margin: 0 0 18px !important;
+  padding: 20px 24px !important;
+  min-height: auto !important;
+}
+html.theme-beacon .lavagem-premium .lavagem-premium-hero::before,
+html.theme-beacon .lavagem-premium .lavagem-premium-hero::after {
+  display: none !important;
+}
+html.theme-beacon .lavagem-premium .lavagem-premium-brand h2 {
+  color: var(--ink) !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.03em !important;
+  text-shadow: none !important;
+}
+html.theme-beacon .lavagem-premium .lavagem-premium-brand p {
+  color: var(--muted) !important;
+  text-shadow: none !important;
+}
+html.theme-beacon .lavagem-premium .lavagem-premium-sync {
+  background: var(--brand) !important;
+  color: var(--on-brand) !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  box-shadow: 0 6px 16px -6px color-mix(in oklab, var(--c1) 65%, transparent) !important;
+}
+html.theme-beacon .lavagem-premium .lavagem-premium-sync * {
+  color: var(--on-brand) !important;
+}
+
+/* Abas de Lavagem (Programações / Dashboard / Importar / Exportar) como segmented control Beacon */
+html.theme-beacon .lavagem-premium .lavagem-premium-tabs {
+  background: var(--card) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 999px !important;
+  padding: 6px !important;
+  box-shadow: var(--shadow-card) !important;
+}
+html.theme-beacon .lavagem-premium .lavagem-premium-tabs button {
+  background: transparent !important;
+  background-image: none !important;
+  color: var(--ink-2) !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  box-shadow: none !important;
+  font-weight: 500 !important;
+  transition: background-color 0.2s var(--ease), color 0.2s, transform 0.25s var(--spring) !important;
+}
+html.theme-beacon .lavagem-premium .lavagem-premium-tabs button:hover:not(.is-selected):not([aria-selected='true']) {
+  background: var(--soft) !important;
+  color: var(--ink) !important;
+}
+html.theme-beacon .lavagem-premium .lavagem-premium-tabs button:is(.is-selected, [aria-selected='true'], [aria-current='page']) {
+  background: var(--brand) !important;
+  color: var(--on-brand) !important;
+  box-shadow: 0 6px 16px -6px color-mix(in oklab, var(--c1) 65%, transparent) !important;
+}
+html.theme-beacon .lavagem-premium .lavagem-premium-tabs button:is(.is-selected, [aria-selected='true'], [aria-current='page']) * {
+  color: var(--on-brand) !important;
+}
+
+/* Painéis, aviso de grupos ocultos, painel PCM, tabela e KPIs de Lavagem */
+html.theme-beacon .lavagem-premium .lavagem-premium-body {
+  padding: 0 !important;
+  background: transparent !important;
+}
+html.theme-beacon .lavagem-premium .lavagem-premium-body > p,
+html.theme-beacon .lavagem-premium .lavagem-premium-body > section,
+html.theme-beacon .lavagem-premium :is(
+  .lub-hero, .lub-toolbar, .lub-filter-panel, .lub-table-panel, .lub-kpi, .lub-empty, .lavagem-premium-tab-panel
+) {
+  background: var(--card) !important;
+  background-image: none !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--r-lg) !important;
+  box-shadow: var(--shadow-card) !important;
+}
+html.theme-beacon .lavagem-premium .lavagem-premium-body > p strong,
+html.theme-beacon .lavagem-premium .lavagem-premium-body > section :is(h1, h2, h3, h4, strong) {
+  color: var(--ink) !important;
+}
+html.theme-beacon .lavagem-premium .lavagem-premium-body > p,
+html.theme-beacon .lavagem-premium .lavagem-premium-body > section p {
+  color: var(--ink-2) !important;
+}
+html.theme-beacon .lavagem-premium .lavagem-premium-body > section [role='alert'],
+html.theme-beacon .lavagem-premium .lavagem-premium-body > section p[style*='rgba(217,119,6'],
+html.theme-beacon .lavagem-premium .lavagem-premium-body > section div[style*='rgba(245'],
+html.theme-beacon .lavagem-premium .lavagem-premium-body > section div[style*='rgb(254'],
+html.theme-beacon .lavagem-premium .lavagem-premium-body > section .border-amber-200,
+html.theme-beacon .lavagem-premium .lavagem-premium-body > section .bg-amber-50 {
+  background: var(--status-pendente-bg) !important;
+  color: var(--status-pendente-text) !important;
+  border: 1px solid var(--status-pendente-border) !important;
+  border-radius: var(--r-md) !important;
+}
+html.theme-beacon .lavagem-premium .lub-kpi:first-child {
+  background: var(--brand) !important;
+  border-color: transparent !important;
+}
+html.theme-beacon .lavagem-premium .lub-kpi:first-child,
+html.theme-beacon .lavagem-premium .lub-kpi:first-child * {
+  color: var(--on-brand) !important;
+}
+html.theme-beacon .lavagem-premium .lub-table tbody tr.lub-row:hover {
+  background: var(--soft) !important;
+}
+html.theme-beacon .lavagem-premium .lub-table td,
+html.theme-beacon .lavagem-premium .lub-table .lub-fleet,
+html.theme-beacon .lavagem-premium .lub-table .lub-service {
+  color: var(--ink) !important;
+}
+html.theme-beacon .lavagem-premium .lub-table :is(.lub-muted, .lub-secondary, .lub-date, .lub-origin) {
+  color: var(--muted) !important;
+}
+
+/* Botões dentro da barra de ferramentas / PCM de Lavagem */
+html.theme-beacon .lavagem-premium .lavagem-premium-body button:not(.lavagem-premium-tab) {
+  border-radius: 999px !important;
+}
+html.theme-beacon .lavagem-premium .lavagem-premium-body section button[style*='var(--bg-card)'],
+html.theme-beacon .lavagem-premium .lavagem-premium-body section button[style*='var(--bg-tertiary)'],
+html.theme-beacon .lavagem-premium .lavagem-premium-body section button[style*='var(--bg-hover)'] {
+  background: var(--soft) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--line) !important;
+}
+html.theme-beacon .lavagem-premium .lavagem-premium-body section button[style*='var(--brand-green)'] {
+  background: var(--brand) !important;
+  color: var(--on-brand) !important;
+  border-color: transparent !important;
+}
+
+/* Modal de Lavagem / Lubrificação */
+html.theme-beacon .lub-premium-modal .lub-modal,
+html.theme-beacon .lub-premium-modal {
+  --lub-surface: var(--card) !important;
+  --lub-soft: var(--soft) !important;
+  --lub-line: var(--line) !important;
+  --lub-text: var(--ink) !important;
+  --lub-muted: var(--muted) !important;
+  --lub-green: var(--c1) !important;
+}
+html.theme-beacon .lub-premium-modal .lub-modal {
+  background: var(--card) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--r-lg) !important;
+  box-shadow: var(--shadow-pop) !important;
+}
+
+/* ── 9. Apoio, Reformas & Canavieiras (.maintenance-tracking & .apoio-*) ──── */
+html.theme-beacon .maintenance-tracking,
+html.dark.theme-beacon .maintenance-tracking,
+html.theme-beacon .apoio-module,
+html.dark.theme-beacon .apoio-module,
+html.theme-beacon .apoio-premium,
+html.dark.theme-beacon .apoio-premium {
+  --mt-ivory: transparent !important;
+  --mt-surface: var(--card) !important;
+  --mt-surface-soft: var(--soft) !important;
+  --mt-card: var(--card) !important;
+  --mt-text: var(--ink) !important;
+  --mt-ink: var(--ink) !important;
+  --mt-muted: var(--muted) !important;
+  --mt-line: var(--line) !important;
+  --mt-border: var(--line) !important;
+  --mt-green: var(--c1) !important;
+  --mt-gold: var(--c3) !important;
+  --mt-danger: var(--bad) !important;
+  --apoio-bg: transparent !important;
+  --apoio-surface: var(--card) !important;
+  --apoio-surface-soft: var(--soft) !important;
+  --apoio-ink: var(--ink) !important;
+  --apoio-text: var(--ink) !important;
+  --apoio-muted: var(--muted) !important;
+  --apoio-line: var(--line) !important;
+  --apoio-border: var(--line) !important;
+  --apoio-green: var(--c1) !important;
+  --apoio-gold: var(--c3) !important;
+  --apoio-danger: var(--bad) !important;
+  --apoio-danger-bg: var(--status-atrasado-bg) !important;
+  --bg-primary: var(--page) !important;
+  --bg-secondary: var(--card) !important;
+  --bg-tertiary: var(--soft) !important;
+  --bg-card: var(--card) !important;
+  --text-primary: var(--ink) !important;
+  --text-secondary: var(--ink-2) !important;
+  --text-muted: var(--muted) !important;
+  --border-primary: var(--line) !important;
+  background: transparent !important;
+  color: var(--ink) !important;
+  color-scheme: inherit !important;
+  font-family: var(--font) !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+html.theme-beacon .mt-ribbon-layer {
+  display: none !important;
+}
+
+html.theme-beacon .bc-page :is(.maintenance-tracking, .apoio-module) :is(
+  .mt-hero, .mt-filters, .mt-toolbar, .mt-kpi, .mt-order, .mt-quadrant,
+  .mt-table-scroll, .mt-empty, .mt-method, .mt-source-line, .mt-visibility-bar,
+  .apoio-hero, .apoio-kpi, .apoio-order, .apoio-orders-panel, .apoio-op-bucket,
+  .apoio-filter-card, .apoio-legend, .apoio-footer, .apoio-closed-toggle, .apoio-recency-panel
+),
+html.theme-beacon .apoio-reference .apoio-closed-toggle {
+  background: var(--card) !important;
+  background-image: none !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--line) !important;
+  border-top-width: 1px !important;
+  border-left-width: 1px !important;
+  border-radius: var(--r-lg) !important;
+  box-shadow: var(--shadow-card) !important;
+}
+
+html.theme-beacon .bc-page :is(.maintenance-tracking, .apoio-module) :is(.mt-alert, .apoio-notice, .apoio-stale, [role='alert']) {
+  background: var(--status-pendente-bg) !important;
+  background-image: none !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--status-pendente-border) !important;
+  border-radius: var(--r-md) !important;
+  box-shadow: none !important;
+}
+html.theme-beacon .bc-page :is(.maintenance-tracking, .apoio-module) .mt-notice {
+  background: var(--status-encerrado-bg) !important;
+  background-image: none !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--status-encerrado-border) !important;
+  border-radius: var(--r-md) !important;
+  box-shadow: none !important;
+}
+html.theme-beacon .bc-page :is(.maintenance-tracking, .apoio-module) :is(.mt-alert, .mt-notice, .apoio-notice, .apoio-stale, [role='alert']) :is(strong, svg) {
+  color: var(--ink) !important;
+}
+html.theme-beacon .bc-page :is(.maintenance-tracking, .apoio-module) :is(.mt-alert, .mt-notice, .apoio-notice, .apoio-stale, [role='alert']) p {
+  color: var(--ink-2) !important;
+}
+
+html.theme-beacon .bc-page :is(.maintenance-tracking, .apoio-module) :is(.mt-hero, .apoio-hero)::before,
+html.theme-beacon .bc-page :is(.maintenance-tracking, .apoio-module) :is(.mt-hero, .apoio-hero)::after,
+html.theme-beacon .bc-page :is(.maintenance-tracking, .apoio-module) .mt-kpi--active::after {
+  display: none !important;
+}
+
+html.theme-beacon .bc-page :is(.maintenance-tracking, .apoio-module) :is(
+  .mt-hero h2, .mt-fleet-title strong, .mt-kpi > strong, .mt-kpi strong, .mt-detail-meta strong,
+  .mt-source-line strong, .mt-source-fact strong, .mt-source-fact b,
+  .apoio-hero h2, .apoio-fleet-title, .apoio-kpi strong, .apoio-panel-heading h2, .apoio-closed-toggle strong
+) {
+  color: var(--ink) !important;
+}
+
+html.theme-beacon .bc-page :is(.maintenance-tracking, .apoio-module) :is(
+  .mt-hero-description, .mt-kpi-label, .mt-kpi > small, .mt-label, .mt-narrative, .mt-equipment, .mt-date-note,
+  .mt-source-line, .mt-source-fact, .mt-visibility-bar span,
+  .apoio-hero-description, .apoio-kpi-label, .apoio-label, .apoio-narrative, .apoio-equipment, .apoio-model,
+  .apoio-date-note, .apoio-sync-note, .apoio-closed-toggle span
+) {
+  color: var(--muted) !important;
+}
+html.theme-beacon .bc-page :is(.maintenance-tracking, .apoio-module) :is(.mt-eyebrow, .apoio-eyebrow, .mt-kpi > svg, .mt-source-fact svg, .mt-visibility-bar svg) {
+  color: var(--c1) !important;
+}
+
+html.theme-beacon .bc-page :is(.maintenance-tracking, .apoio-module) :is(.mt-kpi:first-child, .mt-kpi--active, .apoio-kpi:first-child) {
+  background: var(--brand) !important;
+  border-color: transparent !important;
+  box-shadow: 0 12px 28px -12px color-mix(in oklab, var(--c1) 65%, transparent) !important;
+}
+html.theme-beacon .bc-page :is(.maintenance-tracking, .apoio-module) :is(.mt-kpi:first-child, .mt-kpi--active, .apoio-kpi:first-child),
+html.theme-beacon .bc-page :is(.maintenance-tracking, .apoio-module) :is(.mt-kpi:first-child, .mt-kpi--active, .apoio-kpi:first-child) :is(span, strong, small, svg, p, div) {
+  color: var(--on-brand) !important;
+}
+
+html.theme-beacon .bc-page :is(.maintenance-tracking, .apoio-module) :is(.mt-btn, .mt-visibility-action, .apoio-button, .apoio-details-button, .apoio-sync-button, .apoio-section-switcher button) {
+  background: var(--soft) !important;
+  background-image: none !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 999px !important;
+  box-shadow: none !important;
+  transition: background-color 0.2s var(--ease), transform 0.25s var(--spring) !important;
+}
+html.theme-beacon .bc-page :is(.maintenance-tracking, .apoio-module) :is(.mt-btn:hover, .mt-visibility-action:hover, .apoio-button:hover, .apoio-sync-button:hover, .apoio-section-switcher button:hover) {
+  background: var(--soft-2) !important;
+  transform: translateY(-1px);
+}
+html.theme-beacon .bc-page :is(.maintenance-tracking, .apoio-module) :is(.mt-btn-primary, .mt-status-tabs button[aria-pressed='true'], .mt-status-tabs button.is-active, .apoio-section-switcher button[aria-pressed='true']) {
+  background: var(--brand) !important;
+  color: var(--on-brand) !important;
+  border-color: transparent !important;
+}
+html.theme-beacon .bc-page :is(.maintenance-tracking, .apoio-module) :is(.mt-btn-primary, .mt-status-tabs button[aria-pressed='true'], .mt-status-tabs button.is-active, .apoio-section-switcher button[aria-pressed='true']) * {
+  color: var(--on-brand) !important;
+}
+
+html.theme-beacon .bc-page :is(.maintenance-tracking, .apoio-module) :is(.mt-order:hover, .apoio-order:hover) {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lift) !important;
+}
+
+/* ── 9b. Configurações — Gerenciador de Imagens & Acesso de Editor (.equipment-image-manager) ── */
+html.theme-beacon .equipment-image-manager {
+  --eim-ink: var(--ink) !important;
+  --eim-muted: var(--muted) !important;
+  --eim-line: var(--line) !important;
+  --eim-panel: var(--card) !important;
+  --eim-soft: var(--soft) !important;
+  --eim-green: var(--c1) !important;
+  --eim-green-dark: var(--good) !important;
+  --eim-warning: var(--c3) !important;
+  --eim-danger: var(--bad) !important;
+  color: var(--ink) !important;
+}
+
+html.theme-beacon .equipment-image-manager :is(
+  .equipment-image-manager__login,
+  .equipment-image-manager__readonly,
+  .equipment-image-manager__card,
+  .equipment-image-manager__upload-panel,
+  .equipment-image-manager__section
+) {
+  background: var(--card) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--r-lg) !important;
+  box-shadow: var(--shadow-card) !important;
+}
+
+html.theme-beacon .equipment-image-manager :is(h2, h3, h4, strong, label) {
+  color: var(--ink) !important;
+}
+html.theme-beacon .equipment-image-manager :is(p, small, .equipment-image-manager__intro, .equipment-image-manager__hint) {
+  color: var(--muted) !important;
+}
+html.theme-beacon .equipment-image-manager .equipment-image-manager__role,
+html.theme-beacon .equipment-image-manager .equipment-image-manager__role.is-viewer {
+  background: var(--soft) !important;
+  color: var(--ink-2) !important;
+  border-color: var(--line) !important;
+}
+html.theme-beacon .equipment-image-manager .equipment-image-manager__notice.is-info,
+html.theme-beacon .equipment-image-manager .equipment-image-manager__loading {
+  background: var(--soft) !important;
+  color: var(--ink-2) !important;
+  border-color: var(--line) !important;
+}
+html.theme-beacon .equipment-image-manager .equipment-image-manager__notice.is-warning {
+  background: var(--status-pendente-bg) !important;
+  color: var(--status-pendente-text) !important;
+  border-color: var(--status-pendente-border) !important;
+}
+html.theme-beacon .equipment-image-manager .equipment-image-manager__notice.is-error {
+  background: var(--status-atrasado-bg) !important;
+  color: var(--status-atrasado-text) !important;
+  border-color: var(--status-atrasado-border) !important;
+}
+html.theme-beacon .equipment-image-manager .equipment-image-manager__notice.is-success {
+  background: var(--status-encerrado-bg) !important;
+  color: var(--status-encerrado-text) !important;
+  border-color: var(--status-encerrado-border) !important;
+}
+html.theme-beacon .equipment-image-manager :is(input, select) {
+  background: var(--soft) !important;
+  color: var(--ink) !important;
+  border-color: var(--line) !important;
+}
+html.theme-beacon .equipment-image-manager button[type='submit'],
+html.theme-beacon .equipment-image-manager .equipment-image-manager__primary-btn {
+  background: var(--brand) !important;
+  color: var(--on-brand) !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+}
+html.theme-beacon.theme-beacon-dark .equipment-image-manager [class*='preview'] {
+  background-color: var(--soft) !important;
+  background-image:
+    linear-gradient(45deg, var(--soft-2) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--soft-2) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--soft-2) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--soft-2) 75%) !important;
+}
+
+/* ── 10. Modo TV (.tv-monitor) ────────────────────────────────────────────── */
+html.theme-beacon .tv-monitor {
+  background: var(--page) !important;
+  color: var(--ink) !important;
+  font-family: var(--font) !important;
+}
+html.theme-beacon .tv-monitor :is(.tv-topbar, .tv-card, .tv-order, .tv-summary, .tv-dialog) {
+  background: var(--card) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--r-lg) !important;
+  box-shadow: var(--shadow-card) !important;
+}
+
+/* ── 11. Scrollbars & Animações Fluidas Beacon v65 ────────────────────────── */
+html.theme-beacon ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+html.theme-beacon ::-webkit-scrollbar-track {
+  background: transparent;
+}
+html.theme-beacon ::-webkit-scrollbar-thumb {
+  background: var(--soft-2);
+  border-radius: 999px;
+  border: 3px solid var(--page);
+}
+html.theme-beacon ::-webkit-scrollbar-thumb:hover {
+  background: var(--faint);
+}
+
+html.theme-beacon .bc-page {
+  animation: bcRise 0.56s var(--ease) both;
+}
+
+html.theme-beacon .bc-page :is(
+  .card, .glass-card, .dashboard-panel, .dashboard-kpi,
+  .bi-header, .bi-filter-panel, .bi-kpi, .bi-chart-panel,
+  .lavagem-premium-hero, .lub-kpi, .mt-hero, .mt-kpi, .apoio-hero, .apoio-kpi
+) {
+  animation: bcCardIn 0.65s var(--ease) both;
+}
+
+html.theme-beacon .bc-page :is(.bi-kpi, .mt-kpi, .lub-kpi, .apoio-kpi, .dashboard-kpi):nth-child(1) { animation-delay: 25ms; }
+html.theme-beacon .bc-page :is(.bi-kpi, .mt-kpi, .lub-kpi, .apoio-kpi, .dashboard-kpi):nth-child(2) { animation-delay: 75ms; }
+html.theme-beacon .bc-page :is(.bi-kpi, .mt-kpi, .lub-kpi, .apoio-kpi, .dashboard-kpi):nth-child(3) { animation-delay: 125ms; }
+html.theme-beacon .bc-page :is(.bi-kpi, .mt-kpi, .lub-kpi, .apoio-kpi, .dashboard-kpi):nth-child(4) { animation-delay: 175ms; }
+html.theme-beacon .bc-page :is(.bi-kpi, .mt-kpi, .lub-kpi, .apoio-kpi, .dashboard-kpi):nth-child(5) { animation-delay: 225ms; }
+
+@keyframes bcCardIn {
+  from { opacity: 0; transform: translateY(18px) scale(0.982); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes bcRise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes bcWordIn {
+  from { opacity: 0; transform: translateY(60%) rotate(1.5deg); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+@keyframes bcWipeIn {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes bcDockIn {
+  from { clip-path: inset(0 50% 0 50% round 26px); opacity: 0; }
+  to { clip-path: inset(0 0 0 0 round 26px); opacity: 1; }
+}
+@keyframes bcDockRise {
+  from { opacity: 0; transform: translateY(14px) scale(0.65); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes bcPop {
+  from { opacity: 0; transform: translateY(6px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes bcPing {
+  0% { transform: scale(1); opacity: 0.7; }
+  80%, 100% { transform: scale(2.6); opacity: 0; }
+}
+
+/* Transição crossfade sincronizada de 0.45s ao alternar Claro <-> Escuro */
+html.theme-fade *,
+html.theme-fade *::before,
+html.theme-fade *::after {
+  transition:
+    background-color 0.45s ease,
+    color 0.45s ease,
+    border-color 0.45s ease,
+    box-shadow 0.45s ease,
+    fill 0.45s ease,
+    stroke 0.45s ease !important;
+}
+
+/* ── 12. Responsivo & Acessibilidade ──────────────────────────────────────── */
+@media (max-width: 760px) {
+  html.theme-beacon .bc-brand__name { display: none; }
+  html.theme-beacon .bc-head { gap: 10px; }
+  html.theme-beacon .bc-head__copy { min-height: 42px; padding: 0 12px 0 8px; gap: 8px; }
+  html.theme-beacon .bc-head__badge { width: 26px; height: 26px; font-size: 10px; }
+  html.theme-beacon .bc-head__title { font-size: 13.5px; }
+  html.theme-beacon .bc-brand__mark { width: 38px; height: 38px; }
+  html.theme-beacon .bc-shell .shell-header { padding: 12px 12px 6px !important; }
+  html.theme-beacon .bc-shell main { padding: 8px 12px 104px !important; }
+  html.theme-beacon .bc-shell .shell-cmd-trigger__label,
+  html.theme-beacon .bc-shell .shell-cmd-trigger__kbd,
+  html.theme-beacon .bc-shell .shell-header__sync-label { display: none; }
+  html.theme-beacon .bc-dock { bottom: 10px; gap: 4px; padding: 6px; border-radius: 22px; }
+  html.theme-beacon .bc-dock__btn { width: 42px; height: 42px; border-radius: 14px; }
+  html.theme-beacon .bc-dock__btn[data-tip]::after { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.theme-beacon *,
+  html.theme-beacon *::before,
+  html.theme-beacon *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  html.theme-beacon .bc-dock { display: none !important; }
+}
