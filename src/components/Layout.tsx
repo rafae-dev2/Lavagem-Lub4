@@ -927,7 +927,12 @@ function Layout({
         <button
           type="button"
           className="ov28-side-toggle"
-          onClick={toggleOrbitSidebarCompact}
+          onMouseEnter={() => closeNavPopup()}
+          onClick={(event) => {
+            event.stopPropagation();
+            closeNavPopup();
+            toggleOrbitSidebarCompact();
+          }}
           aria-label={orbitSettings.compactSidebar ? "Expandir barra lateral" : "Recolher barra lateral"}
           title={orbitSettings.compactSidebar ? "Expandir barra lateral" : "Recolher barra lateral"}
         >

@@ -3,10 +3,16 @@ export type OrbitDensity = 'compact' | 'default' | 'large';
 export type OrbitSidebarTone =
   | 'emerald'
   | 'forest'
+  | 'olive'
   | 'teal'
-  | 'slate'
+  | 'cyan'
+  | 'navy'
   | 'indigo'
-  | 'bronze';
+  | 'violet'
+  | 'burgundy'
+  | 'crimson'
+  | 'bronze'
+  | 'slate';
 
 export interface OrbitSidebarToneOption {
   id: OrbitSidebarTone;
@@ -17,10 +23,16 @@ export interface OrbitSidebarToneOption {
 export const ORBIT_SIDEBAR_TONES: OrbitSidebarToneOption[] = [
   { id: 'emerald', label: 'Esmeralda Robusto', swatch: '#1f6b43' },
   { id: 'forest', label: 'Floresta Profunda', swatch: '#154d33' },
+  { id: 'olive', label: 'Oliva Safra', swatch: '#3d5c2a' },
   { id: 'teal', label: 'Oceano Teal', swatch: '#1c5f73' },
-  { id: 'slate', label: 'Ardósia Grafite', swatch: '#334155' },
-  { id: 'indigo', label: 'Índigo Executivo', swatch: '#2b4585' },
+  { id: 'cyan', label: 'Petróleo Turquesa', swatch: '#146675' },
+  { id: 'navy', label: 'Azul Marinho', swatch: '#1a3d6e' },
+  { id: 'indigo', label: 'Índigo Executivo', swatch: '#2c4687' },
+  { id: 'violet', label: 'Ametista Noite', swatch: '#4e2e7a' },
+  { id: 'burgundy', label: 'Vinho Borgonha', swatch: '#6e233a' },
+  { id: 'crimson', label: 'Rubi Corporativo', swatch: '#7d252b' },
   { id: 'bronze', label: 'Cobre Terracota', swatch: '#7c4d25' },
+  { id: 'slate', label: 'Ardósia Grafite', swatch: '#2d3a4b' },
 ];
 
 const VALID_SIDEBAR_TONES = new Set<string>(ORBIT_SIDEBAR_TONES.map((t) => t.id));

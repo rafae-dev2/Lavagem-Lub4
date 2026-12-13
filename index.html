@@ -37,7 +37,7 @@
               var os = JSON.parse(osRaw);
               if (os && (os.density === 'compact' || os.density === 'large' || os.density === 'default')) root.setAttribute('data-orbit-density', os.density);
               if (os && os.reducedMotion) root.setAttribute('data-orbit-motion', 'reduced');
-              if (os && /^(emerald|forest|teal|slate|indigo|bronze)$/.test(os.sidebarTone || '')) root.setAttribute('data-orbit-sidebar', os.sidebarTone);
+              if (os && /^(emerald|forest|olive|teal|cyan|navy|indigo|violet|burgundy|crimson|bronze|slate)$/.test(os.sidebarTone || '')) root.setAttribute('data-orbit-sidebar', os.sidebarTone);
             }
           }
           var meta = document.querySelector('meta[name="theme-color"]');
