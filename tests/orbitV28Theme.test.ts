@@ -110,7 +110,8 @@ test("Orbit v28 is default theme with Montserrat font, sidebar tones, popup cont
   assert.match(orbitCss, /@media\s*\(max-height:\s*560px\)/);
   assert.match(orbitCss, /\.ov28-frame \.verdan-watermark-stage/);
   assert.match(orbitCss, /z-index:\s*45\s*!important/);
-  assert.match(orbitCss, /--ov-base-font:\s*13\.25px/);
+  assert.match(orbitCss, /--ov-base-font:\s*12\.5px/);
+  assert.match(orbitCss, /backdrop-filter:\s*none\s*!important/);
   assert.match(orbitCss, /data-orbit-sidebar='burgundy'/);
   assert.match(orbitCss, /data-orbit-sidebar='violet'/);
   assert.match(layoutTsx, /orientationchange/);

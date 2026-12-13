@@ -352,34 +352,34 @@ html.theme-orbit-v28.theme-orbit-v28-dark[data-orbit-sidebar='slate'] {
   --ov-frame-fallback: #19222e;
 }
 
-/* Escala proporcional por aparelho + Display size (Compacto / Padrão / Grande) */
+/* Escala proporcional compacta por aparelho + Display size (Compacto / Padrão / Grande) */
 html.theme-orbit-v28 {
-  --ov-base-font: 14px;
+  --ov-base-font: 13px;
   font-size: var(--ov-base-font);
 }
 @media (max-width: 1023px) {
   html.theme-orbit-v28 {
-    --ov-base-font: 14.5px;
+    --ov-base-font: 13.5px;
   }
 }
 @media (min-width: 1024px) and (max-width: 1399px) {
   html.theme-orbit-v28 {
-    --ov-base-font: 13.25px;
+    --ov-base-font: 12.5px;
   }
 }
 @media (min-width: 1400px) and (max-width: 1679px) {
   html.theme-orbit-v28 {
-    --ov-base-font: 14px;
+    --ov-base-font: 13px;
   }
 }
 @media (min-width: 1680px) and (max-width: 1999px) {
   html.theme-orbit-v28 {
-    --ov-base-font: 14.75px;
+    --ov-base-font: 13.5px;
   }
 }
 @media (min-width: 2000px) {
   html.theme-orbit-v28 {
-    --ov-base-font: 15.5px;
+    --ov-base-font: 14.25px;
   }
 }
 html.theme-orbit-v28[data-orbit-density='compact'] {
@@ -471,7 +471,7 @@ html.theme-orbit-v28 .ov28-frame.is-collapsed {
   grid-template-columns: 5.1rem minmax(0, 1fr);
 }
 
-/* Sidebar dentro da moldura verde — 100% transparente para se fundir perfeitamente ao fundo da moldura */
+/* Sidebar dentro da moldura verde — 100% transparente e sem backdrop-filter para se fundir pixel a pixel à moldura */
 html.theme-orbit-v28 .ov28-frame .shell-sidebar.ov28-side {
   position: relative !important;
   inset: auto !important;
@@ -488,6 +488,9 @@ html.theme-orbit-v28 .ov28-frame .shell-sidebar.ov28-side {
   border: 0 !important;
   border-radius: 0 !important;
   box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  filter: none !important;
   color: var(--ov-on-frame) !important;
   transform: none !important;
   visibility: visible !important;
@@ -959,7 +962,7 @@ html.theme-orbit-v28 .ov28-panel .shell-header.ov28-header .shell-menu-toggle {
 
 html.theme-orbit-v28 .ov28-page-title {
   margin: 0;
-  font-size: clamp(1.12rem, 1.65vw, 1.72rem) !important;
+  font-size: clamp(1.02rem, 1.35vw, 1.44rem) !important;
   font-weight: 600 !important;
   letter-spacing: -0.025em !important;
   line-height: 1.18 !important;
