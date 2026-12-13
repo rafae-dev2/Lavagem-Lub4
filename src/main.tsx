@@ -20,6 +20,7 @@ import './styles/calda.css';
 import './styles/glassy-v8.css';
 import './styles/card-tilt.css';
 import './styles/beacon.css';
+import './styles/orbit-v28.css';
 import { registerAppServiceWorker } from './lib/serviceWorkerRegistration';
 
 registerAppServiceWorker();

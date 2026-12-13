@@ -38,6 +38,7 @@ import {
   SlidersHorizontal,
   Moon as BeaconMoonIcon,
   Sun as BeaconSunIcon,
+  ChevronLeft as OrbitChevronLeft,
 } from "lucide-react";
 import { DashboardStats, Programacao } from "../types";
 import { useTheme, THEMES } from "../contexts/ThemeContext";
@@ -45,6 +46,7 @@ import NotificationPanel from "./NotificationPanel";
 import AmbientBrandWatermark from "./AmbientBrandWatermark";
 import SyncFreshnessIndicator from "./SyncFreshnessIndicator";
 import PWAInstallButton from "./PWAInstallButton";
+import OrbitFloatingFolders from "./OrbitFloatingFolders";
 import QuickCommandPalette, {
   type PaletteActionEntry,
   type PaletteModuleEntry,
@@ -64,6 +66,14 @@ import {
   saveGlassyV8Settings,
   type GlassyV8SpatialSettings,
 } from "../lib/glassyV8Spatial";
+import {
+  ORBIT_V28_EVENT,
+  ORBIT_V28_REPLAY_INTRO_EVENT,
+  applyOrbitV28Attributes,
+  readOrbitV28Settings,
+  saveOrbitV28Settings,
+  type OrbitV28Settings,
+} from "../lib/orbitV28";
 import { AppAlert } from "../hooks/useNotifications";
 import { useNetworkStatus } from "../hooks/useNetworkStatus";
 import {
@@ -275,11 +285,58 @@ function Layout({
   const popupCloseTimerRef = useRef<number | null>(null);
   const gv8ToastIdRef = useRef(0);
   const { theme, setTheme, toggleTheme, themeInfo } = useTheme();
+  const isOrbitV28 = theme === "orbit-v28" || theme === "orbit-v28-dark";
+  const isOrbitDark = theme === "orbit-v28-dark";
   const isBeacon = theme === "beacon" || theme === "beacon-dark";
   const isBeaconDark = theme === "beacon-dark";
   const isGlassyV8 = theme === "glassy-v8";
   const isDashboardV32 = theme === "dashboard-v32";
   const isCalda = theme === "calda";
+  const [orbitSettings, setOrbitSettings] = useState<OrbitV28Settings>(() =>
+    readOrbitV28Settings(),
+  );
+  const [orbitBooting, setOrbitBooting] = useState(true);
+
+  useEffect(() => {
+    applyOrbitV28Attributes(orbitSettings, isOrbitV28);
+  }, [orbitSettings, isOrbitV28]);
+
+  useEffect(() => {
+    if (!isOrbitV28 || typeof window === "undefined") return;
+    const bootTimer = window.setTimeout(() => setOrbitBooting(false), 1150);
+    const onSettings = (e: Event) => {
+      const detail = (e as CustomEvent<OrbitV28Settings>).detail;
+      setOrbitSettings(detail ?? readOrbitV28Settings());
+    };
+    const onReplay = () => {
+      setOrbitBooting(false);
+      window.requestAnimationFrame(() => {
+        setOrbitBooting(true);
+        window.setTimeout(() => setOrbitBooting(false), 1150);
+      });
+    };
+    const onShortcut = (e: KeyboardEvent) => {
+      if (e.altKey && (e.key === "d" || e.key === "D")) {
+        e.preventDefault();
+        toggleTheme();
+      }
+    };
+    window.addEventListener(ORBIT_V28_EVENT, onSettings);
+    window.addEventListener(ORBIT_V28_REPLAY_INTRO_EVENT, onReplay);
+    window.addEventListener("keydown", onShortcut);
+    return () => {
+      window.clearTimeout(bootTimer);
+      window.removeEventListener(ORBIT_V28_EVENT, onSettings);
+      window.removeEventListener(ORBIT_V28_REPLAY_INTRO_EVENT, onReplay);
+      window.removeEventListener("keydown", onShortcut);
+    };
+  }, [isOrbitV28, toggleTheme]);
+
+  const toggleOrbitSidebarCompact = useCallback(() => {
+    setOrbitSettings((prev) =>
+      saveOrbitV28Settings({ ...prev, compactSidebar: !prev.compactSidebar }),
+    );
+  }, []);
   const bcDockRef = useRef<HTMLElement | null>(null);
   const bcMagRafRef = useRef<number | null>(null);
 
@@ -811,12 +868,30 @@ function Layout({
     return "Agora mesmo";
   }, [syncing, offlinePresentation.isOffline, lastSync]);
 
+  const orbitGoalPct = useMemo(() => {
+    const total = dashboardStats?.total ?? schedules.length;
+    const done = dashboardStats?.encerrado ?? schedules.filter((s) => s.situacao === "ENCERRADO").length;
+    if (!total) return 0;
+    return Math.min(100, Math.round((done / total) * 100));
+  }, [dashboardStats, schedules]);
+
   const sidebarNode = (
     <aside
       ref={sidebarRef}
-      className={`shell-sidebar ${sidebarOpen ? "is-open" : ""}${isGlassyV8 ? " gv8-win gv8-side" : ""}`}
+      className={`shell-sidebar ${sidebarOpen ? "is-open" : ""}${isGlassyV8 ? " gv8-win gv8-side" : ""}${isOrbitV28 ? " ov28-side" : ""}`}
       aria-label="Navegação lateral"
     >
+      {isOrbitV28 && (
+        <button
+          type="button"
+          className="ov28-side-toggle"
+          onClick={toggleOrbitSidebarCompact}
+          aria-label={orbitSettings.compactSidebar ? "Expandir barra lateral" : "Recolher barra lateral"}
+          title={orbitSettings.compactSidebar ? "Expandir barra lateral" : "Recolher barra lateral"}
+        >
+          <OrbitChevronLeft size={15} />
+        </button>
+      )}
       <div
         ref={sidebarPanelRef}
         className={`shell-sidebar__panel ${navPopup ? "has-popout" : ""}`}
@@ -824,13 +899,13 @@ function Layout({
       >
         <AmbientBrandWatermark variant="sidebar" />
 
-        {/* Logo — circular company emblem matching Glassy V8 top-left user circle */}
+        {/* Logo — circular company emblem */}
         <div className={`shell-sidebar__brand${isGlassyV8 ? " gv8-ws" : ""}`}>
           <img src="/logo.png" alt="BRANCO PERES" className="shell-sidebar__logo" />
           <div className="shell-sidebar__brand-copy shell-nav-label">
             <div className="shell-sidebar__brand-name">BRANCO PERES</div>
             <div className="shell-sidebar__brand-subtitle">
-              {isGlassyV8 ? "Gestão · Usina" : "Controle de Manutenção"}
+              {isOrbitV28 ? "Painel de Frota · Orbit" : isGlassyV8 ? "Gestão · Usina" : "Controle de Manutenção"}
             </div>
           </div>
           <button
@@ -865,7 +940,7 @@ function Layout({
             const Icon = item.icon;
             const active =
               currentPage === item.id ||
-              (isGlassyV8 &&
+              ((isGlassyV8 || isOrbitV28) &&
                 item.id === "programacoes" &&
                 ["dashboard", "importar", "exportar"].includes(currentPage));
             return (
@@ -889,7 +964,7 @@ function Layout({
                   aria-label={item.label}
                   aria-current={active ? "page" : undefined}
                   title={item.label}
-                  style={isGlassyV8 ? ({ "--i": index } as React.CSSProperties) : undefined}
+                  style={isGlassyV8 || isOrbitV28 ? ({ "--i": index } as React.CSSProperties) : undefined}
                   className={`shell-nav-item ${active ? "is-active" : ""}${isGlassyV8 ? " gv8-nav-item" : ""}`}
                 >
                   <span className="shell-nav-item__icon" aria-hidden="true"><Icon /></span>
@@ -908,6 +983,25 @@ function Layout({
 
         {/* Sync status */}
         <div className="shell-sidebar__footer">
+          {isOrbitV28 && (
+            <>
+              <div className="ov28-goal shell-nav-label" aria-label="Meta operacional">
+                <div className="ov28-goal-top">
+                  <span>Meta operacional</span>
+                  <strong>{orbitGoalPct}%</strong>
+                </div>
+                <div className="ov28-goal-bar" aria-hidden="true">
+                  <i style={{ width: `${Math.max(6, orbitGoalPct)}%` }} />
+                </div>
+                <small>
+                  {dashboardStats?.encerrado ?? 0} de {dashboardStats?.total ?? schedules.length} ordens concluídas
+                </small>
+              </div>
+              <div className="ov28-profile-vertical" aria-hidden="true">
+                BRANCO PERES
+              </div>
+            </>
+          )}
           {isGlassyV8 && (
             <button
               type="button"
@@ -990,12 +1084,12 @@ function Layout({
   );
 
   const mainViewportNode = (
-    <div className={`calda-viewport-frame flex-1 flex flex-col min-w-0 overflow-hidden relative${isGlassyV8 ? " gv8-win gv8-main" : ""}`}>
+    <div className={`calda-viewport-frame flex-1 flex flex-col min-w-0 overflow-hidden relative${isGlassyV8 ? " gv8-win gv8-main" : ""}${isOrbitV28 ? " ov28-panel" : ""}`}>
       <AmbientBrandWatermark variant="workspace" />
 
       {/* Top bar — Glass Header */}
       <header
-        className={`shell-header relative z-[1] px-4 py-3 flex items-center gap-3${isGlassyV8 ? " gv8-ov-head" : ""}`}
+        className={`shell-header relative z-[1] px-4 py-3 flex items-center gap-3${isGlassyV8 ? " gv8-ov-head" : ""}${isOrbitV28 ? " ov28-header" : ""}`}
         style={{
           backgroundColor: "var(--shell-header-bg)",
           borderBottom: "1px solid var(--shell-header-border)",
@@ -1013,7 +1107,21 @@ function Layout({
         </button>
 
         {/* Page title */}
-        {isBeacon ? (
+        {isOrbitV28 ? (
+          <div className="ov28-page-head flex-1 min-w-0">
+            <h1 key={currentPage} className="ov28-page-title">
+              {(PAGE_LABELS[currentPage] ?? "Branco Peres").split(" ").map((word, idx, arr) => (
+                <React.Fragment key={`${currentPage}-ow-${idx}`}>
+                  <span className="ov28-word" style={{ "--i": idx } as React.CSSProperties}>{word}</span>
+                  {idx < arr.length - 1 ? " " : ""}
+                </React.Fragment>
+              ))}
+            </h1>
+            <p className="ov28-page-sub">
+              <b>Branco Peres Agro</b> · {currentSection}
+            </p>
+          </div>
+        ) : isBeacon ? (
           <div className="bc-head flex-1 min-w-0">
             <button
               type="button"
@@ -1214,16 +1322,16 @@ function Layout({
               )}
             </button>
           )}
-          {/* Alternador direto Claro/Escuro no tema Beacon */}
-          {isBeacon && (
+          {/* Alternador direto Claro/Escuro nos temas Orbit V28 e Beacon */}
+          {(isOrbitV28 || isBeacon) && (
             <button
               type="button"
               onClick={toggleTheme}
-              className="shell-header__icon-button bc-theme-toggle"
-              aria-label={isBeaconDark ? "Alternar para modo claro" : "Alternar para modo escuro"}
-              title={isBeaconDark ? "Modo claro (Beacon)" : "Modo escuro (Beacon)"}
+              className="shell-header__icon-button bc-theme-toggle ov28-theme-toggle"
+              aria-label={(isOrbitDark || isBeaconDark) ? "Alternar para modo claro" : "Alternar para modo escuro"}
+              title={(isOrbitDark || isBeaconDark) ? "Alternar para modo claro" : "Alternar para modo escuro"}
             >
-              {isBeaconDark ? (
+              {(isOrbitDark || isBeaconDark) ? (
                 <BeaconSunIcon size={18} strokeWidth={1.75} />
               ) : (
                 <BeaconMoonIcon size={18} strokeWidth={1.75} />
@@ -1246,7 +1354,7 @@ function Layout({
               title="Escolher tema"
             >
               <Palette size={18} />
-              {!isGlassyV8 && !isBeacon && (
+              {!isGlassyV8 && !isBeacon && !isOrbitV28 && (
                 <span className="shell-header__theme-emoji text-xs font-medium hidden sm:inline">
                   {themeInfo.emoji}
                 </span>
@@ -1299,6 +1407,30 @@ function Layout({
                             <div className="shell-theme-option__label text-sm font-semibold flex items-center gap-1.5">
                               <span>{t.emoji}</span>
                               <span className="truncate">{t.label}</span>
+                              {t.key === "orbit-v28" && (
+                                <span
+                                  className="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-md shrink-0"
+                                  style={{
+                                    background: "rgba(108, 192, 106, 0.18)",
+                                    color: "#3f9163",
+                                    border: "1px solid rgba(108, 192, 106, 0.42)",
+                                  }}
+                                >
+                                  Padrão
+                                </span>
+                              )}
+                              {t.key === "orbit-v28-dark" && (
+                                <span
+                                  className="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-md shrink-0"
+                                  style={{
+                                    background: "rgba(94, 201, 126, 0.18)",
+                                    color: "#5ec97e",
+                                    border: "1px solid rgba(94, 201, 126, 0.42)",
+                                  }}
+                                >
+                                  Dark
+                                </span>
+                              )}
                               {t.key === "beacon" && (
                                 <span
                                   className="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-md shrink-0"
@@ -1308,7 +1440,7 @@ function Layout({
                                     border: "1px solid rgba(14, 138, 99, 0.35)",
                                   }}
                                 >
-                                  Padrão
+                                  Beacon
                                 </span>
                               )}
                               {t.key === "beacon-dark" && (
@@ -1562,7 +1694,7 @@ function Layout({
         )}
         <div
           key={
-            isGlassyV8 || isBeacon
+            isGlassyV8 || isBeacon || isOrbitV28
               ? currentPage
               : ["dashboard", "programacoes", "importar", "exportar"].includes(currentPage)
                 ? "lavagem-premium-module"
@@ -1570,8 +1702,20 @@ function Layout({
           }
           data-gv8-page={isGlassyV8 ? currentPage : undefined}
           data-bc-page={isBeacon ? currentPage : undefined}
-          className={`shell-page-stage${isGlassyV8 ? " gv8-page" : ""}${isBeacon ? " bc-page" : ""} ${currentPage === "gestao-ordens-manutencao" ? "flex-1 min-h-0 flex flex-col" : ""}`}
+          data-ov28-page={isOrbitV28 ? currentPage : undefined}
+          className={`shell-page-stage${isGlassyV8 ? " gv8-page" : ""}${isBeacon ? " bc-page" : ""}${isOrbitV28 ? " ov28-page" : ""} ${currentPage === "gestao-ordens-manutencao" ? "flex-1 min-h-0 flex flex-col" : ""}`}
         >
+          {isOrbitV28 && currentPage !== "gestao-ordens-manutencao" && (
+            <OrbitFloatingFolders
+              currentPage={currentPage}
+              pageLabel={PAGE_LABELS[currentPage] ?? "Branco Peres"}
+              schedules={schedules}
+              dashboardStats={dashboardStats}
+              lastSync={lastSync}
+              enabled={orbitSettings.showFloatingFolders}
+              onNavigate={navigateFromSidebar}
+            />
+          )}
           {children}
         </div>
       </main>
@@ -1667,9 +1811,9 @@ function Layout({
     <div
       data-gv8-layout={isGlassyV8 ? (gv8FlatLayout ? "flat" : "spatial") : undefined}
       data-gv8-motion={isGlassyV8 && !gv8Spatial.animations ? "off" : undefined}
-      className={`app-shell${isBeacon ? " bc-shell" : ""} flex h-screen overflow-hidden ${currentPage === "controle-apoio" ? "app-shell--apoio-reference" : ["programacoes", "dashboard", "importar", "exportar"].includes(currentPage) ? "app-shell--lub" : ""}${caldaPresentation.isMobileAppMode ? " app-shell--calda-app-mode" : ""}${caldaPresentation.isDesktopPhoneFrame ? " app-shell--calda-phone-frame" : ""}${isGlassyV8 ? ` gv8-stage${gv8Booting ? " gv8-booting" : ""}${gv8Bending ? " gv8-bending" : ""}${gv8SheetOpen ? " gv8-sheet-open" : ""}` : ""}`}
+      className={`app-shell${isOrbitV28 ? " ov28-shell" : ""}${isBeacon ? " bc-shell" : ""} flex h-screen overflow-hidden ${currentPage === "controle-apoio" ? "app-shell--apoio-reference" : ["programacoes", "dashboard", "importar", "exportar"].includes(currentPage) ? "app-shell--lub" : ""}${caldaPresentation.isMobileAppMode ? " app-shell--calda-app-mode" : ""}${caldaPresentation.isDesktopPhoneFrame ? " app-shell--calda-phone-frame" : ""}${isGlassyV8 ? ` gv8-stage${gv8Booting ? " gv8-booting" : ""}${gv8Bending ? " gv8-bending" : ""}${gv8SheetOpen ? " gv8-sheet-open" : ""}` : ""}`}
       style={{
-        backgroundColor: isGlassyV8 ? "transparent" : "var(--bg-primary)",
+        backgroundColor: isGlassyV8 || isOrbitV28 ? "transparent" : "var(--bg-primary)",
         color: "var(--text-primary)",
       }}
     >
@@ -1728,6 +1872,13 @@ function Layout({
             }
             onBendingChange={setGv8Bending}
           />
+        </div>
+      ) : isOrbitV28 ? (
+        <div
+          className={`ov28-frame${orbitSettings.compactSidebar ? " is-collapsed" : ""}${orbitBooting ? " is-boot" : ""}`}
+        >
+          {sidebarNode}
+          {mainViewportNode}
         </div>
       ) : (
         <>

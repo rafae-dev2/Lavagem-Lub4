@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 
-export type Theme = 'beacon' | 'beacon-dark' | 'glassy-v8' | 'verdan' | 'liquid-glass-v18' | 'dashboard-v32' | 'vitrea' | 'calda' | 'black-cyan' | 'ios-liquid-glass' | 'light' | 'dark' | 'ocean' | 'sunset' | 'forest' | 'midnight' | 'rose' | 'arctic' | 'copper' | 'lavender' | 'glass' | 'glassy-v18';
+export type Theme = 'orbit-v28' | 'orbit-v28-dark' | 'beacon' | 'beacon-dark' | 'glassy-v8' | 'verdan' | 'liquid-glass-v18' | 'dashboard-v32' | 'vitrea' | 'calda' | 'black-cyan' | 'ios-liquid-glass' | 'light' | 'dark' | 'ocean' | 'sunset' | 'forest' | 'midnight' | 'rose' | 'arctic' | 'copper' | 'lavender' | 'glass' | 'glassy-v18';
 
 export interface ThemeInfo {
   key: Theme;
@@ -13,6 +13,8 @@ export interface ThemeInfo {
 }
 
 export const THEMES: ThemeInfo[] = [
+  { key: 'orbit-v28', label: 'Orbit V28 Claro', emoji: '🟢', description: 'Dashboard v28 Orbit — moldura verde fresca, pastas flutuantes e Montserrat', accentColor: '#6cc06a', previewBg: 'linear-gradient(162deg,#82ce71 0%,#58a961 48%,#3a7f8f 100%)', previewAccent: '#6cc06a' },
+  { key: 'orbit-v28-dark', label: 'Orbit V28 Escuro', emoji: '🌑', description: 'Dashboard v28 Orbit — modo escuro esmeralda com pastas flutuantes e contraste AA', accentColor: '#5ec97e', previewBg: 'linear-gradient(162deg,#1f5c39 0%,#143f45 55%,#0f171b 100%)', previewAccent: '#5ec97e' },
   { key: 'beacon', label: 'Beacon Claro', emoji: '🔆', description: 'Dashboard v65 Beacon — claro, bento limpo, dock flutuante e Geist', accentColor: '#0e8a63', previewBg: 'linear-gradient(135deg,#f2f1ee 0%,#ffffff 55%,#0e8a63 100%)', previewAccent: '#0e8a63' },
   { key: 'beacon-dark', label: 'Beacon Escuro', emoji: '🌙', description: 'Dashboard v65 Beacon — modo escuro grafite com esmeralda', accentColor: '#22a877', previewBg: 'linear-gradient(135deg,#0d0d0f 0%,#18181b 55%,#22a877 100%)', previewAccent: '#22a877' },
   { key: 'glassy-v8', label: 'Glassy Dashboard V8', emoji: '✨', description: 'Vidro espacial 3D visionOS sobre a usina e oficina com animações fluidas', accentColor: '#4f8ff7', previewBg: 'linear-gradient(135deg,#36302a 0%,#54483c 48%,#4f8ff7 100%)', previewAccent: '#7de9d8' },
@@ -45,22 +47,22 @@ interface ThemeContextType {
   themeInfo: ThemeInfo;
 }
 
-const DEFAULT_THEME: Theme = 'beacon';
+const DEFAULT_THEME: Theme = 'orbit-v28';
 const THEME_STORAGE_KEY = 'bp-theme';
 const THEME_DEFAULT_VERSION_KEY = 'bp-theme-default-version';
-const THEME_DEFAULT_VERSION = 'beacon-v11.0';
+const THEME_DEFAULT_VERSION = 'orbit-v28-v12.0';
 const DEFAULT_THEME_INFO = THEMES.find(t => t.key === DEFAULT_THEME) ?? THEMES[0];
 
 const ThemeContext = createContext<ThemeContextType>({
   theme: DEFAULT_THEME,
   setTheme: () => {},
   toggleTheme: () => {},
-  isDark: true,
+  isDark: false,
   themeInfo: DEFAULT_THEME_INFO,
 });
 
-const DARK_THEMES: Theme[] = ['beacon-dark', 'glassy-v8', 'verdan', 'liquid-glass-v18', 'dashboard-v32', 'vitrea', 'calda', 'black-cyan', 'ios-liquid-glass', 'dark', 'ocean', 'sunset', 'forest', 'midnight', 'copper', 'glassy-v18'];
-const LIGHT_THEMES: Theme[] = ['beacon', 'light', 'rose', 'arctic', 'lavender', 'glass'];
+const DARK_THEMES: Theme[] = ['orbit-v28-dark', 'beacon-dark', 'glassy-v8', 'verdan', 'liquid-glass-v18', 'dashboard-v32', 'vitrea', 'calda', 'black-cyan', 'ios-liquid-glass', 'dark', 'ocean', 'sunset', 'forest', 'midnight', 'copper', 'glassy-v18'];
+const LIGHT_THEMES: Theme[] = ['orbit-v28', 'beacon', 'light', 'rose', 'arctic', 'lavender', 'glass'];
 
 const THEME_KEYS = new Set<Theme>(THEMES.map(t => t.key));
 
@@ -115,13 +117,19 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     if (typeof document !== 'undefined') {
       const root = document.documentElement;
       // Remover todas as classes de tema sem tocar em classes estruturais da aplicação.
-      root.classList.remove('dark', 'theme-beacon', 'theme-beacon-dark', 'theme-glassy-v8', 'theme-verdan', 'theme-liquid-glass-v18', 'theme-dashboard-v32', 'theme-vitrea', 'theme-calda', 'theme-black-cyan', 'theme-ios-liquid-glass', 'theme-ocean', 'theme-sunset', 'theme-forest', 'theme-midnight', 'theme-rose', 'theme-arctic', 'theme-copper', 'theme-lavender', 'theme-glass', 'theme-glassy-v18');
+      root.classList.remove('dark', 'theme-orbit-v28', 'theme-orbit-v28-dark', 'theme-beacon', 'theme-beacon-dark', 'theme-glassy-v8', 'theme-verdan', 'theme-liquid-glass-v18', 'theme-dashboard-v32', 'theme-vitrea', 'theme-calda', 'theme-black-cyan', 'theme-ios-liquid-glass', 'theme-ocean', 'theme-sunset', 'theme-forest', 'theme-midnight', 'theme-rose', 'theme-arctic', 'theme-copper', 'theme-lavender', 'theme-glass', 'theme-glassy-v18');
 
       if (DARK_THEMES.includes(appliedTheme)) root.classList.add('dark');
-      if (appliedTheme === 'beacon-dark') root.classList.add('theme-beacon', 'theme-beacon-dark');
+      if (appliedTheme === 'orbit-v28-dark') root.classList.add('theme-orbit-v28', 'theme-orbit-v28-dark');
+      else if (appliedTheme === 'beacon-dark') root.classList.add('theme-beacon', 'theme-beacon-dark');
       else if (appliedTheme !== 'light' && appliedTheme !== 'dark') root.classList.add(`theme-${appliedTheme}`);
       if (root.dataset) {
-        root.dataset.theme = appliedTheme === 'beacon-dark' ? 'dark' : appliedTheme === 'beacon' ? 'light' : '';
+        root.dataset.theme =
+          appliedTheme === 'orbit-v28-dark' || appliedTheme === 'beacon-dark'
+            ? 'dark'
+            : appliedTheme === 'orbit-v28' || appliedTheme === 'beacon'
+              ? 'light'
+              : '';
       }
     }
 
@@ -129,8 +137,16 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   }, [theme]);
 
   const toggleTheme = () => {
+    const root = typeof document !== 'undefined' ? document.documentElement : null;
+    if (theme === 'orbit-v28' || theme === 'orbit-v28-dark') {
+      root?.classList?.add('theme-fade');
+      if (typeof window !== 'undefined' && typeof window.setTimeout === 'function') {
+        window.setTimeout(() => root?.classList?.remove('theme-fade'), 480);
+      }
+      setTheme(theme === 'orbit-v28' ? 'orbit-v28-dark' : 'orbit-v28');
+      return;
+    }
     if (theme === 'beacon' || theme === 'beacon-dark') {
-      const root = typeof document !== 'undefined' ? document.documentElement : null;
       root?.classList?.add('theme-fade');
       if (typeof window !== 'undefined' && typeof window.setTimeout === 'function') {
         window.setTimeout(() => root?.classList?.remove('theme-fade'), 520);

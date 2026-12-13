@@ -71,6 +71,9 @@ function renderCustomPieLabel({
 
 export default function Dashboard({ schedules, allSchedules, stats, loading, error }: Props) {
   const { isDark, theme } = useTheme();
+  const isOrbitLight = theme === 'orbit-v28';
+  const isOrbitDark = theme === 'orbit-v28-dark';
+  const isOrbit = isOrbitLight || isOrbitDark;
   const isBeaconLight = theme === 'beacon';
   const isBeaconDark = theme === 'beacon-dark';
   const isBeacon = isBeaconLight || isBeaconDark;
@@ -157,17 +160,17 @@ export default function Dashboard({ schedules, allSchedules, stats, loading, err
 
   // ─── Paleta de cores dinâmica ────────────────────────────────────────────────
   const C = {
-    atrasado:   isBeaconDark ? '#f0705f' : isBeaconLight ? '#cf3b2b' : isGlassyV8 ? '#ff8a8a' : isCalda ? '#f47c67' : isVitrea ? '#f6a59c' : isDashboardV32 ? '#fb7185' : isLiquidGlassV18 ? '#fb7185' : isVerdan ? '#f87171' : isDark ? '#fc8181' : '#ef4444',
-    pendente:   isBeaconDark ? '#c8921c' : isBeaconLight ? '#c08a0b' : isGlassyV8 ? '#ffd27a' : isCalda ? '#f4be5e' : isVitrea ? '#f3cd7e' : isDashboardV32 ? '#fbbf24' : isLiquidGlassV18 ? '#fbbf24' : isVerdan ? '#fbbf24' : isDark ? '#fbbf24' : '#f59e0b',
-    programado: isBeaconDark ? '#a06be0' : isBeaconLight ? '#9150cf' : isGlassyV8 ? '#4f8ff7' : isCalda ? '#1e9bf0' : isVitrea ? '#7aaef0' : isDashboardV32 ? '#f97316' : isLiquidGlassV18 ? '#60a5fa' : isVerdan ? '#38bdf8' : isDark ? '#4fd1c5' : '#3b82f6',
-    encerrado:  isBeaconDark ? '#22a877' : isBeaconLight ? '#0e8a63' : isGlassyV8 ? '#7de9d8' : isCalda ? '#34d399' : isVitrea ? '#68c0b8' : isDashboardV32 ? '#10b981' : isLiquidGlassV18 ? '#34d399' : isVerdan ? '#b7ed40' : isDark ? '#38b2ac' : '#22c55e',
-    grid:       isBeaconDark ? 'rgba(255, 255, 255, 0.075)' : isBeaconLight ? 'rgba(20, 20, 22, 0.075)' : isGlassyV8 ? 'rgba(255, 255, 255, 0.10)' : isCalda ? 'rgba(255, 255, 255, 0.09)' : isVitrea ? 'rgba(255, 255, 255, 0.08)' : isDashboardV32 ? 'rgba(255, 255, 255, 0.06)' : isLiquidGlassV18 ? 'rgba(255, 255, 255, 0.08)' : isDark ? 'rgba(208, 236, 182, 0.08)' : '#f0f0f0',
-    axis:       isBeaconDark ? '#8d8d96' : isBeaconLight ? '#86868e' : isGlassyV8 ? 'rgba(255, 255, 255, 0.64)' : isCalda ? '#c2c7d0' : isVitrea ? '#b6c0d1' : isDashboardV32 ? '#9ca3af' : isLiquidGlassV18 ? 'rgba(241, 245, 249, 0.70)' : isVerdan ? '#8ea594' : isDark ? '#9a9a9a' : '#9ca3af',
+    atrasado:   isOrbitDark ? '#f5766e' : isOrbitLight ? '#ee5d55' : isBeaconDark ? '#f0705f' : isBeaconLight ? '#cf3b2b' : isGlassyV8 ? '#ff8a8a' : isCalda ? '#f47c67' : isVitrea ? '#f6a59c' : isDashboardV32 ? '#fb7185' : isLiquidGlassV18 ? '#fb7185' : isVerdan ? '#f87171' : isDark ? '#fc8181' : '#ef4444',
+    pendente:   isOrbitDark ? '#f5b858' : isOrbitLight ? '#f0a43c' : isBeaconDark ? '#c8921c' : isBeaconLight ? '#c08a0b' : isGlassyV8 ? '#ffd27a' : isCalda ? '#f4be5e' : isVitrea ? '#f3cd7e' : isDashboardV32 ? '#fbbf24' : isLiquidGlassV18 ? '#fbbf24' : isVerdan ? '#fbbf24' : isDark ? '#fbbf24' : '#f59e0b',
+    programado: isOrbitDark ? '#5ab0cc' : isOrbitLight ? '#2c6d85' : isBeaconDark ? '#a06be0' : isBeaconLight ? '#9150cf' : isGlassyV8 ? '#4f8ff7' : isCalda ? '#1e9bf0' : isVitrea ? '#7aaef0' : isDashboardV32 ? '#f97316' : isLiquidGlassV18 ? '#60a5fa' : isVerdan ? '#38bdf8' : isDark ? '#4fd1c5' : '#3b82f6',
+    encerrado:  isOrbitDark ? '#5ec97e' : isOrbitLight ? '#6cc06a' : isBeaconDark ? '#22a877' : isBeaconLight ? '#0e8a63' : isGlassyV8 ? '#7de9d8' : isCalda ? '#34d399' : isVitrea ? '#68c0b8' : isDashboardV32 ? '#10b981' : isLiquidGlassV18 ? '#34d399' : isVerdan ? '#b7ed40' : isDark ? '#38b2ac' : '#22c55e',
+    grid:       isOrbitDark ? 'rgba(147, 170, 180, 0.14)' : isOrbitLight ? '#e6ecef' : isBeaconDark ? 'rgba(255, 255, 255, 0.075)' : isBeaconLight ? 'rgba(20, 20, 22, 0.075)' : isGlassyV8 ? 'rgba(255, 255, 255, 0.10)' : isCalda ? 'rgba(255, 255, 255, 0.09)' : isVitrea ? 'rgba(255, 255, 255, 0.08)' : isDashboardV32 ? 'rgba(255, 255, 255, 0.06)' : isLiquidGlassV18 ? 'rgba(255, 255, 255, 0.08)' : isDark ? 'rgba(208, 236, 182, 0.08)' : '#f0f0f0',
+    axis:       isOrbitDark ? '#93aab4' : isOrbitLight ? '#6b7a85' : isBeaconDark ? '#8d8d96' : isBeaconLight ? '#86868e' : isGlassyV8 ? 'rgba(255, 255, 255, 0.64)' : isCalda ? '#c2c7d0' : isVitrea ? '#b6c0d1' : isDashboardV32 ? '#9ca3af' : isLiquidGlassV18 ? 'rgba(241, 245, 249, 0.70)' : isVerdan ? '#8ea594' : isDark ? '#9a9a9a' : '#9ca3af',
     tooltip:    {
-      background: isBeaconDark ? '#18181b' : isBeaconLight ? '#ffffff' : isGlassyV8 ? 'rgba(26, 22, 18, 0.90)' : isCalda ? 'rgba(42, 44, 49, 0.96)' : isVitrea ? 'rgba(28, 28, 32, 0.94)' : isDashboardV32 ? 'rgba(20, 21, 25, 0.96)' : isLiquidGlassV18 ? 'rgba(20, 19, 23, 0.92)' : isVerdan ? 'rgba(10, 21, 14, 0.94)' : isDark ? '#253347' : '#ffffff',
-      border: `1px solid ${isBeaconDark ? 'rgba(255, 255, 255, 0.10)' : isBeaconLight ? 'rgba(20, 20, 22, 0.08)' : isGlassyV8 ? 'rgba(255, 255, 255, 0.14)' : isCalda ? 'rgba(255, 255, 255, 0.22)' : isVitrea ? 'rgba(255, 255, 255, 0.18)' : isDashboardV32 ? 'rgba(255, 255, 255, 0.12)' : isLiquidGlassV18 ? 'rgba(255, 255, 255, 0.18)' : isVerdan ? 'rgba(183, 237, 64, 0.35)' : isDark ? 'rgba(255,255,255,0.08)' : '#e5e7eb'}`,
-      borderRadius: isBeacon ? 12 : isGlassyV8 ? 14 : isCalda || isVitrea ? 16 : 14,
-      color: isBeaconDark ? '#f4f4f5' : isBeaconLight ? '#141416' : isGlassyV8 || isCalda ? '#ffffff' : isVitrea ? '#f3f3f6' : isDark ? '#eef6ec' : '#111827',
+      background: isOrbitDark ? '#162127' : isOrbitLight ? '#ffffff' : isBeaconDark ? '#18181b' : isBeaconLight ? '#ffffff' : isGlassyV8 ? 'rgba(26, 22, 18, 0.90)' : isCalda ? 'rgba(42, 44, 49, 0.96)' : isVitrea ? 'rgba(28, 28, 32, 0.94)' : isDashboardV32 ? 'rgba(20, 21, 25, 0.96)' : isLiquidGlassV18 ? 'rgba(20, 19, 23, 0.92)' : isVerdan ? 'rgba(10, 21, 14, 0.94)' : isDark ? '#253347' : '#ffffff',
+      border: `1px solid ${isOrbitDark ? '#24343d' : isOrbitLight ? '#e6ecef' : isBeaconDark ? 'rgba(255, 255, 255, 0.10)' : isBeaconLight ? 'rgba(20, 20, 22, 0.08)' : isGlassyV8 ? 'rgba(255, 255, 255, 0.14)' : isCalda ? 'rgba(255, 255, 255, 0.22)' : isVitrea ? 'rgba(255, 255, 255, 0.18)' : isDashboardV32 ? 'rgba(255, 255, 255, 0.12)' : isLiquidGlassV18 ? 'rgba(255, 255, 255, 0.18)' : isVerdan ? 'rgba(183, 237, 64, 0.35)' : isDark ? 'rgba(255,255,255,0.08)' : '#e5e7eb'}`,
+      borderRadius: isOrbit ? 16 : isBeacon ? 12 : isGlassyV8 ? 14 : isCalda || isVitrea ? 16 : 14,
+      color: isOrbitDark ? '#eef5f7' : isOrbitLight ? '#232f38' : isBeaconDark ? '#f4f4f5' : isBeaconLight ? '#141416' : isGlassyV8 || isCalda ? '#ffffff' : isVitrea ? '#f3f3f6' : isDark ? '#eef6ec' : '#111827',
       fontSize: 12,
     },
     card:       isDark ? 'glass-card' : 'bg-white rounded-xl border border-gray-200 shadow-md hover:shadow-lg transition-shadow duration-200',
@@ -179,9 +182,9 @@ export default function Dashboard({ schedules, allSchedules, stats, loading, err
     { name: 'Atrasado',   value: stats.atrasado,       color: C.atrasado },
     { name: 'Pendente',   value: stats.pendente ?? 0,   color: C.pendente },
     { name: 'Programado', value: stats.programado,      color: C.programado },
-    { name: 'Andamento',  value: stats.andamento ?? 0,  color: isBeaconDark ? '#b8457f' : isBeaconLight ? '#9b2d6b' : isGlassyV8 ? '#b9a4ff' : isCalda ? '#56b8ff' : isVitrea ? '#a9cdfc' : isDashboardV32 ? '#818cf8' : isLiquidGlassV18 ? '#818cf8' : isDark ? '#c084fc' : '#9333ea' },
+    { name: 'Andamento',  value: stats.andamento ?? 0,  color: isOrbitDark ? '#c084f5' : isOrbitLight ? '#a65ad6' : isBeaconDark ? '#b8457f' : isBeaconLight ? '#9b2d6b' : isGlassyV8 ? '#b9a4ff' : isCalda ? '#56b8ff' : isVitrea ? '#a9cdfc' : isDashboardV32 ? '#818cf8' : isLiquidGlassV18 ? '#818cf8' : isDark ? '#c084fc' : '#9333ea' },
     { name: 'Encerrado',  value: stats.encerrado,       color: C.encerrado },
-  ].filter(d => d.value > 0), [stats, isDark, isBeacon, isBeaconDark, isBeaconLight, isGlassyV8, isLiquidGlassV18, isDashboardV32, isVitrea, isCalda]);
+  ].filter(d => d.value > 0), [stats, isDark, isOrbit, isOrbitDark, isOrbitLight, isBeacon, isBeaconDark, isBeaconLight, isGlassyV8, isLiquidGlassV18, isDashboardV32, isVitrea, isCalda]);
 
   // ─── Dados mensais (últimos 6 meses) ────────────────────────────────────────
   const monthlyData = useMemo(() => {

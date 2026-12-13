@@ -1,5 +1,6 @@
 import EquipmentImageManager from '../components/EquipmentImageManager';
 import PWAInstallButton from '../components/PWAInstallButton';
+import OrbitAppearancePanel from '../components/OrbitAppearancePanel';
 import React, { useEffect, useState } from "react";
 import { getStoredConfig, testSupabaseConnection } from "../lib/sheetsService";
 import {
@@ -11,11 +12,11 @@ import {
   Database,
   CheckCircle2,
   AlertTriangle,
-  ExternalLink,
   Zap,
   RefreshCw,
-  Info,
-  Truck,
+  Sparkles,
+  Image as ImageIcon,
+  Shield,
 } from "lucide-react";
 import { useTheme } from "../contexts/ThemeContext";
 import { GlassyV8SpatialControlsGrid } from "../components/GlassyV8SpatialSheet";
@@ -31,9 +32,13 @@ interface Props {
   onRefresh: () => void;
 }
 
+type OrbitSettingsTab = "appearance" | "images" | "database" | "info";
+
 export default function Configuracoes({ onRefresh }: Props) {
   const { isDark, theme } = useTheme();
+  const isOrbitV28 = theme === "orbit-v28" || theme === "orbit-v28-dark";
   const isGlassyV8 = theme === "glassy-v8";
+  const [orbitTab, setOrbitTab] = useState<OrbitSettingsTab>("appearance");
   const config = getStoredConfig();
   const [testing, setTesting] = useState(false);
   const [gv8Spatial, setGv8Spatial] = useState<GlassyV8SpatialSettings>(() =>
@@ -81,6 +86,214 @@ export default function Configuracoes({ onRefresh }: Props) {
   const maskedKey =
     SUPABASE_ANON_KEY.substring(0, 24) + "…" + SUPABASE_ANON_KEY.slice(-8);
 
+  const orbitTabs: {
+    key: OrbitSettingsTab;
+    label: string;
+    subtitle: string;
+    Icon: React.ComponentType<{ size?: number }>;
+  }[] = [
+    { key: "appearance", label: "Aparência", subtitle: "Tamanho, modo e animações", Icon: Sparkles },
+    { key: "images", label: "Imagens de Frota", subtitle: "Ilustrações e acesso editor", Icon: ImageIcon },
+    { key: "database", label: "Banco de Dados", subtitle: "Supabase e sincronização", Icon: Database },
+    { key: "info", label: "Integração & App", subtitle: "Instalação PWA e guia", Icon: Shield },
+  ];
+
+  const supabaseSection = (
+    <div
+      className={`${isDark ? "glass-card border-[var(--brand-green)]/20" : "bg-white border-2 border-green-200 rounded-xl shadow-sm"} p-5`}
+    >
+      <h3
+        className={`text-sm font-semibold mb-3 flex items-center gap-2 ${isDark ? "text-[var(--text-primary)]" : "text-gray-800"}`}
+      >
+        <Zap
+          size={16}
+          className={isDark ? "text-[var(--brand-green)]" : "text-green-600"}
+        />{" "}
+        Supabase — Lavagem e Lubrificação
+      </h3>
+
+      <div
+        className={`mb-4 text-xs rounded-lg px-3 py-2 flex items-center gap-2 ${
+          isDark
+            ? "bg-[var(--brand-green)]/10 text-[var(--brand-green)] border border-[var(--brand-green)]/25"
+            : "bg-green-50 text-green-700 border border-green-200"
+        }`}
+      >
+        <CheckCircle2 size={14} />
+        <span>
+          <strong>Conexão direta e rápida.</strong> O app lê e escreve na
+          tabela <code>{LAVAGEM_TABLE}</code> do Supabase (sem RLS — uso
+          interno).
+        </span>
+      </div>
+
+      <div className="space-y-3">
+        <div>
+          <label className={`text-xs font-medium block mb-1 ${label}`}>
+            URL do projeto
+          </label>
+          <input
+            value={SUPABASE_URL}
+            readOnly
+            className={`w-full border rounded-lg px-3 py-2 text-xs focus:outline-none font-mono transition-colors ${input} opacity-80`}
+          />
+        </div>
+
+        <div>
+          <label className={`text-xs font-medium block mb-1 ${label}`}>
+            Tabela
+          </label>
+          <input
+            value={config.spreadsheetId}
+            readOnly
+            className={`w-full border rounded-lg px-3 py-2 text-xs focus:outline-none font-mono transition-colors ${input} opacity-80`}
+          />
+        </div>
+
+        <div>
+          <label className={`text-xs font-medium block mb-1 ${label}`}>
+            ANON KEY (pública)
+          </label>
+          <input
+            value={maskedKey}
+            readOnly
+            className={`w-full border rounded-lg px-3 py-2 text-xs focus:outline-none font-mono transition-colors ${input} opacity-80`}
+          />
+          <p className={`text-xs mt-1 ${hint}`}>
+            Chave hardcoded no build. Para trocar, alterar{" "}
+            <code>src/lib/supabaseClient.ts</code>.
+          </p>
+        </div>
+
+        {testResult && (
+          <div
+            className={`flex items-start gap-2 text-xs rounded-lg px-3 py-2 ${
+              testResult.ok
+                ? isDark
+                  ? "bg-[var(--brand-green)]/10 text-[var(--brand-green-light)] border border-[var(--brand-green)]/25"
+                  : "bg-green-50 text-green-700 border border-green-200"
+                : isDark
+                  ? "bg-red-500/10 text-red-400 border border-red-500/25"
+                  : "bg-red-50 text-red-700 border border-red-200"
+            }`}
+          >
+            {testResult.ok ? (
+              <CheckCircle2 size={14} className="mt-0.5 flex-shrink-0" />
+            ) : (
+              <AlertTriangle size={14} className="mt-0.5 flex-shrink-0" />
+            )}
+            <span>{testResult.msg}</span>
+          </div>
+        )}
+
+        <div className="flex flex-wrap gap-3">
+          <button
+            onClick={testSupabase}
+            disabled={testing}
+            className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm transition-colors disabled:opacity-50 ${
+              isDark
+                ? "border border-[var(--brand-green)]/30 text-[var(--brand-green)] hover:bg-[var(--brand-green)]/10"
+                : "border border-green-200 text-green-700 hover:bg-green-50"
+            }`}
+          >
+            {testing ? (
+              <RefreshCw size={14} className="animate-spin" />
+            ) : (
+              <Zap size={14} />
+            )}
+            {testing ? "Testando..." : "Testar Conexão Supabase"}
+          </button>
+          <button
+            onClick={onRefresh}
+            className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm transition-colors ${
+              isDark
+                ? "border border-[var(--border-primary)] text-[var(--text-secondary)] hover:bg-[var(--bg-hover)]"
+                : "border border-gray-200 text-gray-700 hover:bg-gray-50"
+            }`}
+          >
+            <RefreshCw size={14} /> Recarregar dados
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+
+  if (isOrbitV28) {
+    return (
+      <div className="ov28-set-page">
+        <div className="ov28-set-page-head">
+          <p className="ov28-set-page-sub">
+            Gerencie a aparência, escala, animações, imagens de frota e integrações do painel.
+          </p>
+        </div>
+
+        <div className="ov28-set">
+          <nav className="ov28-set-nav" aria-label="Seções de Configurações">
+            {orbitTabs.map(({ key, label: tabLabel, subtitle, Icon }) => {
+              const active = orbitTab === key;
+              return (
+                <button
+                  key={key}
+                  type="button"
+                  className={`ov28-set-nav-item${active ? " is-active" : ""}`}
+                  aria-current={active ? "page" : undefined}
+                  onClick={() => setOrbitTab(key)}
+                >
+                  <span className="ov28-set-nav-icon" aria-hidden="true">
+                    <Icon size={16} />
+                  </span>
+                  <span className="ov28-set-nav-copy">
+                    <strong>{tabLabel}</strong>
+                    <small>{subtitle}</small>
+                  </span>
+                </button>
+              );
+            })}
+          </nav>
+
+          <div className="ov28-set-body" key={orbitTab}>
+            {orbitTab === "appearance" && <OrbitAppearancePanel />}
+
+            {orbitTab === "images" && (
+              <div className="ov28-set-card">
+                <EquipmentImageManager />
+              </div>
+            )}
+
+            {orbitTab === "database" && (
+              <div className="space-y-5">
+                {supabaseSection}
+              </div>
+            )}
+
+            {orbitTab === "info" && (
+              <div className="space-y-5">
+                <PWAInstallButton variant="card" />
+                <section className={`${card} p-5`}>
+                  <h3 className="text-sm font-semibold mb-3 flex items-center gap-2">
+                    <Database size={16} /> Integração — Gestão de Ordens Manutenção
+                  </h3>
+                  <div className={`space-y-3 text-xs ${label}`}>
+                    <p>
+                      Preventivas e Lubrificação das Carretas Canavieiras e Reformas dos
+                      Equipamentos Apoio utilizam a mesma fotografia de ordens do Controle
+                      Apoio, no Supabase existente.
+                    </p>
+                    <p>
+                      O carregamento utiliza <code>carregar_apoio_controle</code>; a
+                      atualização utiliza a função <code>sync-ordens</code> já
+                      configurada.
+                    </p>
+                  </div>
+                </section>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className={`space-y-6 fade-in ${isGlassyV8 ? "max-w-5xl" : "max-w-2xl"}`}>
       {isGlassyV8 && (
@@ -123,126 +336,7 @@ export default function Configuracoes({ onRefresh }: Props) {
 
       <PWAInstallButton variant="card" />
       <EquipmentImageManager />
-      {/* ═════════════════════════════════════════════════════════════════════════
-          SEÇÃO 1: LAVAGEM / LUBRIFICAÇÃO — SUPABASE
-          ════════════════════════════════════════════════════════════════════════ */}
-      <div
-        className={`${isDark ? "glass-card border-[var(--brand-green)]/20" : "bg-white border-2 border-green-200 rounded-xl shadow-sm"} p-5`}
-      >
-        <h3
-          className={`text-sm font-semibold mb-3 flex items-center gap-2 ${isDark ? "text-[var(--text-primary)]" : "text-gray-800"}`}
-        >
-          <Zap
-            size={16}
-            className={isDark ? "text-[var(--brand-green)]" : "text-green-600"}
-          />{" "}
-          Supabase — Lavagem e Lubrificação
-        </h3>
-
-        <div
-          className={`mb-4 text-xs rounded-lg px-3 py-2 flex items-center gap-2 ${
-            isDark
-              ? "bg-[var(--brand-green)]/10 text-[var(--brand-green)] border border-[var(--brand-green)]/25"
-              : "bg-green-50 text-green-700 border border-green-200"
-          }`}
-        >
-          <CheckCircle2 size={14} />
-          <span>
-            <strong>Conexão direta e rápida.</strong> O app lê e escreve na
-            tabela <code>{LAVAGEM_TABLE}</code> do Supabase (sem RLS — uso
-            interno).
-          </span>
-        </div>
-
-        <div className="space-y-3">
-          <div>
-            <label className={`text-xs font-medium block mb-1 ${label}`}>
-              URL do projeto
-            </label>
-            <input
-              value={SUPABASE_URL}
-              readOnly
-              className={`w-full border rounded-lg px-3 py-2 text-xs focus:outline-none font-mono transition-colors ${input} opacity-80`}
-            />
-          </div>
-
-          <div>
-            <label className={`text-xs font-medium block mb-1 ${label}`}>
-              Tabela
-            </label>
-            <input
-              value={config.spreadsheetId}
-              readOnly
-              className={`w-full border rounded-lg px-3 py-2 text-xs focus:outline-none font-mono transition-colors ${input} opacity-80`}
-            />
-          </div>
-
-          <div>
-            <label className={`text-xs font-medium block mb-1 ${label}`}>
-              ANON KEY (pública)
-            </label>
-            <input
-              value={maskedKey}
-              readOnly
-              className={`w-full border rounded-lg px-3 py-2 text-xs focus:outline-none font-mono transition-colors ${input} opacity-80`}
-            />
-            <p className={`text-xs mt-1 ${hint}`}>
-              Chave hardcoded no build. Para trocar, alterar{" "}
-              <code>src/lib/supabaseClient.ts</code>.
-            </p>
-          </div>
-
-          {testResult && (
-            <div
-              className={`flex items-start gap-2 text-xs rounded-lg px-3 py-2 ${
-                testResult.ok
-                  ? isDark
-                    ? "bg-[var(--brand-green)]/10 text-[var(--brand-green-light)] border border-[var(--brand-green)]/25"
-                    : "bg-green-50 text-green-700 border border-green-200"
-                  : isDark
-                    ? "bg-red-500/10 text-red-400 border border-red-500/25"
-                    : "bg-red-50 text-red-700 border border-red-200"
-              }`}
-            >
-              {testResult.ok ? (
-                <CheckCircle2 size={14} className="mt-0.5 flex-shrink-0" />
-              ) : (
-                <AlertTriangle size={14} className="mt-0.5 flex-shrink-0" />
-              )}
-              <span>{testResult.msg}</span>
-            </div>
-          )}
-
-          <div className="flex gap-3">
-            <button
-              onClick={testSupabase}
-              disabled={testing}
-              className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm transition-colors disabled:opacity-50 ${
-                isDark
-                  ? "border border-[var(--brand-green)]/30 text-[var(--brand-green)] hover:bg-[var(--brand-green)]/10"
-                  : "border border-green-200 text-green-700 hover:bg-green-50"
-              }`}
-            >
-              {testing ? (
-                <RefreshCw size={14} className="animate-spin" />
-              ) : (
-                <Zap size={14} />
-              )}
-              {testing ? "Testando..." : "Testar Conexão Supabase"}
-            </button>
-            <button
-              onClick={onRefresh}
-              className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm transition-colors ${
-                isDark
-                  ? "border border-[var(--border-primary)] text-[var(--text-secondary)] hover:bg-[var(--bg-hover)]"
-                  : "border border-gray-200 text-gray-700 hover:bg-gray-50"
-              }`}
-            >
-              <RefreshCw size={14} /> Recarregar dados
-            </button>
-          </div>
-        </div>
-      </div>
+      {supabaseSection}
 
       <section className={`${card} p-5`}>
         <h3 className="text-sm font-semibold mb-3 flex items-center gap-2">

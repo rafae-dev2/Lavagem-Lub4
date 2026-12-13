@@ -1,0 +1,2787 @@
+/* ============================================================================
+ * ORBIT V28 (Dashboard v28 · CodeXr UI) — Claro Original + Escuro Auditado
+ *   - Tipografia idêntica: Montserrat (400 / 500 / 600 / 700) + tabular-nums
+ *   - Moldura externa verde→teal (.ov28-frame) envolvendo painel interno arredondado (.ov28-panel)
+ *   - Sidebar retrátil com botão circular na borda, pílula ativa branca, meta operacional
+ *   - Pastas flutuantes interativas (.ov28-file, aba + filete côncavo, bobbing 3.4s,
+ *     pasta espiando .ov28-peek, modal com blur e checklist escalonado) em TODOS os
+ *     menus internos (exceto Gestão de Ordens externo)
+ *   - Esquema de Aparências em Configurações (Modo Claro/Escuro, Tamanho da Exibição
+ *     com preview ao vivo, Reduzir animações, Barra compacta, Pastas, Reproduzir abertura, Atalhos)
+ *   - Modo escuro de alto contraste WCAG AA auditado em todos os 15 módulos
+ * Escopo estrito: html.theme-orbit-v28 / html.theme-orbit-v28-dark
+ * ============================================================================ */
+
+/* ── 1. Tokens Orbit V28 Claro & Escuro ────────────────────────────────────── */
+html.theme-orbit-v28 {
+  --ov-font: 'Montserrat', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ov-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ov-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --ov-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ov-k: 1;
+
+  /* Superfícies & tintas — Orbit Claro (fiel ao Dashboard v28) */
+  --ov-bg: #e6eef1;
+  --ov-page-bg:
+    radial-gradient(60rem 40rem at 8% -10%, #f4f9fb 0%, transparent 60%),
+    radial-gradient(50rem 40rem at 100% 110%, #dbe8ec 0%, transparent 60%),
+    #e6eef1;
+  --ov-frame-bg:
+    radial-gradient(40rem 26rem at 88% -12%, rgb(255 255 255 / 0.22), transparent 60%),
+    radial-gradient(30rem 30rem at 0% 0%, rgb(255 255 255 / 0.12), transparent 60%),
+    linear-gradient(162deg, #82ce71 0%, #67b962 30%, #58a961 58%, #4b9a71 80%, #3a7f8f 100%);
+  --ov-panel: #f4f7f8;
+  --ov-card: #ffffff;
+  --ov-soft: #eef3f5;
+  --ov-soft-2: #e2eaee;
+  --ov-cream: #fbf1e1;
+  --ov-line: #e6ecef;
+  --ov-line-2: #edf2f4;
+  --ov-slot-dash: #cbd6db;
+
+  --ov-ink: #232f38;
+  --ov-ink-2: #33404a;
+  --ov-muted: #596873; /* AA > 5.2:1 em #f4f7f8 e #ffffff */
+  --ov-faint: #8a98a2;
+  --ov-on-frame: #ffffff;
+  --ov-on-frame-muted: rgba(255, 255, 255, 0.84);
+  --ov-nav-active-bg: #ffffff;
+  --ov-nav-active-ink: #232f38;
+
+  /* Acentos Orbit */
+  --ov-green: #6cc06a;
+  --ov-green-2: #57b05c;
+  --ov-green-3: #2a784c;
+  --ov-green-soft: #ecf6e9;
+  --ov-teal: #2c6d85;
+  --ov-teal-2: #3a87a0;
+  --ov-teal-btn: #28677e; /* AA 6.1:1 com #ffffff */
+  --ov-teal-soft: #e3eff4;
+  --ov-frame-fallback: #2d7463; /* fallback sólido para gradientes hero KPI */
+  --ov-purple: #a65ad6;
+  --ov-orange: #f0a43c;
+  --ov-red: #c9342e;
+
+  /* Badges de pasta & status */
+  --ov-badge-pending-bg: #fcdaa4;
+  --ov-badge-pending-ink: #7a4500;
+  --ov-badge-review-bg: #247348; /* AA 5.6:1 com #ffffff */
+  --ov-badge-review-ink: #ffffff;
+  --ov-badge-closed-bg: #28677e; /* AA 6.1:1 com #ffffff */
+  --ov-badge-closed-ink: #ffffff;
+  --ov-badge-late-bg: #fde2e0;
+  --ov-badge-late-ink: #a8251f;
+
+  /* Raios & sombras */
+  --ov-r-frame: 2.35rem;
+  --ov-r-panel: 1.95rem;
+  --ov-r-card: 1.35rem;
+  --ov-r-md: 0.95rem;
+  --ov-r-sm: 0.65rem;
+  --ov-sh-frame: 0 28px 64px -28px rgb(40 110 80 / 0.45), inset 0 1px 0 rgb(255 255 255 / 0.35);
+  --ov-sh-panel: inset 0 0 0 1px rgb(255 255 255 / 0.72), 0 10px 30px -18px rgb(20 60 40 / 0.28);
+  --ov-sh-card: 0 1px 2px rgb(24 60 48 / 0.03), 0 14px 34px -16px rgb(24 60 48 / 0.14);
+  --ov-sh-pop: 0 4px 10px rgb(20 50 45 / 0.06), 0 24px 48px -14px rgb(20 50 45 / 0.26);
+  --ov-sh-lift: 0 12px 22px -8px rgb(20 50 45 / 0.16), 0 34px 60px -20px rgb(20 50 45 / 0.32);
+
+  /* Mapeamento para tokens globais do app */
+  --font-family: var(--ov-font) !important;
+  --font-display: var(--ov-font) !important;
+  --font-mono: var(--ov-mono) !important;
+  --brand-green: var(--ov-green-3) !important;
+  --brand-green-light: var(--ov-green) !important;
+  --brand-accent: var(--ov-teal) !important;
+  --brand-dark: #215748 !important;
+  --brand-yellow: var(--ov-orange) !important;
+  --brand-red: var(--ov-red) !important;
+  --bg-primary: var(--ov-panel) !important;
+  --bg-secondary: var(--ov-card) !important;
+  --bg-tertiary: var(--ov-soft) !important;
+  --bg-card: var(--ov-card) !important;
+  --bg-hover: var(--ov-soft) !important;
+  --bg-accent: var(--ov-green-soft) !important;
+  --bg-sidebar: transparent !important;
+  --sidebar-text: var(--ov-on-frame) !important;
+  --sidebar-text-muted: var(--ov-on-frame-muted) !important;
+  --sidebar-active-bg: var(--ov-nav-active-bg) !important;
+  --sidebar-hover-bg: rgba(255, 255, 255, 0.14) !important;
+  --sidebar-border: rgba(255, 255, 255, 0.18) !important;
+  --sidebar-logo-ring: rgba(255, 255, 255, 0.5) !important;
+  --text-primary: var(--ov-ink) !important;
+  --text-secondary: var(--ov-ink-2) !important;
+  --text-tertiary: var(--ov-muted) !important;
+  --text-muted: var(--ov-muted) !important;
+  --text-inverse: #ffffff !important;
+  --border-primary: var(--ov-line) !important;
+  --border-secondary: var(--ov-line-2) !important;
+  --border-accent: color-mix(in srgb, var(--ov-green-3) 34%, transparent) !important;
+  --glass-card-bg: var(--ov-card) !important;
+  --glass-card-border: var(--ov-line) !important;
+  --glass-card-shadow: var(--ov-sh-card) !important;
+  --glass-input-bg: var(--ov-soft) !important;
+  --glass-input-border: var(--ov-line) !important;
+  --glass-blur: none !important;
+  --glass-blur-active: none !important;
+  --scrollbar-track: transparent !important;
+  --scrollbar-thumb: var(--ov-soft-2) !important;
+  --scrollbar-thumb-hover: var(--ov-faint) !important;
+  --status-atrasado-bg: var(--ov-badge-late-bg) !important;
+  --status-atrasado-text: var(--ov-badge-late-ink) !important;
+  --status-atrasado-border: rgba(201, 52, 46, 0.28) !important;
+  --status-pendente-bg: #fef3dc !important;
+  --status-pendente-text: #7a4500 !important;
+  --status-pendente-border: rgba(240, 164, 60, 0.35) !important;
+  --status-programado-bg: var(--ov-teal-soft) !important;
+  --status-programado-text: #1c5064 !important;
+  --status-programado-border: rgba(44, 109, 133, 0.26) !important;
+  --status-andamento-bg: var(--ov-green-soft) !important;
+  --status-andamento-text: #1c5c38 !important;
+  --status-andamento-border: rgba(36, 115, 72, 0.28) !important;
+  --status-encerrado-bg: var(--ov-green-soft) !important;
+  --status-encerrado-text: #1c5c38 !important;
+  --status-encerrado-border: rgba(36, 115, 72, 0.26) !important;
+  --wm-halo-opacity: 0 !important;
+  color-scheme: light;
+}
+
+/* ── Modo Escuro Orbit V28 (auditado para WCAG AA+ em todas as superfícies) ── */
+html.theme-orbit-v28.theme-orbit-v28-dark,
+html.dark.theme-orbit-v28.theme-orbit-v28-dark {
+  --ov-bg: #081014;
+  --ov-page-bg:
+    radial-gradient(60rem 40rem at 8% -10%, rgba(58, 135, 160, 0.16) 0%, transparent 60%),
+    radial-gradient(50rem 40rem at 100% 110%, rgba(63, 145, 99, 0.16) 0%, transparent 60%),
+    #081014;
+  --ov-frame-bg:
+    radial-gradient(40rem 26rem at 88% -12%, rgba(94, 201, 126, 0.16), transparent 60%),
+    radial-gradient(30rem 30rem at 0% 0%, rgba(90, 176, 204, 0.12), transparent 60%),
+    linear-gradient(162deg, #1f5c3a 0%, #194d3b 35%, #143f45 70%, #103240 100%);
+  --ov-frame-fallback: #16443d;
+  --ov-panel: #0f171b;
+  --ov-card: #162127;
+  --ov-soft: #1d2b33;
+  --ov-soft-2: #253640;
+  --ov-cream: #252017;
+  --ov-line: #24343d;
+  --ov-line-2: #1c2a32;
+  --ov-slot-dash: #334a57;
+
+  --ov-ink: #eef5f7;
+  --ov-ink-2: #cad9df;
+  --ov-muted: #9eb5bf; /* AA > 6.4:1 sobre #162127 e > 7.6:1 sobre #0f171b */
+  --ov-faint: #758e9a;
+  --ov-on-frame: #f4faf7;
+  --ov-on-frame-muted: rgba(238, 245, 247, 0.82);
+  --ov-nav-active-bg: #0f171b;
+  --ov-nav-active-ink: #eef5f7;
+
+  --ov-green: #68d488;
+  --ov-green-2: #54c075;
+  --ov-green-3: #6cd88c; /* AA > 7.5:1 sobre #162127 e #223c35 */
+  --ov-green-soft: rgba(94, 201, 126, 0.17);
+  --ov-teal: #65bdd9;
+  --ov-teal-2: #52aac7;
+  --ov-teal-btn: #1f627a; /* AA 6.6:1 com #ffffff em botões sólidos */
+  --ov-teal-soft: rgba(90, 176, 204, 0.18);
+  --ov-purple: #c58ef7;
+  --ov-orange: #f6bf64;
+  --ov-red: #ff867e;
+
+  --ov-badge-pending-bg: rgba(245, 184, 88, 0.18);
+  --ov-badge-pending-ink: #fbd085;
+  --ov-badge-review-bg: rgba(94, 201, 126, 0.22);
+  --ov-badge-review-ink: #92eba9;
+  --ov-badge-closed-bg: rgba(90, 176, 204, 0.22);
+  --ov-badge-closed-ink: #9cd9ee;
+  --ov-badge-late-bg: rgba(245, 118, 110, 0.20);
+  --ov-badge-late-ink: #ffa6a0;
+
+  --ov-sh-frame: 0 30px 70px -24px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  --ov-sh-panel: inset 0 0 0 1px rgba(255, 255, 255, 0.06), 0 14px 36px -18px rgba(0, 0, 0, 0.65);
+  --ov-sh-card: 0 1px 2px rgba(0, 0, 0, 0.25), 0 14px 30px -16px rgba(0, 0, 0, 0.55);
+  --ov-sh-pop: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 22px 54px -12px rgba(0, 0, 0, 0.78);
+  --ov-sh-lift: 0 14px 28px -8px rgba(0, 0, 0, 0.62), 0 34px 60px -18px rgba(0, 0, 0, 0.75);
+
+  --status-atrasado-bg: var(--ov-badge-late-bg) !important;
+  --status-atrasado-text: var(--ov-badge-late-ink) !important;
+  --status-atrasado-border: rgba(245, 118, 110, 0.36) !important;
+  --status-pendente-bg: var(--ov-badge-pending-bg) !important;
+  --status-pendente-text: var(--ov-badge-pending-ink) !important;
+  --status-pendente-border: rgba(245, 184, 88, 0.36) !important;
+  --status-programado-bg: var(--ov-badge-closed-bg) !important;
+  --status-programado-text: var(--ov-badge-closed-ink) !important;
+  --status-programado-border: rgba(90, 176, 204, 0.36) !important;
+  --status-andamento-bg: var(--ov-badge-review-bg) !important;
+  --status-andamento-text: var(--ov-badge-review-ink) !important;
+  --status-andamento-border: rgba(94, 201, 126, 0.36) !important;
+  --status-encerrado-bg: var(--ov-badge-review-bg) !important;
+  --status-encerrado-text: var(--ov-badge-review-ink) !important;
+  --status-encerrado-border: rgba(94, 201, 126, 0.34) !important;
+  color-scheme: dark;
+}
+
+/* Escala de exibição (Display size: Compacto / Padrão / Grande) */
+html.theme-orbit-v28[data-orbit-density='compact'] {
+  font-size: 14.5px;
+}
+html.theme-orbit-v28[data-orbit-density='large'] {
+  font-size: 17.2px;
+}
+
+/* ── 2. Tipografia Montserrat Global ───────────────────────────────────────── */
+html.theme-orbit-v28 body {
+  background: var(--ov-page-bg) !important;
+  color: var(--ov-ink) !important;
+  font-family: var(--ov-font) !important;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html.theme-orbit-v28 .app-shell,
+html.theme-orbit-v28 .app-shell :is(
+  div, span, p, a, button, input, select, textarea, label,
+  td, th, li, h1, h2, h3, h4, h5, h6, small, strong, b, dd, dt, summary
+),
+html.theme-orbit-v28 :is(.ov28-modal, .shell-theme-picker, .cmd-palette, .lub-premium-modal, .tv-dialog) :is(
+  div, span, p, a, button, input, select, textarea, label, h1, h2, h3, h4, small, strong, li
+) {
+  font-family: var(--ov-font) !important;
+}
+
+html.theme-orbit-v28 .app-shell :is(code, pre, kbd, .font-mono) {
+  font-family: var(--ov-mono) !important;
+}
+
+html.theme-orbit-v28 .app-shell :is(
+  table, td, th, .tabular-nums,
+  .bi-kpi > strong, .mt-kpi strong, .lub-kpi strong, .apoio-kpi strong, .dashboard-kpi p.text-2xl
+) {
+  font-variant-numeric: tabular-nums !important;
+}
+
+/* Impede overrides legados do shell em módulos específicos */
+html.theme-orbit-v28 .ov28-shell,
+html.theme-orbit-v28 .ov28-shell.app-shell--lub,
+html.theme-orbit-v28 .ov28-shell.app-shell--apoio,
+html.theme-orbit-v28 .ov28-shell.app-shell--apoio-reference {
+  --shell-header-bg: transparent !important;
+  --shell-header-text: var(--ov-ink) !important;
+  --shell-header-muted: var(--ov-muted) !important;
+  --shell-header-action: var(--ov-ink) !important;
+  --shell-header-action-bg: var(--ov-card) !important;
+  --shell-header-action-border: var(--ov-line) !important;
+  --shell-header-border: transparent !important;
+  --shell-popover-shadow: var(--ov-sh-pop) !important;
+}
+
+/* ── 3. Moldura Verde Orbit (.ov28-frame), Sidebar & Painel Interno ────────── */
+html.theme-orbit-v28 .app-shell.ov28-shell {
+  background: var(--ov-page-bg) !important;
+  padding: 0.9rem clamp(0.75rem, 1.8vw, 1.8rem) !important;
+  box-sizing: border-box;
+}
+
+html.theme-orbit-v28 .ov28-frame {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: 15.8rem minmax(0, 1fr);
+  padding: 0.85rem 0.85rem 0.85rem 0;
+  border-radius: var(--ov-r-frame);
+  background: var(--ov-frame-bg);
+  box-shadow: var(--ov-sh-frame);
+  transition: grid-template-columns 0.5s var(--ov-out);
+  overflow: hidden;
+  position: relative;
+}
+
+html.theme-orbit-v28 .ov28-frame.is-collapsed {
+  grid-template-columns: 5.3rem minmax(0, 1fr);
+}
+
+/* Sidebar dentro da moldura verde — neutraliza o trilho recolhido de sidebar-motion.css */
+html.theme-orbit-v28 .ov28-frame .shell-sidebar.ov28-side {
+  position: relative !important;
+  flex: none !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  height: 100% !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: var(--ov-on-frame) !important;
+  overflow: visible !important;
+  z-index: 4;
+}
+
+html.theme-orbit-v28 .ov28-frame .shell-sidebar.ov28-side .shell-sidebar__panel,
+html.theme-orbit-v28 .ov28-frame .shell-sidebar.ov28-side .shell-sidebar__panel:hover,
+html.theme-orbit-v28 .ov28-frame .shell-sidebar.ov28-side .shell-sidebar__panel:focus-within,
+html.theme-orbit-v28 .ov28-frame .shell-sidebar.ov28-side .shell-sidebar__panel.has-popout {
+  position: relative !important;
+  inset: auto !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  height: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  padding: 0.7rem 0.75rem 0.7rem 0.9rem !important;
+  overflow: hidden !important;
+}
+
+html.theme-orbit-v28 .ov28-frame .shell-sidebar.ov28-side .ambient-brand-watermark {
+  display: none !important;
+}
+
+/* Botão circular na borda da sidebar (idêntico ao .side-toggle do Orbit v28) */
+html.theme-orbit-v28 .ov28-side-toggle {
+  position: absolute;
+  top: 1.55rem;
+  right: -0.95rem;
+  z-index: 12;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  border: 0;
+  background: var(--ov-card);
+  color: var(--ov-ink);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 6px 14px -4px rgb(20 60 50 / 0.35), 0 0 0 4px rgba(255, 255, 255, 0.28);
+  transition: transform 0.35s var(--ov-spring), background-color 0.2s, color 0.2s;
+}
+html.theme-orbit-v28 .ov28-side-toggle:hover {
+  transform: scale(1.08);
+}
+html.theme-orbit-v28 .ov28-frame.is-collapsed .ov28-side-toggle svg {
+  transform: rotate(180deg);
+}
+html.theme-orbit-v28 .ov28-side-toggle svg {
+  transition: transform 0.45s var(--ov-spring);
+}
+
+/* Cabeçalho de marca na sidebar (expandido) */
+html.theme-orbit-v28 .ov28-frame:not(.is-collapsed) .ov28-side .shell-sidebar__brand,
+html.theme-orbit-v28 .ov28-frame:not(.is-collapsed) .ov28-side .shell-sidebar__panel:hover .shell-sidebar__brand {
+  border-bottom: 0 !important;
+  min-height: auto !important;
+  justify-content: flex-start !important;
+  padding: 0.5rem 0.35rem 0.85rem !important;
+  gap: 0.72rem !important;
+  background: transparent !important;
+}
+html.theme-orbit-v28 .ov28-side .shell-sidebar__logo {
+  width: 2.35rem !important;
+  height: 2.35rem !important;
+  flex: 0 0 2.35rem !important;
+  border-radius: 999px !important;
+  background: #ffffff !important;
+  border: 0 !important;
+  padding: 2px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16) !important;
+}
+html.theme-orbit-v28 .ov28-frame:not(.is-collapsed) .ov28-side :is(
+  .shell-sidebar__brand-copy,
+  .shell-nav-section__label,
+  .shell-nav-item__label,
+  .shell-sidebar__status-label,
+  .shell-sidebar__status-detail,
+  .shell-sidebar__last-sync,
+  .shell-sidebar__version
+) {
+  max-width: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+html.theme-orbit-v28 .ov28-side .shell-sidebar__brand-name {
+  font-size: 0.98rem !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.01em !important;
+  color: var(--ov-on-frame) !important;
+  line-height: 1.15 !important;
+}
+html.theme-orbit-v28 .ov28-side .shell-sidebar__brand-subtitle {
+  font-size: 0.68rem !important;
+  font-weight: 500 !important;
+  color: var(--ov-on-frame-muted) !important;
+}
+
+/* Navegação agrupada */
+html.theme-orbit-v28 .ov28-side .shell-sidebar__nav {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 0.1rem 0.1rem 0.5rem !important;
+  scrollbar-width: none;
+}
+html.theme-orbit-v28 .ov28-side .shell-sidebar__nav::-webkit-scrollbar {
+  display: none;
+}
+
+html.theme-orbit-v28 .ov28-frame:not(.is-collapsed) .ov28-side .shell-nav-section,
+html.theme-orbit-v28 .ov28-frame:not(.is-collapsed) .ov28-side .shell-nav-section.is-current-section,
+html.theme-orbit-v28 .ov28-frame:not(.is-collapsed) .ov28-side .shell-sidebar__panel:hover .shell-nav-section {
+  width: 100% !important;
+  min-height: auto !important;
+  justify-content: flex-start !important;
+  margin: 0.85rem 0 0.25rem !important;
+  padding: 0 0.65rem !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+html.theme-orbit-v28 .ov28-frame:not(.is-collapsed) .ov28-side .shell-nav-section:first-child {
+  margin-top: 0.2rem !important;
+}
+html.theme-orbit-v28 .ov28-side .shell-nav-section__label {
+  font-size: 0.62rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+  color: rgba(255, 255, 255, 0.72) !important;
+}
+html.theme-orbit-v28 .ov28-side .shell-nav-section__marker {
+  display: none !important;
+}
+
+html.theme-orbit-v28 .ov28-frame:not(.is-collapsed) .ov28-side .shell-nav-item,
+html.theme-orbit-v28 .ov28-frame:not(.is-collapsed) .ov28-side .shell-sidebar__panel:hover .shell-nav-item {
+  width: 100% !important;
+  min-height: 2.35rem !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 0.68rem !important;
+  padding: 0.52rem 0.72rem !important;
+  margin: 0 0 0.16rem !important;
+  border-radius: 0.85rem !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: rgba(255, 255, 255, 0.92) !important;
+  font-size: 0.8rem !important;
+  font-weight: 500 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  transition: background-color 0.22s var(--ov-out), color 0.22s var(--ov-out), transform 0.28s var(--ov-spring), box-shadow 0.25s !important;
+  animation: ov28SlideIn 0.52s var(--ov-out) both;
+  animation-delay: calc(var(--i, 0) * 26ms);
+}
+html.theme-orbit-v28 .ov28-frame .ov28-side .shell-nav-item:hover:not(.is-active),
+html.theme-orbit-v28 .ov28-frame:not(.is-collapsed) .ov28-side .shell-nav-item:hover:not(.is-active) {
+  background: rgba(255, 255, 255, 0.16) !important;
+  color: #ffffff !important;
+  transform: translateX(2px);
+}
+html.theme-orbit-v28 .ov28-frame .ov28-side .shell-nav-item.is-active,
+html.theme-orbit-v28 .ov28-frame:not(.is-collapsed) .ov28-side .shell-nav-item.is-active,
+html.theme-orbit-v28 .ov28-frame:not(.is-collapsed) .ov28-side .shell-sidebar__panel:hover .shell-nav-item.is-active {
+  background: var(--ov-nav-active-bg) !important;
+  background-color: var(--ov-nav-active-bg) !important;
+  color: var(--ov-nav-active-ink) !important;
+  font-weight: 600 !important;
+  box-shadow: 0 10px 22px -10px rgba(14, 54, 42, 0.36) !important;
+}
+html.theme-orbit-v28 .ov28-frame .ov28-side .shell-nav-item.is-active .shell-nav-item__icon,
+html.theme-orbit-v28 .ov28-frame .ov28-side .shell-nav-item.is-active .shell-nav-item__chevron,
+html.theme-orbit-v28 .ov28-frame:not(.is-collapsed) .ov28-side .shell-nav-item.is-active .shell-nav-item__icon,
+html.theme-orbit-v28 .ov28-frame:not(.is-collapsed) .ov28-side .shell-nav-item.is-active .shell-nav-item__chevron {
+  color: var(--ov-green-3) !important;
+}
+html.theme-orbit-v28 .ov28-side .shell-nav-item__icon {
+  width: 1.25rem !important;
+  height: 1.25rem !important;
+  flex: 0 0 1.25rem !important;
+  display: grid !important;
+  place-items: center !important;
+  color: currentColor !important;
+}
+html.theme-orbit-v28 .ov28-side .shell-nav-item__icon svg {
+  width: 16px !important;
+  height: 16px !important;
+}
+html.theme-orbit-v28 .ov28-side .shell-nav-item__label {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  font-size: 0.79rem !important;
+  font-weight: inherit !important;
+  line-height: 1.25 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+html.theme-orbit-v28 .ov28-frame:not(.is-collapsed) .ov28-side .shell-nav-item__chevron {
+  width: 14px !important;
+  max-width: 14px !important;
+  opacity: 0.72 !important;
+}
+html.theme-orbit-v28 .ov28-side .shell-nav-item__badge {
+  position: static !important;
+  margin-left: auto !important;
+  min-width: 1.35rem !important;
+  width: auto !important;
+  height: 1.35rem !important;
+  padding: 0 0.38rem !important;
+  border-radius: 999px !important;
+  background: #c9342e !important;
+  color: #ffffff !important;
+  font-size: 0.66rem !important;
+  font-weight: 700 !important;
+  display: grid !important;
+  place-items: center !important;
+}
+
+/* Card de meta operacional na sidebar (como o "Q4 tokenization goal 68%" do Orbit) */
+html.theme-orbit-v28 .ov28-side .shell-sidebar__footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.16) !important;
+  padding: 0.7rem 0.2rem 0.15rem !important;
+  background: transparent !important;
+  color: var(--ov-on-frame) !important;
+}
+html.theme-orbit-v28 .ov28-goal {
+  padding: 0.72rem 0.85rem;
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  margin-bottom: 0.5rem;
+  transition: max-height 0.4s var(--ov-out), opacity 0.3s var(--ov-out), margin 0.3s, padding 0.3s;
+  overflow: hidden;
+}
+html.theme-orbit-v28 .ov28-goal-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 0.45rem;
+}
+html.theme-orbit-v28 .ov28-goal-bar {
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  overflow: hidden;
+  margin-bottom: 0.4rem;
+}
+html.theme-orbit-v28 .ov28-goal-bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #ffffff;
+  transform-origin: left center;
+  animation: ov28Grow 1.2s var(--ov-out) both;
+}
+html.theme-orbit-v28 .ov28-goal small {
+  display: block;
+  font-size: 0.66rem;
+  color: rgba(255, 255, 255, 0.88);
+}
+html.theme-orbit-v28 .ov28-frame:not(.is-collapsed) .ov28-side .shell-sidebar__status-line,
+html.theme-orbit-v28 .ov28-frame:not(.is-collapsed) .ov28-side .shell-sidebar__panel:hover .shell-sidebar__status-line {
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0.2rem 0.3rem !important;
+  justify-content: flex-start !important;
+  gap: 0.45rem !important;
+}
+html.theme-orbit-v28 .ov28-side .shell-sidebar__status-line,
+html.theme-orbit-v28 .ov28-side .shell-sidebar__status-label,
+html.theme-orbit-v28 .ov28-side .shell-sidebar__status-detail,
+html.theme-orbit-v28 .ov28-side .shell-sidebar__last-sync,
+html.theme-orbit-v28 .ov28-side .shell-sidebar__version {
+  color: rgba(255, 255, 255, 0.86) !important;
+  font-size: 0.69rem !important;
+}
+
+/* Estado colapsado da sidebar (Compact sidebar — idêntico ao Orbit v28) */
+html.theme-orbit-v28 .ov28-profile-vertical {
+  display: none;
+}
+html.theme-orbit-v28 .ov28-frame.is-collapsed .ov28-side .shell-sidebar__panel {
+  padding: 0.7rem 0.45rem !important;
+}
+html.theme-orbit-v28 .ov28-frame.is-collapsed .ov28-side :is(
+  .shell-sidebar__brand-copy,
+  .shell-nav-label,
+  .shell-nav-section__label,
+  .shell-nav-item__label,
+  .shell-nav-item__chevron,
+  .shell-sidebar__status-label,
+  .shell-sidebar__status-detail,
+  .shell-sidebar__last-sync,
+  .shell-sidebar__version
+) {
+  display: none !important;
+}
+html.theme-orbit-v28 .ov28-frame.is-collapsed .ov28-goal {
+  max-height: 0;
+  opacity: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  margin-bottom: 0;
+  border-width: 0;
+}
+html.theme-orbit-v28 .ov28-frame.is-collapsed .ov28-side .shell-sidebar__brand,
+html.theme-orbit-v28 .ov28-frame.is-collapsed .ov28-side .shell-sidebar__panel:hover .shell-sidebar__brand {
+  justify-content: center !important;
+  min-height: auto !important;
+  border-bottom: 0 !important;
+  padding: 0.5rem 0 0.85rem !important;
+}
+html.theme-orbit-v28 .ov28-frame.is-collapsed .ov28-side .shell-nav-section,
+html.theme-orbit-v28 .ov28-frame.is-collapsed .ov28-side .shell-nav-section.is-current-section,
+html.theme-orbit-v28 .ov28-frame.is-collapsed .ov28-side .shell-sidebar__panel:hover .shell-nav-section {
+  width: 1.65rem !important;
+  height: 1px !important;
+  min-height: 1px !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, 0.24) !important;
+  box-shadow: none !important;
+  margin: 0.55rem auto !important;
+  padding: 0 !important;
+}
+html.theme-orbit-v28 .ov28-frame.is-collapsed .ov28-side .shell-nav-item,
+html.theme-orbit-v28 .ov28-frame.is-collapsed .ov28-side .shell-sidebar__panel:hover .shell-nav-item {
+  width: 2.65rem !important;
+  height: 2.65rem !important;
+  min-height: 2.65rem !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  margin: 0.14rem auto !important;
+  border: 0 !important;
+  border-radius: 0.85rem !important;
+  gap: 0 !important;
+}
+html.theme-orbit-v28 .ov28-frame.is-collapsed .ov28-side .shell-nav-item__badge {
+  position: absolute !important;
+  top: 2px !important;
+  right: 2px !important;
+  min-width: 1.05rem !important;
+  height: 1.05rem !important;
+  padding: 0 0.22rem !important;
+  font-size: 0.58rem !important;
+}
+html.theme-orbit-v28 .ov28-frame.is-collapsed .ov28-side .shell-sidebar__status-line {
+  justify-content: center !important;
+  width: 100% !important;
+  margin: 0.2rem 0 0 !important;
+  padding: 0 !important;
+}
+html.theme-orbit-v28 .ov28-frame.is-collapsed .ov28-profile-vertical {
+  display: block;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  margin: 0.5rem auto 0.2rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+/* Painel interno arredondado (.ov28-panel) */
+html.theme-orbit-v28 .ov28-panel {
+  background: var(--ov-panel) !important;
+  border-radius: var(--ov-r-panel) !important;
+  box-shadow: var(--ov-sh-panel) !important;
+  color: var(--ov-ink) !important;
+  overflow: hidden !important;
+  position: relative;
+}
+html.theme-orbit-v28 .ov28-panel > .ambient-brand-watermark {
+  display: none !important;
+}
+
+/* Cabeçalho interno Orbit */
+html.theme-orbit-v28 .ov28-panel .shell-header.ov28-header {
+  background: transparent !important;
+  border-bottom: 0 !important;
+  padding: 1.3rem clamp(1.1rem, 2.2vw, 2rem) 0.65rem !important;
+  gap: 0.85rem !important;
+  box-shadow: none !important;
+}
+
+html.theme-orbit-v28 .ov28-page-title {
+  margin: 0;
+  font-size: clamp(1.12rem, 1.65vw, 1.72rem) !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.025em !important;
+  line-height: 1.18 !important;
+  color: var(--ov-ink) !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+html.theme-orbit-v28 .ov28-word {
+  display: inline-block;
+  animation: ov28WordIn 0.72s var(--ov-out) both;
+  animation-delay: calc(var(--i, 0) * 55ms);
+}
+html.theme-orbit-v28 .ov28-page-sub {
+  margin: 0.2rem 0 0;
+  font-size: 0.78rem !important;
+  font-weight: 500 !important;
+  color: var(--ov-muted) !important;
+}
+html.theme-orbit-v28 .ov28-page-sub b {
+  font-weight: 600;
+  color: var(--ov-ink-2);
+}
+
+/* Botões do cabeçalho estilo Orbit */
+html.theme-orbit-v28 .ov28-header :is(
+  .shell-cmd-trigger,
+  .shell-header__icon-button,
+  .shell-header__theme-button,
+  .shell-header__closed-button,
+  .shell-header__notification > button
+) {
+  background: var(--ov-card) !important;
+  color: var(--ov-ink) !important;
+  border: 1px solid var(--ov-line) !important;
+  border-radius: 0.9rem !important;
+  min-height: 2.45rem;
+  min-width: 2.45rem;
+  padding: 0 0.75rem !important;
+  box-shadow: var(--ov-sh-card) !important;
+  transition: transform 0.25s var(--ov-spring), border-color 0.2s, background-color 0.2s !important;
+}
+html.theme-orbit-v28 .ov28-header :is(
+  .shell-cmd-trigger,
+  .shell-header__icon-button,
+  .shell-header__theme-button,
+  .shell-header__closed-button,
+  .shell-header__notification > button
+):hover {
+  transform: translateY(-1px);
+  border-color: color-mix(in srgb, var(--ov-teal) 45%, var(--ov-line)) !important;
+}
+html.theme-orbit-v28 .ov28-header .shell-header__notification .bg-red-500 {
+  background-color: #c53030 !important; /* AA 5.5:1 com #ffffff */
+  color: #ffffff !important;
+}
+html.theme-orbit-v28 .ov28-header .shell-cmd-trigger__kbd {
+  background: var(--ov-soft) !important;
+  color: var(--ov-muted) !important;
+  border: 1px solid var(--ov-line) !important;
+  border-radius: 0.45rem;
+  padding: 1px 6px;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+html.theme-orbit-v28 .ov28-header button.shell-header__sync-button {
+  background: var(--ov-teal-btn) !important;
+  color: #ffffff !important;
+  border: 0 !important;
+  border-radius: 0.9rem !important;
+  min-height: 2.45rem;
+  padding: 0 1rem !important;
+  font-weight: 600 !important;
+  box-shadow: 0 8px 18px -8px color-mix(in srgb, var(--ov-teal-btn) 75%, transparent) !important;
+  transition: transform 0.25s var(--ov-spring), filter 0.2s !important;
+}
+html.theme-orbit-v28 .ov28-header button.shell-header__sync-button:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+}
+html.theme-orbit-v28 .ov28-header button.shell-header__sync-button * {
+  color: #ffffff !important;
+}
+html.theme-orbit-v28 .ov28-header .sync-freshness {
+  background: var(--ov-card) !important;
+  color: var(--ov-muted) !important;
+  border: 1px solid var(--ov-line) !important;
+  border-radius: 0.9rem !important;
+  padding: 0.4rem 0.75rem !important;
+}
+
+/* Área principal de rolagem */
+html.theme-orbit-v28 .ov28-panel main {
+  background: transparent !important;
+  padding: 0.5rem clamp(1.1rem, 2.2vw, 2rem) 3.5rem !important;
+  scroll-behavior: smooth;
+}
+
+/* ── 4. Pastas Flutuantes de Ordens (.ov28-shelf, .ov28-file, .ov28-peek, .ov28-modal) ── */
+html.theme-orbit-v28 .ov28-shelf {
+  margin-bottom: 1.4rem;
+  padding: 1rem 1.2rem 1.3rem;
+  border-radius: var(--ov-r-card);
+  background: color-mix(in srgb, var(--ov-card) 58%, var(--ov-panel));
+  border: 1px solid var(--ov-line);
+  transition: padding 0.3s var(--ov-out);
+}
+html.theme-orbit-v28 .ov28-shelf.is-minimized {
+  padding-bottom: 0.95rem;
+}
+
+html.theme-orbit-v28 .ov28-shelf__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+html.theme-orbit-v28 .ov28-shelf__title {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-width: 0;
+}
+html.theme-orbit-v28 .ov28-shelf__icon {
+  width: 2.15rem;
+  height: 2.15rem;
+  border-radius: 0.75rem;
+  background: var(--ov-green-soft);
+  color: var(--ov-green-3);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+html.theme-orbit-v28 .ov28-shelf__title h2 {
+  margin: 0;
+  font-size: 0.96rem !important;
+  font-weight: 600 !important;
+  color: var(--ov-ink) !important;
+}
+html.theme-orbit-v28 .ov28-shelf__title p {
+  margin: 0.1rem 0 0;
+  font-size: 0.74rem !important;
+  font-weight: 500;
+  color: var(--ov-muted) !important;
+}
+html.theme-orbit-v28 .ov28-shelf__title p b {
+  color: var(--ov-ink);
+  font-variant-numeric: tabular-nums;
+}
+html.theme-orbit-v28 .ov28-shelf__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+/* Botões utilitários Orbit */
+html.theme-orbit-v28 .ov28-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border-radius: 0.78rem;
+  padding: 0.55rem 0.95rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.25s var(--ov-spring), background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+html.theme-orbit-v28 .ov28-btn:hover {
+  transform: translateY(-1px);
+}
+html.theme-orbit-v28 .ov28-btn--sm {
+  padding: 0.42rem 0.78rem;
+  font-size: 0.74rem;
+}
+html.theme-orbit-v28 .ov28-btn--ghost {
+  background: var(--ov-card);
+  border-color: var(--ov-line);
+  color: var(--ov-ink-2);
+}
+html.theme-orbit-v28 .ov28-btn--ghost:hover {
+  background: var(--ov-soft);
+  color: var(--ov-ink);
+}
+html.theme-orbit-v28 .ov28-btn--teal {
+  background: var(--ov-teal-btn);
+  color: #ffffff;
+  box-shadow: 0 8px 18px -8px color-mix(in srgb, var(--ov-teal-btn) 75%, transparent);
+}
+html.theme-orbit-v28 .ov28-btn--teal:hover {
+  filter: brightness(1.08);
+}
+
+/* Grade de pastas com geometria exata Orbit v28 e folga superior para a pasta flutuante */
+html.theme-orbit-v28 .ov28-lf-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2.15rem 1.15rem;
+  margin-top: 2.45rem;
+  padding-top: 0.45rem;
+}
+
+html.theme-orbit-v28 .ov28-folder-slot {
+  position: relative;
+  min-width: 0;
+  animation: ov28CardIn 0.65s var(--ov-out) both;
+  animation-delay: calc(var(--d, 0) * 65ms);
+}
+
+/* Contorno tracejado quando a pasta está flutuando elevada (.slot) */
+html.theme-orbit-v28 .ov28-slot-outline {
+  position: absolute;
+  inset: 0;
+  border: 1.5px dashed var(--ov-slot-dash);
+  border-radius: 0 1.2rem 1.2rem 1.2rem;
+  pointer-events: none;
+}
+html.theme-orbit-v28 .ov28-slot-outline::before {
+  content: '';
+  position: absolute;
+  left: -1.5px;
+  top: -0.95rem;
+  width: 46%;
+  height: 0.95rem;
+  border: 1.5px dashed var(--ov-slot-dash);
+  border-bottom: 0;
+  border-radius: 0.85rem 0.85rem 0 0;
+}
+
+/* Pasta individual (.file + .file-tab + filete côncavo ::after) */
+html.theme-orbit-v28 .ov28-file {
+  --fc: var(--ov-card);
+  position: relative;
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  filter: drop-shadow(0 10px 22px rgb(24 60 48 / 0.11));
+  transition: transform 0.42s var(--ov-spring), filter 0.35s var(--ov-out);
+}
+html.theme-orbit-v28.theme-orbit-v28-dark .ov28-file {
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.46));
+}
+html.theme-orbit-v28 .ov28-file--cream {
+  --fc: var(--ov-cream);
+}
+
+html.theme-orbit-v28 .ov28-file-tab {
+  position: absolute;
+  left: 0;
+  top: -0.92rem;
+  width: 46%;
+  height: 0.98rem;
+  border-radius: 0.85rem 0.85rem 0 0;
+  background: var(--fc);
+}
+html.theme-orbit-v28 .ov28-file-tab::after {
+  content: '';
+  position: absolute;
+  left: calc(100% - 0.5px);
+  bottom: 0;
+  width: 0.9rem;
+  height: 0.9rem;
+  background: radial-gradient(circle at 100% 0, transparent 0.9rem, var(--fc) calc(0.9rem + 0.6px));
+}
+
+html.theme-orbit-v28 .ov28-file-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+  padding: 0.95rem 1.05rem;
+  border-radius: 0 1.2rem 1.2rem 1.2rem;
+  background: var(--fc);
+  border: 1px solid var(--ov-line);
+  border-top-color: transparent;
+  color: var(--ov-ink);
+  min-height: 8.6rem;
+}
+
+html.theme-orbit-v28 .ov28-file:hover {
+  transform: translateY(-5px);
+  filter: drop-shadow(0 16px 26px rgb(20 50 45 / 0.18));
+}
+
+/* Pasta em destaque flutuando e balançando suavemente (.is-lifted + bob 3.4s) */
+html.theme-orbit-v28 .ov28-file.is-lifted {
+  z-index: 4;
+  transform: translate(0.55rem, -1.15rem) rotate(3.2deg);
+  filter: drop-shadow(0 20px 26px rgb(20 50 45 / 0.22));
+  animation: ov28Bob 3.4s ease-in-out 0.8s infinite;
+}
+html.theme-orbit-v28.theme-orbit-v28-dark .ov28-file.is-lifted {
+  filter: drop-shadow(0 20px 28px rgba(0, 0, 0, 0.65));
+}
+html.theme-orbit-v28 .ov28-file.is-lifted:hover {
+  transform: translate(0.55rem, -1.45rem) rotate(1.5deg);
+}
+
+html.theme-orbit-v28 .ov28-file-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: var(--ov-muted);
+}
+html.theme-orbit-v28 .ov28-file-access {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-weight: 600;
+  color: var(--ov-ink-2);
+}
+html.theme-orbit-v28 .ov28-file h4 {
+  margin: 0.1rem 0 0;
+  font-size: 0.92rem !important;
+  font-weight: 600 !important;
+  line-height: 1.25;
+  color: var(--ov-ink) !important;
+}
+html.theme-orbit-v28 .ov28-file-lender {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--ov-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Badges Orbit */
+html.theme-orbit-v28 .ov28-badge {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.66rem;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+html.theme-orbit-v28 .ov28-badge--pending {
+  background: var(--ov-badge-pending-bg);
+  color: var(--ov-badge-pending-ink);
+}
+html.theme-orbit-v28 .ov28-badge--review {
+  background: var(--ov-badge-review-bg);
+  color: var(--ov-badge-review-ink);
+}
+html.theme-orbit-v28 .ov28-badge--closed {
+  background: var(--ov-badge-closed-bg);
+  color: var(--ov-badge-closed-ink);
+}
+html.theme-orbit-v28 .ov28-badge--late {
+  background: var(--ov-badge-late-bg);
+  color: var(--ov-badge-late-ink);
+}
+
+html.theme-orbit-v28 .ov28-file-foot {
+  margin-top: auto;
+  padding-top: 0.45rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+html.theme-orbit-v28 .ov28-bar {
+  flex: 1;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--ov-soft-2);
+  overflow: hidden;
+}
+html.theme-orbit-v28 .ov28-bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--ov-teal), var(--ov-green));
+  transform-origin: left center;
+  animation: ov28Grow 1s var(--ov-out) both;
+}
+html.theme-orbit-v28 .ov28-bar--lg {
+  height: 8px;
+}
+html.theme-orbit-v28 .ov28-file-count {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--ov-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Pasta espiando no canto inferior direito (.ov28-peek — assinatura do Orbit v28) */
+html.theme-orbit-v28 .ov28-peek {
+  --fc: var(--ov-cream);
+  position: fixed;
+  right: 2.2rem;
+  bottom: -4.2rem;
+  z-index: 35;
+  width: 12.6rem;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  rotate: -7deg;
+  transform-origin: 30% 100%;
+  filter: drop-shadow(0 16px 26px rgb(20 50 45 / 0.22));
+  transition: rotate 0.55s var(--ov-spring), translate 0.55s var(--ov-spring), filter 0.35s;
+}
+html.theme-orbit-v28 .ov28-peek:hover,
+html.theme-orbit-v28 .ov28-peek:focus-visible {
+  rotate: -2deg;
+  translate: 0 -3.2rem;
+  outline: none;
+}
+html.theme-orbit-v28 .ov28-peek .ov28-file-body {
+  min-height: 7.4rem;
+  padding: 0.85rem 0.95rem;
+}
+html.theme-orbit-v28 .ov28-peek strong {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ov-ink);
+  line-height: 1.2;
+}
+html.theme-orbit-v28 .ov28-peek small {
+  font-size: 0.7rem;
+  color: var(--ov-muted);
+}
+
+/* Modal de abertura da pasta (.ov28-modal — idêntico ao Orbit v28) */
+html.theme-orbit-v28 .ov28-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9995;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  background: rgb(22 44 38 / 0.36);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  animation: ov28FadeIn 0.24s var(--ov-out) both;
+}
+html.theme-orbit-v28.theme-orbit-v28-dark .ov28-modal {
+  background: rgba(5, 11, 14, 0.68);
+}
+
+html.theme-orbit-v28 .ov28-modal-card {
+  width: min(35rem, 100%);
+  max-height: min(86vh, 44rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  padding: 1.6rem;
+  border-radius: 1.65rem;
+  background: var(--ov-card);
+  color: var(--ov-ink);
+  border: 1px solid var(--ov-line);
+  box-shadow: var(--ov-sh-lift);
+  animation: ov28ModalIn 0.45s var(--ov-spring) both;
+  overflow: hidden;
+}
+
+html.theme-orbit-v28 .ov28-fd-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+html.theme-orbit-v28 .ov28-fd-scope {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ov-muted);
+  margin-bottom: 0.3rem;
+}
+html.theme-orbit-v28 .ov28-fd-head h3 {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--ov-ink);
+}
+html.theme-orbit-v28 .ov28-fd-head p {
+  margin: 0.2rem 0 0;
+  font-size: 0.8rem;
+  color: var(--ov-muted);
+}
+html.theme-orbit-v28 .ov28-modal-close {
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 999px;
+  border: 1px solid var(--ov-line);
+  background: var(--ov-soft);
+  color: var(--ov-ink-2);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.25s var(--ov-spring), background-color 0.2s;
+}
+html.theme-orbit-v28 .ov28-modal-close:hover {
+  transform: rotate(90deg);
+  background: var(--ov-soft-2);
+}
+
+html.theme-orbit-v28 .ov28-fd-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+html.theme-orbit-v28 .ov28-fd-stat {
+  padding: 0.72rem 0.85rem;
+  border-radius: 0.95rem;
+  background: var(--ov-soft);
+  border: 1px solid var(--ov-line);
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+}
+html.theme-orbit-v28 .ov28-fd-stat > span:first-child {
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: var(--ov-muted);
+}
+html.theme-orbit-v28 .ov28-fd-stat strong {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ov-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+html.theme-orbit-v28 .ov28-fd-progress {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+html.theme-orbit-v28 .ov28-fd-progress strong {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ov-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+html.theme-orbit-v28 .ov28-fd-docs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  overflow-y: auto;
+  max-height: 17.5rem;
+}
+html.theme-orbit-v28 .ov28-fd-docs li {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.65rem 0.8rem;
+  border-radius: 0.9rem;
+  background: var(--ov-panel);
+  border: 1px solid var(--ov-line);
+  animation: ov28RowIn 0.42s var(--ov-out) both;
+  animation-delay: calc(var(--i, 0) * 42ms + 110ms);
+}
+html.theme-orbit-v28 .ov28-fd-doc-icon {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.6rem;
+  background: var(--ov-teal-soft);
+  color: var(--ov-teal);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+html.theme-orbit-v28 .ov28-fd-doc-copy {
+  flex: 1;
+  min-width: 0;
+}
+html.theme-orbit-v28 .ov28-fd-doc-copy strong {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ov-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+html.theme-orbit-v28 .ov28-fd-doc-copy small {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--ov-muted);
+}
+html.theme-orbit-v28 .ov28-fd-empty {
+  justify-content: center;
+  color: var(--ov-muted);
+  font-size: 0.8rem;
+}
+
+html.theme-orbit-v28 .ov28-fd-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  padding-top: 0.25rem;
+}
+
+/* ── 5. Configurações → Aparência (.ov28-set — idêntico ao Dashboard v28) ──── */
+html.theme-orbit-v28 .ov28-set-page-sub {
+  margin: 0 0 1.15rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--ov-muted);
+}
+
+html.theme-orbit-v28 .ov28-set {
+  display: grid;
+  grid-template-columns: 15.5rem minmax(0, 1fr);
+  gap: 1.4rem;
+  align-items: start;
+}
+
+html.theme-orbit-v28 .ov28-set-nav {
+  position: sticky;
+  top: 0.5rem;
+  padding: 0.6rem;
+  border-radius: var(--ov-r-card);
+  background: var(--ov-card);
+  border: 1px solid var(--ov-line);
+  box-shadow: var(--ov-sh-card);
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+html.theme-orbit-v28 .ov28-set-nav-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.72rem;
+  padding: 0.7rem 0.8rem;
+  border-radius: 0.95rem;
+  border: 1px solid transparent;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.22s var(--ov-out), border-color 0.22s, transform 0.25s var(--ov-spring);
+}
+html.theme-orbit-v28 .ov28-set-nav-item:hover:not(.is-active) {
+  background: var(--ov-soft);
+}
+html.theme-orbit-v28 .ov28-set-nav-item.is-active {
+  background: var(--ov-green-soft);
+  border-color: color-mix(in srgb, var(--ov-green) 36%, transparent);
+}
+html.theme-orbit-v28 .ov28-set-nav-icon {
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 0.65rem;
+  background: var(--ov-soft);
+  color: var(--ov-muted);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+html.theme-orbit-v28 .ov28-set-nav-item.is-active .ov28-set-nav-icon {
+  background: var(--ov-card);
+  color: var(--ov-green-3);
+}
+html.theme-orbit-v28 .ov28-set-nav-copy strong {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ov-ink);
+}
+html.theme-orbit-v28 .ov28-set-nav-copy small {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: var(--ov-muted);
+}
+
+html.theme-orbit-v28 .ov28-set-body {
+  min-width: 0;
+  animation: ov28CardIn 0.45s var(--ov-out) both;
+}
+
+html.theme-orbit-v28 .ov28-set-card {
+  padding: 1.55rem 1.75rem 1.75rem;
+  border-radius: var(--ov-r-card);
+  background: var(--ov-card);
+  border: 1px solid var(--ov-line);
+  box-shadow: var(--ov-sh-card);
+}
+
+html.theme-orbit-v28 .ov28-set-section-head h3 {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--ov-ink);
+}
+html.theme-orbit-v28 .ov28-set-section-head p {
+  margin: 0.2rem 0 0.95rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--ov-muted);
+}
+
+html.theme-orbit-v28 .ov28-set-divider {
+  border: 0;
+  border-top: 1px solid var(--ov-line);
+  margin: 1.35rem 0;
+}
+
+/* Segmented control com pílula deslizante spring */
+html.theme-orbit-v28 .ov28-segmented {
+  position: relative;
+  display: inline-grid;
+  padding: 0.25rem;
+  border-radius: 0.9rem;
+  background: var(--ov-soft);
+  border: 1px solid var(--ov-line);
+  min-width: min(100%, 21rem);
+}
+html.theme-orbit-v28 .ov28-segmented--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+html.theme-orbit-v28 .ov28-segmented--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+html.theme-orbit-v28 .ov28-segmented-pill {
+  position: absolute;
+  top: 0.25rem;
+  bottom: 0.25rem;
+  left: 0.25rem;
+  border-radius: 0.68rem;
+  background: var(--ov-card);
+  box-shadow: 0 3px 10px -2px rgba(20, 50, 45, 0.16);
+  transition: transform 0.48s var(--ov-spring), width 0.48s var(--ov-spring);
+  pointer-events: none;
+}
+html.theme-orbit-v28 .ov28-segmented button {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.48rem 0.9rem;
+  border: 0;
+  background: transparent;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ov-muted);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+html.theme-orbit-v28 .ov28-segmented button.is-on {
+  color: var(--ov-ink);
+}
+
+/* Preview strip de escala (Display size preview) */
+html.theme-orbit-v28 .ov28-set-preview {
+  margin-top: 0.95rem;
+  padding: 0.9rem 1.05rem;
+  border-radius: 0.95rem;
+  background: var(--ov-soft);
+  border: 1px solid var(--ov-line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+html.theme-orbit-v28 .ov28-set-preview-bars {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+html.theme-orbit-v28 .ov28-set-preview-bar {
+  display: block;
+  width: 8.5rem;
+  height: 0.65rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ov-green) 42%, var(--ov-card));
+}
+html.theme-orbit-v28 .ov28-set-preview-bar.is-short {
+  width: 4.5rem;
+  background: var(--ov-soft-2);
+}
+html.theme-orbit-v28 .ov28-set-preview-chip {
+  padding: 0.35rem 0.65rem;
+  border-radius: 0.65rem;
+  background: var(--ov-card);
+  border: 1px solid var(--ov-line);
+  box-shadow: var(--ov-sh-card);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ov-ink);
+}
+
+/* Linhas de Movimento & Layout + Switch Orbit */
+html.theme-orbit-v28 .ov28-set-rows {
+  display: flex;
+  flex-direction: column;
+}
+html.theme-orbit-v28 .ov28-set-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--ov-line);
+}
+html.theme-orbit-v28 .ov28-set-row:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+html.theme-orbit-v28 .ov28-set-row strong {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ov-ink);
+}
+html.theme-orbit-v28 .ov28-set-row > div > span {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.74rem;
+  color: var(--ov-muted);
+}
+
+html.theme-orbit-v28 .ov28-switch {
+  position: relative;
+  width: 2.45rem;
+  height: 1.4rem;
+  border-radius: 999px;
+  border: 0;
+  padding: 0.2rem;
+  background: var(--ov-soft-2);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.28s var(--ov-out);
+}
+html.theme-orbit-v28 .ov28-switch.is-on {
+  background: var(--ov-green);
+}
+html.theme-orbit-v28 .ov28-switch-thumb {
+  display: block;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  transition: transform 0.35s var(--ov-spring);
+}
+html.theme-orbit-v28 .ov28-switch.is-on .ov28-switch-thumb {
+  transform: translateX(1.05rem);
+}
+
+/* Atalhos de teclado */
+html.theme-orbit-v28 .ov28-set-keys {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+html.theme-orbit-v28 .ov28-set-keys li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.68rem 0;
+  border-bottom: 1px solid var(--ov-line);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--ov-ink-2);
+}
+html.theme-orbit-v28 .ov28-set-keys li:last-child {
+  border-bottom: 0;
+}
+html.theme-orbit-v28 .ov28-set-keys kbd {
+  padding: 0.22rem 0.55rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--ov-line);
+  border-bottom-width: 2px;
+  background: var(--ov-soft);
+  color: var(--ov-ink);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+/* ── 6. Superfícies Globais & Popovers (Claro & Escuro Auditado) ──────────── */
+html.theme-orbit-v28 :is(.shell-theme-picker, .shell-sidebar__popup, .cmd-palette__panel) {
+  background: var(--ov-card) !important;
+  color: var(--ov-ink) !important;
+  border: 1px solid var(--ov-line) !important;
+  border-radius: var(--ov-r-card) !important;
+  box-shadow: var(--ov-sh-pop) !important;
+}
+html.theme-orbit-v28 .shell-theme-picker__heading {
+  color: var(--ov-muted) !important;
+  border-bottom: 1px solid var(--ov-line) !important;
+}
+html.theme-orbit-v28 .shell-theme-option {
+  color: var(--ov-ink) !important;
+}
+html.theme-orbit-v28 .shell-theme-option:hover {
+  background: var(--ov-soft) !important;
+}
+html.theme-orbit-v28 .shell-theme-option__label {
+  color: var(--ov-ink) !important;
+}
+html.theme-orbit-v28 .shell-theme-option__description {
+  color: var(--ov-muted) !important;
+}
+html.theme-orbit-v28 .shell-header__notification [role='dialog'],
+html.theme-orbit-v28 .shell-header__notification .rounded-2xl {
+  background: var(--ov-card) !important;
+  color: var(--ov-ink) !important;
+  border: 1px solid var(--ov-line) !important;
+  border-radius: var(--ov-r-card) !important;
+  box-shadow: var(--ov-sh-pop) !important;
+}
+
+/* Cards genéricos Tailwind + preservação do iframe PIMS branco */
+html.theme-orbit-v28 .ov28-page :is(
+  .card, .glass-card, .dashboard-panel, .dashboard-kpi, .dashboard-equipment-card,
+  .bg-white, .rounded-2xl.shadow-sm, .rounded-xl.shadow-sm, .rounded-xl.shadow-md, .rounded-2xl.shadow-md
+):not(.gv8-iframe-frame):not(.gv8-iframe-frame *):not(.lavagem-premium-tabs button) {
+  background-color: var(--ov-card) !important;
+  border-color: var(--ov-line) !important;
+  box-shadow: var(--ov-sh-card) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+html.theme-orbit-v28 .ov28-page :is(.card, .glass-card, .dashboard-panel, .rounded-2xl):not(.gv8-iframe-frame) {
+  border-radius: var(--ov-r-card) !important;
+}
+
+/* Portal externo Gestão de Ordens preservado em branco */
+html.theme-orbit-v28 .ov28-page .gv8-iframe-frame,
+html.theme-orbit-v28 .ov28-page .gv8-iframe-frame iframe {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  border: 1px solid var(--ov-line) !important;
+  border-radius: var(--ov-r-card) !important;
+  color-scheme: light !important;
+}
+
+html.theme-orbit-v28 .ov28-page :is(.bg-gray-50, .bg-slate-50, .bg-gray-100, .bg-slate-100):not(.gv8-iframe-frame) {
+  background-color: var(--ov-soft) !important;
+}
+html.theme-orbit-v28 .ov28-page :is(.bg-gray-200, .bg-slate-200) {
+  background-color: var(--ov-soft-2) !important;
+}
+html.theme-orbit-v28 .ov28-page :is(.text-gray-900, .text-gray-800, .text-slate-900, .text-slate-800, .text-slate-700) {
+  color: var(--ov-ink) !important;
+}
+html.theme-orbit-v28 .ov28-page :is(.text-gray-700, .text-gray-600, .text-slate-600) {
+  color: var(--ov-ink-2) !important;
+}
+html.theme-orbit-v28 .ov28-page :is(.text-gray-500, .text-gray-400, .text-slate-500, .text-slate-400) {
+  color: var(--ov-muted) !important;
+}
+html.theme-orbit-v28 .ov28-page .text-gray-300 {
+  color: var(--ov-faint) !important;
+}
+html.theme-orbit-v28 .ov28-page :is(.border-gray-100, .border-gray-200, .border-gray-300, .border-gray-400, .border-slate-200, .border-green-200) {
+  border-color: var(--ov-line) !important;
+}
+
+/* Contraste WCAG AA em textos de status/alerta no Claro e no Escuro */
+html.theme-orbit-v28 .ov28-page .bg-red-500 {
+  background-color: #c53030 !important; /* AA 5.5:1 com #ffffff (Calendário & badges) */
+  color: #ffffff !important;
+}
+html.theme-orbit-v28 .ov28-page .bg-blue-500 {
+  background-color: #1d5ed8 !important; /* AA 5.6:1 com #ffffff (Calendário chips programados) */
+  color: #ffffff !important;
+}
+html.theme-orbit-v28.theme-orbit-v28-dark .ov28-page :is(div, span)[class*='bg-[var(--brand-green)]'] {
+  background-color: var(--ov-teal-btn) !important;
+  color: #ffffff !important;
+}
+html.theme-orbit-v28.theme-orbit-v28-dark .ov28-page :is(div, span)[class*='bg-[var(--brand-green)]'] * {
+  color: #ffffff !important;
+}
+html.theme-orbit-v28.theme-orbit-v28-dark .ov28-page :is([class*='text-white/25'], [class*='text-white/30'], [class*='text-white/40']) {
+  color: var(--ov-muted) !important;
+}
+html.theme-orbit-v28:not(.theme-orbit-v28-dark) .ov28-page .text-amber-600 {
+  color: #924c00 !important; /* AA 5.9:1 sobre branco */
+}
+html.theme-orbit-v28:not(.theme-orbit-v28-dark) .ov28-page .text-red-500 {
+  color: #b92b27 !important; /* AA 5.8:1 sobre branco */
+}
+html.theme-orbit-v28:not(.theme-orbit-v28-dark) .ov28-page :is(.text-green-600, .bg-green-50, .bg-green-50 *) {
+  color: #146b36 !important; /* AA 6.3:1 sobre #f0fdf4 */
+}
+html.theme-orbit-v28.theme-orbit-v28-dark .ov28-page .text-red-500 {
+  color: #ff948e !important; /* AA > 6.8:1 sobre superfícies escuras */
+}
+html.theme-orbit-v28.theme-orbit-v28-dark .ov28-page .text-amber-600 {
+  color: #fbd085 !important;
+}
+html.theme-orbit-v28.theme-orbit-v28-dark .ov28-page .text-green-600 {
+  color: #7ee39b !important;
+}
+html.theme-orbit-v28 .ov28-page .glass-input {
+  background: var(--ov-soft) !important;
+  background-color: var(--ov-soft) !important;
+  background-image: none !important;
+  border-color: var(--ov-line) !important;
+  color: var(--ov-ink) !important;
+}
+
+/* Badges Tailwind em modo escuro */
+html.theme-orbit-v28.theme-orbit-v28-dark .ov28-page :is(.bg-green-100, .bg-emerald-100, .bg-green-50, .bg-emerald-50) {
+  background-color: var(--status-encerrado-bg) !important;
+  color: var(--status-encerrado-text) !important;
+  border-color: var(--status-encerrado-border) !important;
+}
+html.theme-orbit-v28.theme-orbit-v28-dark .ov28-page :is(.bg-red-100, .bg-red-50, .bg-rose-100) {
+  background-color: var(--status-atrasado-bg) !important;
+  color: var(--status-atrasado-text) !important;
+  border-color: var(--status-atrasado-border) !important;
+}
+html.theme-orbit-v28.theme-orbit-v28-dark .ov28-page :is(.bg-amber-100, .bg-amber-50, .bg-yellow-100, .bg-yellow-50) {
+  background-color: var(--status-pendente-bg) !important;
+  color: var(--status-pendente-text) !important;
+  border-color: var(--status-pendente-border) !important;
+}
+html.theme-orbit-v28.theme-orbit-v28-dark .ov28-page :is(.bg-blue-100, .bg-blue-50, .bg-purple-100, .bg-purple-50) {
+  background-color: var(--status-programado-bg) !important;
+  color: var(--status-programado-text) !important;
+  border-color: var(--status-programado-border) !important;
+}
+
+/* Formulários & tabelas globais */
+html.theme-orbit-v28 .ov28-page :is(
+  input:not([type='checkbox']):not([type='radio']):not([type='range']),
+  select,
+  textarea
+) {
+  background-color: var(--ov-soft) !important;
+  color: var(--ov-ink) !important;
+  border: 1px solid var(--ov-line) !important;
+  border-radius: 0.78rem !important;
+  box-shadow: none !important;
+}
+html.theme-orbit-v28 .ov28-page :is(input, select, textarea):focus {
+  outline: none !important;
+  border-color: var(--ov-teal) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ov-teal) 18%, transparent) !important;
+}
+html.theme-orbit-v28 .ov28-page ::placeholder {
+  color: var(--ov-faint) !important;
+}
+html.theme-orbit-v28 .ov28-page :is(input[type='checkbox'], input[type='radio']) {
+  accent-color: var(--ov-green-3);
+}
+html.theme-orbit-v28.theme-orbit-v28-dark .ov28-page input[type='date'] {
+  color-scheme: dark;
+}
+
+/* ── 7. Central Gerencial (.bi-root) — Orbit Claro & Escuro ────────────────── */
+html.theme-orbit-v28 .bi-root,
+html.dark.theme-orbit-v28 .bi-root {
+  --bi-ink: var(--ov-ink) !important;
+  --bi-muted: var(--ov-muted) !important;
+  --bi-green: var(--ov-green-3) !important;
+  --bi-line: var(--ov-line) !important;
+  --bi-bg: transparent !important;
+  --bi-gold: var(--ov-orange) !important;
+  --text-primary: var(--ov-ink) !important;
+  --text-secondary: var(--ov-ink-2) !important;
+  --bg-card: var(--ov-card) !important;
+  --bg-primary: var(--ov-panel) !important;
+  --brand-green: var(--ov-green-3) !important;
+  background: transparent !important;
+  color: var(--ov-ink) !important;
+  padding: 0 !important;
+  font-family: var(--ov-font) !important;
+  color-scheme: inherit !important;
+}
+
+html.theme-orbit-v28 .bi-root :is(
+  .bi-header, .bi-filter-panel, .bi-kpi, .bi-chart-panel, .bi-panel,
+  .bi-table-wrap, .bi-empty-callout, .bi-loading, .bi-method-note, .bi-methodology,
+  .bi-source-line, .bi-footer
+) {
+  background: var(--ov-card) !important;
+  background-image: none !important;
+  color: var(--ov-ink) !important;
+  border: 1px solid var(--ov-line) !important;
+  border-radius: var(--ov-r-card) !important;
+  box-shadow: var(--ov-sh-card) !important;
+}
+html.theme-orbit-v28 .bi-root :is(.bi-header)::before,
+html.theme-orbit-v28 .bi-root :is(.bi-header)::after {
+  display: none !important;
+}
+html.theme-orbit-v28 .bi-root :is(.bi-brand h1, .bi-kpi > strong, .bi-chart-panel-header h3, .bi-panel-heading h2, .bi-loading h2, .bi-source-line strong, .bi-base-count, .bi-filter-bottom strong) {
+  color: var(--ov-ink) !important;
+}
+html.theme-orbit-v28 .bi-root :is(.bi-brand p, .bi-kpi span, .bi-kpi small, .bi-chart-panel-header p, .bi-loading p, .bi-source-line, .bi-field-label, .bi-filter-bottom, .bi-filter-bottom p, .bi-filter-summary span, .bi-presets span, .bi-period span) {
+  color: var(--ov-muted) !important;
+}
+html.theme-orbit-v28 .bi-root .bi-eyebrow {
+  color: var(--ov-green-3) !important;
+}
+html.theme-orbit-v28 .bi-root .bi-quality-flag {
+  color: var(--status-pendente-text) !important;
+}
+html.theme-orbit-v28 .bi-root :is(
+  .bi-heatmap-group-label,
+  .bi-heatmap-row > [role='columnheader'],
+  .bi-heatmap-row > span,
+  .bi-legend-item
+) {
+  color: var(--ov-muted) !important;
+}
+html.theme-orbit-v28.theme-orbit-v28-dark .bi-root .bi-heat-cell {
+  color: #eef5f7 !important;
+  border-color: var(--ov-line) !important;
+}
+html.theme-orbit-v28 .bi-root .bi-premium-label {
+  background: var(--ov-green-soft) !important;
+  color: var(--ov-green-3) !important;
+  border: 1px solid color-mix(in srgb, var(--ov-green) 32%, transparent) !important;
+  border-radius: 999px !important;
+}
+html.theme-orbit-v28 .bi-root :is(.bi-notice, .bi-notice-warning, .bi-filter-error) {
+  background: var(--status-pendente-bg) !important;
+  color: var(--ov-ink) !important;
+  border: 1px solid var(--status-pendente-border) !important;
+  border-radius: var(--ov-r-md) !important;
+}
+html.theme-orbit-v28 .bi-root :is(.bi-notice, .bi-notice-warning) :is(strong, svg) {
+  color: var(--ov-ink) !important;
+}
+html.theme-orbit-v28 .bi-root :is(.bi-notice, .bi-notice-warning) p {
+  color: var(--ov-ink-2) !important;
+}
+html.theme-orbit-v28 .bi-root .bi-search {
+  background: var(--ov-soft) !important;
+  border: 1px solid var(--ov-line) !important;
+  border-radius: 0.9rem !important;
+  color: var(--ov-muted) !important;
+}
+html.theme-orbit-v28 .bi-root .bi-search input {
+  background: transparent !important;
+  border: 0 !important;
+  color: var(--ov-ink) !important;
+}
+html.theme-orbit-v28 .bi-root :is(.bi-select-trigger, input[type='date'], input[type='number'], select) {
+  background: var(--ov-soft) !important;
+  color: var(--ov-ink) !important;
+  border: 1px solid var(--ov-line) !important;
+  border-radius: 0.78rem !important;
+}
+html.theme-orbit-v28 .bi-root :is(.bi-select-popover, .bi-tooltip) {
+  background: var(--ov-card) !important;
+  color: var(--ov-ink) !important;
+  border: 1px solid var(--ov-line) !important;
+  border-radius: var(--ov-r-md) !important;
+  box-shadow: var(--ov-sh-pop) !important;
+}
+html.theme-orbit-v28 .bi-root .bi-select-popover label {
+  color: var(--ov-ink) !important;
+}
+html.theme-orbit-v28 .bi-root .bi-button {
+  background: var(--ov-soft) !important;
+  color: var(--ov-ink) !important;
+  border: 1px solid var(--ov-line) !important;
+  border-radius: 0.82rem !important;
+}
+html.theme-orbit-v28 .bi-root .bi-button-primary,
+html.theme-orbit-v28 .bi-root .bi-button.is-active,
+html.theme-orbit-v28 .bi-root .bi-view-toolbar nav button[aria-pressed='true'] {
+  background: var(--ov-teal-btn) !important;
+  background-color: var(--ov-teal-btn) !important;
+  color: #ffffff !important;
+  border-color: transparent !important;
+}
+html.theme-orbit-v28 .bi-root :is(.bi-button-primary, .bi-view-toolbar nav button[aria-pressed='true']) * {
+  color: #ffffff !important;
+}
+html.theme-orbit-v28 .bi-root .bi-view-toolbar nav {
+  background: var(--ov-card) !important;
+  border: 1px solid var(--ov-line) !important;
+  border-radius: 0.95rem !important;
+}
+html.theme-orbit-v28 .bi-root .bi-view-toolbar nav button {
+  color: var(--ov-ink-2) !important;
+  background: transparent !important;
+}
+html.theme-orbit-v28 .bi-root :is(.bi-period-shortcuts button, .bi-presets button, .bi-filter-summary small) {
+  background: var(--ov-soft) !important;
+  color: var(--ov-ink-2) !important;
+  border: 1px solid var(--ov-line) !important;
+  border-radius: 999px !important;
+}
+html.theme-orbit-v28 .bi-root .bi-kpi:first-child {
+  background-color: var(--ov-frame-fallback) !important;
+  background-image: var(--ov-frame-bg) !important;
+  border-color: transparent !important;
+}
+html.theme-orbit-v28 .bi-root .bi-kpi:first-child,
+html.theme-orbit-v28 .bi-root .bi-kpi:first-child * {
+  color: #ffffff !important;
+}
+html.theme-orbit-v28 .bi-root table th {
+  background: var(--ov-soft) !important;
+  color: var(--ov-muted) !important;
+  border-color: var(--ov-line) !important;
+}
+html.theme-orbit-v28 .bi-root table td {
+  color: var(--ov-ink) !important;
+  border-color: var(--ov-line-2) !important;
+}
+
+/* ── 8. Lavagem & Lubrificação, Dashboard, Importar, Exportar & Modais ────── */
+html.theme-orbit-v28 .ov28-shell.app-shell--lub > div > main,
+html.dark.theme-orbit-v28 .ov28-shell.app-shell--lub > div > main,
+html.theme-orbit-v28 .lavagem-premium,
+html.dark.theme-orbit-v28 .lavagem-premium,
+html.theme-orbit-v28 .lavagem-premium .lavagem-premium-body,
+html.theme-orbit-v28 .lavagem-premium .lub-module {
+  --lavagem-ivory: transparent !important;
+  --lavagem-surface: var(--ov-card) !important;
+  --lavagem-surface-soft: var(--ov-soft) !important;
+  --lavagem-cream: var(--ov-soft) !important;
+  --lavagem-green: var(--ov-green-3) !important;
+  --lavagem-ink: var(--ov-ink) !important;
+  --lavagem-muted: var(--ov-muted) !important;
+  --lavagem-line: var(--ov-line) !important;
+  --lub-surface: var(--ov-card) !important;
+  --lub-soft: var(--ov-soft) !important;
+  --lub-line: var(--ov-line) !important;
+  --lub-text: var(--ov-ink) !important;
+  --lub-muted: var(--ov-muted) !important;
+  --lub-green: var(--ov-green-3) !important;
+  --lub-hover: var(--ov-soft) !important;
+  --bg-primary: var(--ov-panel) !important;
+  --bg-secondary: var(--ov-card) !important;
+  --bg-tertiary: var(--ov-soft) !important;
+  --bg-card: var(--ov-card) !important;
+  --text-primary: var(--ov-ink) !important;
+  --text-secondary: var(--ov-ink-2) !important;
+  --text-muted: var(--ov-muted) !important;
+  --border-primary: var(--ov-line) !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  color: var(--ov-ink) !important;
+  color-scheme: inherit !important;
+  font-family: var(--ov-font) !important;
+}
+html.theme-orbit-v28 .lavagem-premium-ribbons,
+html.theme-orbit-v28 .lavagem-premium > .lavagem-premium-ribbons {
+  display: none !important;
+}
+
+html.theme-orbit-v28 .ov28-page .lavagem-premium .lavagem-premium-hero {
+  background: var(--ov-card) !important;
+  background-image: none !important;
+  color: var(--ov-ink) !important;
+  border: 1px solid var(--ov-line) !important;
+  border-radius: var(--ov-r-card) !important;
+  box-shadow: var(--ov-sh-card) !important;
+  margin: 0 0 1rem !important;
+  padding: 1.15rem 1.4rem !important;
+  min-height: auto !important;
+}
+html.theme-orbit-v28 .ov28-page .lavagem-premium .lavagem-premium-hero::before,
+html.theme-orbit-v28 .ov28-page .lavagem-premium .lavagem-premium-hero::after {
+  display: none !important;
+}
+html.theme-orbit-v28 .ov28-page .lavagem-premium .lavagem-premium-brand h2 {
+  color: var(--ov-ink) !important;
+  font-family: var(--ov-font) !important;
+  font-weight: 600 !important;
+  text-shadow: none !important;
+}
+html.theme-orbit-v28 .ov28-page .lavagem-premium .lavagem-premium-brand p {
+  color: var(--ov-muted) !important;
+  text-shadow: none !important;
+}
+html.theme-orbit-v28 .ov28-page .lavagem-premium .lavagem-premium-sync {
+  background: var(--ov-teal-btn) !important;
+  background-color: var(--ov-teal-btn) !important;
+  color: #ffffff !important;
+  border: 0 !important;
+  border-radius: 0.85rem !important;
+  box-shadow: 0 8px 18px -8px color-mix(in srgb, var(--ov-teal-btn) 75%, transparent) !important;
+}
+html.theme-orbit-v28 .ov28-page .lavagem-premium .lavagem-premium-sync * {
+  color: #ffffff !important;
+}
+
+html.theme-orbit-v28 .ov28-page .lavagem-premium .lavagem-premium-tabs {
+  background: var(--ov-card) !important;
+  border: 1px solid var(--ov-line) !important;
+  border-radius: 0.95rem !important;
+  padding: 0.35rem !important;
+  box-shadow: var(--ov-sh-card) !important;
+  backdrop-filter: none !important;
+}
+html.theme-orbit-v28 .ov28-page .lavagem-premium .lavagem-premium-tabs > button {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  color: var(--ov-ink-2) !important;
+  border: 0 !important;
+  border-radius: 0.72rem !important;
+  box-shadow: none !important;
+  font-family: var(--ov-font) !important;
+}
+html.theme-orbit-v28 .ov28-page .lavagem-premium .lavagem-premium-tabs > button:hover:not(.is-selected):not([aria-selected='true']):not([aria-current='page']) {
+  background: var(--ov-soft) !important;
+  color: var(--ov-ink) !important;
+}
+html.theme-orbit-v28 .ov28-page .lavagem-premium .lavagem-premium-tabs > button:is(
+  .is-selected,
+  [aria-selected='true'],
+  [aria-current='page']
+) {
+  background: var(--ov-teal-btn) !important;
+  background-color: var(--ov-teal-btn) !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 14px -6px color-mix(in srgb, var(--ov-teal-btn) 65%, transparent) !important;
+}
+html.theme-orbit-v28 .ov28-page .lavagem-premium .lavagem-premium-tabs > button:is(
+  .is-selected,
+  [aria-selected='true'],
+  [aria-current='page']
+) * {
+  color: #ffffff !important;
+}
+
+/* Todos os painéis e .glass-card dentro de Lavagem/Dashboard/Importar/Exportar */
+html.theme-orbit-v28 .ov28-page .lavagem-premium .lavagem-premium-body {
+  padding: 0 !important;
+}
+html.theme-orbit-v28 .ov28-page .lavagem-premium .lavagem-premium-body .glass-card,
+html.theme-orbit-v28 .ov28-page .lavagem-premium .lavagem-premium-body .dashboard-panel,
+html.theme-orbit-v28 .ov28-page .lavagem-premium .lavagem-premium-body > p,
+html.theme-orbit-v28 .ov28-page .lavagem-premium .lavagem-premium-body > section,
+html.theme-orbit-v28 .ov28-page .lavagem-premium .lub-module :is(
+  .lub-hero, .lub-toolbar, .lub-filter-panel, .lub-table-panel, .lub-kpi, .lub-empty, .lavagem-premium-tab-panel
+) {
+  background: var(--ov-card) !important;
+  background-color: var(--ov-card) !important;
+  background-image: none !important;
+  color: var(--ov-ink) !important;
+  border: 1px solid var(--ov-line) !important;
+  border-radius: var(--ov-r-card) !important;
+  box-shadow: var(--ov-sh-card) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+html.theme-orbit-v28 .ov28-page .lavagem-premium .lavagem-premium-body :is(div, label, button)[class*='bg-white/5'],
+html.theme-orbit-v28 .ov28-page .lavagem-premium .lavagem-premium-body :is(div, label, button)[class*='bg-white/10'],
+html.theme-orbit-v28 .ov28-page .lavagem-premium .lavagem-premium-body :is(div, label, button)[class*='bg-[var(--bg-tertiary)]'],
+html.theme-orbit-v28 .ov28-page .lavagem-premium .lavagem-premium-body :is(div, label, button)[class*='bg-[var(--bg-secondary)]'],
+html.theme-orbit-v28 .ov28-page .lavagem-premium .lavagem-premium-body .dashboard-equipment-card,
+html.theme-orbit-v28 .ov28-page .lavagem-premium .lavagem-premium-body label.glass-input {
+  background: var(--ov-soft) !important;
+  background-color: var(--ov-soft) !important;
+  background-image: none !important;
+  border-color: var(--ov-line) !important;
+  color: var(--ov-ink) !important;
+  border-radius: var(--ov-r-md) !important;
+}
+html.theme-orbit-v28 .ov28-page .lavagem-premium .lavagem-premium-body :is(h1, h2, h3, h4, h5, h6, strong),
+html.theme-orbit-v28 .ov28-page .lavagem-premium .lavagem-premium-body :is(div, p, small, dd, li)[class*='text-[var(--text-primary)]'] {
+  color: var(--ov-ink) !important;
+}
+html.theme-orbit-v28 .ov28-page .lavagem-premium .lavagem-premium-body :is(div, p, small, dd, li)[class*='text-[var(--text-secondary)]'] {
+  color: var(--ov-ink-2) !important;
+}
+html.theme-orbit-v28 .ov28-page .lavagem-premium .lavagem-premium-body :is(label, dt),
+html.theme-orbit-v28 .ov28-page .lavagem-premium .lavagem-premium-body :is(div, p, small, dd, li)[class*='text-[var(--text-muted)]'] {
+  color: var(--ov-muted) !important;
+}
+html.theme-orbit-v28 .ov28-page .lavagem-premium :is(input:not([type='checkbox']):not([type='radio']), select, textarea),
+html.theme-orbit-v28 .ov28-page .lavagem-premium select option {
+  background: var(--ov-soft) !important;
+  background-color: var(--ov-soft) !important;
+  border: 1px solid var(--ov-line) !important;
+  color: var(--ov-ink) !important;
+  color-scheme: inherit !important;
+}
+html.theme-orbit-v28 .ov28-page .lavagem-premium .lavagem-premium-body p.text-xs.p-3.rounded-lg,
+html.theme-orbit-v28 .ov28-page .lavagem-premium .lavagem-premium-body > section :is([role='alert'], p[style*='rgba(217,119,6']) {
+  background: var(--status-pendente-bg) !important;
+  background-color: var(--status-pendente-bg) !important;
+  color: var(--status-pendente-text) !important;
+  border: 1px solid var(--status-pendente-border) !important;
+  border-radius: var(--ov-r-md) !important;
+}
+html.theme-orbit-v28 .ov28-page .lavagem-premium .lavagem-premium-body .dashboard-kpi:first-child,
+html.theme-orbit-v28 .ov28-page .lavagem-premium .lub-module .lub-kpi:first-child {
+  background-color: var(--ov-frame-fallback) !important;
+  background-image: var(--ov-frame-bg) !important;
+  border-color: transparent !important;
+}
+html.theme-orbit-v28 .ov28-page .lavagem-premium .lavagem-premium-body .dashboard-kpi:first-child,
+html.theme-orbit-v28 .ov28-page .lavagem-premium .lavagem-premium-body .dashboard-kpi:first-child *,
+html.theme-orbit-v28 .ov28-page .lavagem-premium .lub-module .lub-kpi:first-child,
+html.theme-orbit-v28 .ov28-page .lavagem-premium .lub-module .lub-kpi:first-child * {
+  color: #ffffff !important;
+}
+
+/* Tabela de Programações (.lub-table) auditada no Claro e no Escuro */
+html.theme-orbit-v28 .ov28-page .lavagem-premium .lub-module .lub-table-caption {
+  background: var(--ov-card) !important;
+  border-bottom: 1px solid var(--ov-line) !important;
+}
+html.theme-orbit-v28 .ov28-page .lavagem-premium .lub-module :is(.lub-table-caption strong, .lub-toolbar-title, .lub-filter-title strong, .lub-kpi strong) {
+  color: var(--ov-ink) !important;
+}
+html.theme-orbit-v28 .ov28-page .lavagem-premium .lub-module :is(.lub-table-caption span, .lub-toolbar small, .lub-filter-title span, .lub-kpi-label, .lub-kpi small) {
+  color: var(--ov-muted) !important;
+}
+html.theme-orbit-v28 .ov28-page .lavagem-premium .lub-module .lub-table th,
+html.theme-orbit-v28 .ov28-page .lavagem-premium .lub-module .lub-table thead .lub-actions-cell {
+  background: var(--ov-soft) !important;
+  background-image: none !important;
+  color: var(--ov-muted) !important;
+  border-bottom: 1px solid var(--ov-line) !important;
+}
+html.theme-orbit-v28 .ov28-page .lavagem-premium .lub-module .lub-table th button {
+  color: var(--ov-muted) !important;
+}
+html.theme-orbit-v28 .ov28-page .lavagem-premium .lub-module .lub-table td,
+html.theme-orbit-v28 .ov28-page .lavagem-premium .lub-module .lub-table .lub-actions-cell {
+  background: var(--ov-card) !important;
+  color: var(--ov-ink) !important;
+  border-bottom: 1px solid var(--ov-line-2) !important;
+  border-left-color: var(--ov-line) !important;
+  box-shadow: none !important;
+}
+html.theme-orbit-v28 .ov28-page .lavagem-premium .lub-module .lub-table tbody tr:hover td,
+html.theme-orbit-v28 .ov28-page .lavagem-premium .lub-module .lub-row:hover .lub-actions-cell {
+  background: var(--ov-soft) !important;
+}
+html.theme-orbit-v28 .ov28-page .lavagem-premium .lub-module :is(.lub-fleet, .lub-service, .lub-date, .lub-observation, .lub-observation-cell) {
+  color: var(--ov-ink) !important;
+}
+html.theme-orbit-v28 .ov28-page .lavagem-premium .lub-module :is(.lub-detail, .lub-date.is-complete, .lub-origin.is-pcm) {
+  color: var(--ov-teal) !important;
+}
+html.theme-orbit-v28 .ov28-page .lavagem-premium .lub-module :is(.lub-muted, .lub-secondary, .lub-os, .lub-group) {
+  color: var(--ov-muted) !important;
+}
+html.theme-orbit-v28 .ov28-page .lavagem-premium .lub-module :is(.lub-origin, .lub-narrative) {
+  background: var(--ov-soft) !important;
+  border-color: var(--ov-line) !important;
+  color: var(--ov-ink-2) !important;
+}
+html.theme-orbit-v28 .ov28-page .lavagem-premium .lavagem-premium-body button[class*='bg-green-600'],
+html.theme-orbit-v28 .ov28-page .lavagem-premium .lavagem-premium-body button[class*='bg-[var(--brand-green)]'],
+html.theme-orbit-v28 .ov28-page .lavagem-premium .lub-module .lub-edit,
+html.theme-orbit-v28 .ov28-page .lavagem-premium .lavagem-premium-body section button[style*='var(--brand-green)'] {
+  background: var(--ov-teal-btn) !important;
+  background-color: var(--ov-teal-btn) !important;
+  color: #ffffff !important;
+  border: 0 !important;
+  border-radius: 0.75rem !important;
+  box-shadow: none !important;
+}
+html.theme-orbit-v28 .ov28-page .lavagem-premium .lavagem-premium-body button[class*='bg-green-600'] *,
+html.theme-orbit-v28 .ov28-page .lavagem-premium .lavagem-premium-body button[class*='bg-[var(--brand-green)]'] *,
+html.theme-orbit-v28 .ov28-page .lavagem-premium .lub-module .lub-edit *,
+html.theme-orbit-v28 .ov28-page .lavagem-premium .lavagem-premium-body section button[style*='var(--brand-green)'] * {
+  color: #ffffff !important;
+}
+html.theme-orbit-v28 .ov28-page .lavagem-premium .lavagem-premium-body section button[style*='var(--bg-hover)'] {
+  background: var(--ov-soft) !important;
+  color: var(--ov-ink) !important;
+  border: 1px solid var(--ov-line) !important;
+  border-radius: 0.75rem !important;
+}
+
+/* Modal de Lavagem */
+html.theme-orbit-v28 .lub-premium-modal,
+html.dark.theme-orbit-v28 .lub-premium-modal {
+  color-scheme: inherit !important;
+  color: var(--ov-ink) !important;
+}
+html.theme-orbit-v28 .lub-premium-modal .lub-modal,
+html.dark.theme-orbit-v28 .lub-premium-modal .lub-modal {
+  background: var(--ov-card) !important;
+  color: var(--ov-ink) !important;
+  border: 1px solid var(--ov-line) !important;
+  border-radius: var(--ov-r-card) !important;
+  box-shadow: var(--ov-sh-pop) !important;
+}
+html.theme-orbit-v28 .lub-premium-modal .lub-modal > div:first-child,
+html.theme-orbit-v28 .lub-premium-modal .lub-modal > div:last-child,
+html.theme-orbit-v28 .lub-premium-modal .lub-modal .lub-modal-note {
+  background: var(--ov-soft) !important;
+  border-color: var(--ov-line) !important;
+  color: var(--ov-ink) !important;
+}
+html.theme-orbit-v28 .lub-premium-modal .lub-modal :is(h3, strong) {
+  color: var(--ov-ink) !important;
+}
+html.theme-orbit-v28 .lub-premium-modal .lub-modal label {
+  color: var(--ov-muted) !important;
+}
+html.theme-orbit-v28 .lub-premium-modal .lub-modal :is(input, select, textarea),
+html.theme-orbit-v28 .lub-premium-modal .lub-modal select option {
+  background: var(--ov-soft) !important;
+  border-color: var(--ov-line) !important;
+  color: var(--ov-ink) !important;
+}
+
+/* ── 9. Manutenção, Apoio, Reformas & Canavieiras (cards estilo pasta Orbit!) ── */
+html.theme-orbit-v28 .maintenance-tracking,
+html.dark.theme-orbit-v28 .maintenance-tracking,
+html.theme-orbit-v28 .apoio-module,
+html.dark.theme-orbit-v28 .apoio-module,
+html.theme-orbit-v28 .apoio-premium,
+html.dark.theme-orbit-v28 .apoio-premium {
+  --mt-ivory: transparent !important;
+  --mt-surface: var(--ov-card) !important;
+  --mt-card: var(--ov-card) !important;
+  --mt-text: var(--ov-ink) !important;
+  --mt-muted: var(--ov-muted) !important;
+  --mt-line: var(--ov-line) !important;
+  --mt-green: var(--ov-green-3) !important;
+  --mt-green-mid: var(--ov-green-3) !important;
+  --mt-gold: var(--ov-orange) !important;
+  --apoio-surface: var(--ov-card) !important;
+  --apoio-card-soft: var(--ov-soft) !important;
+  --apoio-card-border: var(--ov-line) !important;
+  --apoio-soft: var(--ov-soft) !important;
+  --apoio-heading: var(--ov-ink) !important;
+  --apoio-text: var(--ov-ink) !important;
+  --apoio-muted: var(--ov-muted) !important;
+  --apoio-line: var(--ov-line) !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  color: var(--ov-ink) !important;
+  color-scheme: inherit !important;
+  font-family: var(--ov-font) !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+html.theme-orbit-v28 .mt-ribbon-layer,
+html.theme-orbit-v28 .maintenance-tracking > .mt-ribbon-layer {
+  display: none !important;
+}
+
+html.theme-orbit-v28 .ov28-page :is(.maintenance-tracking, .apoio-module) :is(
+  .mt-hero, .mt-filters, .mt-toolbar, .mt-kpi, .mt-order,
+  .mt-table-scroll, .mt-empty, .mt-method, .mt-source-line, .mt-visibility-bar, .mt-pagination,
+  .apoio-hero, .apoio-kpi, .apoio-order, .apoio-orders-panel, .apoio-op-bucket,
+  .apoio-filter-card, .apoio-order-filters, .apoio-sticky-search, .apoio-image-reports-body section,
+  .apoio-legend, .apoio-footer, .apoio-closed-toggle, .apoio-recency-panel
+),
+html.theme-orbit-v28 .ov28-page .apoio-module section[aria-label],
+html.theme-orbit-v28 .apoio-reference .apoio-closed-toggle {
+  background: var(--ov-card) !important;
+  background-color: var(--ov-card) !important;
+  background-image: none !important;
+  color: var(--ov-ink) !important;
+  border: 1px solid var(--ov-line) !important;
+  border-top-width: 1px !important;
+  border-left-width: 1px !important;
+  border-radius: var(--ov-r-card) !important;
+  box-shadow: var(--ov-sh-card) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html.theme-orbit-v28 .ov28-page .apoio-module .apoio-direct-search-control,
+html.theme-orbit-v28 .ov28-page .apoio-module .apoio-group-fleet-card,
+html.theme-orbit-v28 .ov28-page .apoio-module .apoio-report-scope-btn {
+  background: var(--ov-soft) !important;
+  background-color: var(--ov-soft) !important;
+  background-image: none !important;
+  border-color: var(--ov-line) !important;
+  color: var(--ov-ink) !important;
+}
+html.theme-orbit-v28 .ov28-page .apoio-module .apoio-direct-search-control input {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  color: var(--ov-ink) !important;
+}
+html.theme-orbit-v28 .ov28-page .apoio-module .apoio-direct-search-control svg {
+  color: var(--ov-muted) !important;
+}
+html.theme-orbit-v28 .ov28-page .apoio-module .apoio-report-scope-btn.is-active,
+html.theme-orbit-v28 .ov28-page .apoio-module .apoio-report-scope-btn[aria-pressed='true'] {
+  background: var(--ov-teal-btn) !important;
+  color: #ffffff !important;
+  border-color: transparent !important;
+}
+
+/* Cada cartão de ordem ganha silhueta sutil de pasta flutuante Orbit */
+html.theme-orbit-v28 .ov28-page :is(.maintenance-tracking, .apoio-module) :is(.mt-order, .apoio-order) {
+  position: relative;
+  margin-top: 0.75rem;
+  border-radius: 0 var(--ov-r-card) var(--ov-r-card) var(--ov-r-card) !important;
+  transition: transform 0.35s var(--ov-spring), box-shadow 0.3s var(--ov-out) !important;
+}
+html.theme-orbit-v28 .ov28-page :is(.maintenance-tracking, .apoio-module) :is(.mt-order, .apoio-order)::before {
+  content: '';
+  position: absolute;
+  left: -1px;
+  top: -0.78rem;
+  width: 34%;
+  max-width: 8.5rem;
+  height: 0.8rem;
+  border-radius: 0.7rem 0.7rem 0 0;
+  background: var(--ov-card);
+  border: 1px solid var(--ov-line);
+  border-bottom: 0;
+}
+html.theme-orbit-v28 .ov28-page :is(.maintenance-tracking, .apoio-module) :is(.mt-order, .apoio-order):hover {
+  transform: translateY(-4px);
+  box-shadow: var(--ov-sh-pop) !important;
+}
+html.theme-orbit-v28 .ov28-page .maintenance-tracking .mt-order--late {
+  border-left: 3px solid var(--ov-red) !important;
+}
+
+html.theme-orbit-v28 .ov28-page .maintenance-tracking .mt-quadrants {
+  background: transparent !important;
+  background-color: transparent !important;
+  border-top: 1px solid var(--ov-line) !important;
+  border-left: 0 !important;
+  gap: 8px;
+  padding-top: 14px;
+}
+html.theme-orbit-v28 .ov28-page .maintenance-tracking .mt-quadrant {
+  background: var(--ov-soft) !important;
+  background-color: var(--ov-soft) !important;
+  border: 1px solid var(--ov-line) !important;
+  border-radius: var(--ov-r-md) !important;
+  box-shadow: none !important;
+}
+html.theme-orbit-v28 .ov28-page .maintenance-tracking :is(.mt-quadrant dt, .mt-detail-meta dt, .mt-quadrant small) {
+  color: var(--ov-muted) !important;
+}
+html.theme-orbit-v28 .ov28-page .maintenance-tracking :is(.mt-quadrant dd, .mt-detail-meta dd, .mt-narrative) {
+  color: var(--ov-ink) !important;
+}
+html.theme-orbit-v28 .ov28-page .maintenance-tracking .mt-quadrant > svg {
+  color: var(--ov-green-3) !important;
+}
+html.theme-orbit-v28 .ov28-page .maintenance-tracking :is(.mt-quadrant--late > svg, .mt-quadrant--late dd, .mt-quadrant--late dd svg, .mt-quadrant--late small, .mt-late-label, .mt-late-label svg) {
+  color: var(--ov-red) !important;
+}
+html.theme-orbit-v28 .ov28-page .maintenance-tracking :is(.mt-narrative-section, .mt-observations, .mt-filter-body) {
+  background: var(--ov-soft) !important;
+  background-color: var(--ov-soft) !important;
+  border: 1px solid var(--ov-line) !important;
+  border-radius: var(--ov-r-md) !important;
+  color: var(--ov-ink) !important;
+}
+html.theme-orbit-v28 .ov28-page .maintenance-tracking .mt-narrative-section {
+  border-left: 3px solid var(--ov-green) !important;
+}
+html.theme-orbit-v28 .ov28-page .maintenance-tracking .mt-order-bottom {
+  border-top: 1px solid var(--ov-line) !important;
+}
+
+/* Status badges & dias observados */
+html.theme-orbit-v28 .ov28-page .maintenance-tracking .mt-status--programado {
+  background: var(--status-programado-bg) !important;
+  color: var(--status-programado-text) !important;
+  border: 1px solid var(--status-programado-border) !important;
+}
+html.theme-orbit-v28 .ov28-page .maintenance-tracking .mt-status--andamento {
+  background: var(--status-andamento-bg) !important;
+  color: var(--status-andamento-text) !important;
+  border: 1px solid var(--status-andamento-border) !important;
+}
+html.theme-orbit-v28 .ov28-page .maintenance-tracking .mt-status--encerrado {
+  background: var(--status-encerrado-bg) !important;
+  color: var(--status-encerrado-text) !important;
+  border: 1px solid var(--status-encerrado-border) !important;
+}
+html.theme-orbit-v28 .ov28-page .maintenance-tracking .mt-status--outros,
+html.theme-orbit-v28 .ov28-page .maintenance-tracking .mt-days {
+  background: var(--ov-soft) !important;
+  background-image: none !important;
+  color: var(--ov-ink) !important;
+  border: 1px solid var(--ov-line) !important;
+}
+html.theme-orbit-v28 .ov28-page .maintenance-tracking .mt-days--late {
+  background: var(--status-atrasado-bg) !important;
+  color: var(--status-atrasado-text) !important;
+  border: 1px solid var(--status-atrasado-border) !important;
+}
+html.theme-orbit-v28 .ov28-page .maintenance-tracking .mt-days--late :is(strong, small) {
+  color: inherit !important;
+}
+
+/* Textos, botões, alertas, tabelas e histórico em Manutenção/Apoio */
+html.theme-orbit-v28 .ov28-page :is(.maintenance-tracking, .apoio-module) :is(.mt-hero, .apoio-hero)::before,
+html.theme-orbit-v28 .ov28-page :is(.maintenance-tracking, .apoio-module) :is(.mt-hero, .apoio-hero)::after,
+html.theme-orbit-v28 .ov28-page :is(.maintenance-tracking, .apoio-module) .mt-kpi--active::after {
+  display: none !important;
+}
+html.theme-orbit-v28 .ov28-page :is(.maintenance-tracking, .apoio-module) :is(
+  h2, h3, h4, strong,
+  .mt-hero h2, .mt-fleet-title strong, .mt-kpi > strong, .mt-kpi strong, .mt-detail-meta strong,
+  .mt-toolbar h3, .mt-empty h4, .mt-method strong, .mt-source-line strong, .mt-source-fact strong,
+  .apoio-hero h2, .apoio-fleet-title, .apoio-kpi strong, .apoio-panel-heading h2, .apoio-closed-toggle strong,
+  .apoio-multi-select-label, .apoio-direct-search-label,
+  .apoio-group-fleet-title, .apoio-group-fleet-card span, .apoio-group-fleet-filter button, .apoio-order-filters li span,
+  .apoio-multi-select-value, .apoio-multi-select-option, .apoio-multi-select-option span,
+  .apoio-image-preview-text, .apoio-image-preview-text span
+) {
+  color: var(--ov-ink) !important;
+}
+html.theme-orbit-v28 .ov28-page .apoio-module .apoio-group-fleet-all,
+html.theme-orbit-v28 .ov28-page .apoio-module .apoio-image-picker-action {
+  background: var(--ov-soft) !important;
+  background-color: var(--ov-soft) !important;
+  color: var(--ov-ink) !important;
+  border: 1px solid var(--ov-line) !important;
+}
+html.theme-orbit-v28 .ov28-page .apoio-module .apoio-group-fleet-all.is-active,
+html.theme-orbit-v28 .ov28-page .apoio-module .apoio-group-fleet-all[aria-pressed='true'] {
+  background: var(--ov-teal-btn) !important;
+  background-color: var(--ov-teal-btn) !important;
+  color: #ffffff !important;
+  border-color: transparent !important;
+}
+html.theme-orbit-v28 .ov28-page :is(.maintenance-tracking, .apoio-module) :is(
+  label, small, p.text-xs, span.text-xs,
+  .mt-history-summary, .mt-hero-description, .mt-kpi-label, .mt-kpi > small, .mt-label, .mt-equipment, .mt-date-note,
+  .mt-source-line, .mt-source-fact, .mt-visibility-bar span, .mt-toolbar > div > p, .mt-method,
+  .apoio-hero-description, .apoio-kpi-label, .apoio-label, .apoio-equipment, .apoio-model,
+  .apoio-date-note, .apoio-sync-note, .apoio-closed-toggle span, .apoio-direct-count,
+  .apoio-multi-select-description, .apoio-group-fleet-subtitle, .apoio-group-fleet-summary
+) {
+  color: var(--ov-muted) !important;
+}
+html.theme-orbit-v28 .ov28-page :is(.maintenance-tracking, .apoio-module) :is(.mt-eyebrow, .mt-card-kicker, .apoio-eyebrow, .mt-kpi > svg, .mt-source-fact svg, .mt-visibility-bar svg) {
+  color: var(--ov-green-3) !important;
+}
+html.theme-orbit-v28 .ov28-page :is(.maintenance-tracking, .apoio-module) :is(.mt-alert, .apoio-notice, .apoio-stale, [role='alert']) {
+  background: var(--status-pendente-bg) !important;
+  color: var(--ov-ink) !important;
+  border: 1px solid var(--status-pendente-border) !important;
+  border-radius: var(--ov-r-md) !important;
+}
+html.theme-orbit-v28 .ov28-page :is(.maintenance-tracking, .apoio-module) :is(.mt-alert, .apoio-notice, .apoio-stale, [role='alert']) :is(strong, svg) {
+  color: var(--ov-ink) !important;
+}
+html.theme-orbit-v28 .ov28-page :is(.maintenance-tracking, .apoio-module) :is(.mt-alert, .apoio-notice, .apoio-stale, [role='alert']) p {
+  color: var(--ov-ink-2) !important;
+}
+html.theme-orbit-v28 .ov28-page :is(.maintenance-tracking, .apoio-module) :is(.mt-kpi:first-child, .mt-kpi--active, .apoio-kpi:first-child) {
+  background-color: var(--ov-frame-fallback) !important;
+  background-image: var(--ov-frame-bg) !important;
+  border-color: transparent !important;
+}
+html.theme-orbit-v28 .ov28-page :is(.maintenance-tracking, .apoio-module) :is(.mt-kpi:first-child, .mt-kpi--active, .apoio-kpi:first-child),
+html.theme-orbit-v28 .ov28-page :is(.maintenance-tracking, .apoio-module) :is(.mt-kpi:first-child, .mt-kpi--active, .apoio-kpi:first-child) :is(span, strong, small, svg, p, div) {
+  color: #ffffff !important;
+}
+html.theme-orbit-v28 .ov28-page .maintenance-tracking :is(input:not([type='checkbox']):not([type='radio']), select, textarea),
+html.theme-orbit-v28 .ov28-page .maintenance-tracking select option {
+  background-color: var(--ov-soft) !important;
+  border-color: var(--ov-line) !important;
+  color: var(--ov-ink) !important;
+  color-scheme: inherit !important;
+}
+html.theme-orbit-v28 .ov28-page :is(.maintenance-tracking, .apoio-module) :is(.mt-view-toggle, .apoio-view-toggle) {
+  background: var(--ov-soft) !important;
+  background-color: var(--ov-soft) !important;
+  border: 1px solid var(--ov-line) !important;
+  border-radius: 0.9rem !important;
+  padding: 3px !important;
+}
+html.theme-orbit-v28 .ov28-page :is(.maintenance-tracking, .apoio-module) :is(
+  .mt-btn, .mt-visibility-action, .mt-status-tabs button, .mt-view-toggle button, .apoio-view-toggle button,
+  .apoio-button, .apoio-details-button, .apoio-sync-button, .apoio-section-switcher button, .apoio-direct-clear
+) {
+  background: var(--ov-soft) !important;
+  background-color: var(--ov-soft) !important;
+  background-image: none !important;
+  color: var(--ov-ink) !important;
+  border: 1px solid var(--ov-line) !important;
+  border-radius: 0.85rem !important;
+  box-shadow: none !important;
+}
+html.theme-orbit-v28 .ov28-page :is(.maintenance-tracking, .apoio-module) :is(
+  .mt-btn-primary, .mt-order-bottom button,
+  .mt-status-tabs button[aria-pressed='true'], .mt-status-tabs button.is-active,
+  .mt-view-toggle button[aria-pressed='true'], .mt-view-toggle button.is-active,
+  .apoio-view-toggle button[aria-pressed='true'], .apoio-view-toggle button.is-active,
+  .apoio-section-switcher button[aria-pressed='true'],
+  .apoio-button[aria-pressed='true']
+) {
+  background: var(--ov-teal-btn) !important;
+  background-color: var(--ov-teal-btn) !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  border: 0 !important;
+  border-radius: 0.85rem !important;
+}
+html.theme-orbit-v28 .ov28-page :is(.maintenance-tracking, .apoio-module) :is(
+  .mt-btn-primary, .mt-order-bottom button,
+  .mt-status-tabs button[aria-pressed='true'], .mt-status-tabs button.is-active,
+  .mt-view-toggle button[aria-pressed='true'], .mt-view-toggle button.is-active,
+  .apoio-view-toggle button[aria-pressed='true'], .apoio-view-toggle button.is-active,
+  .apoio-section-switcher button[aria-pressed='true'],
+  .apoio-button[aria-pressed='true']
+) * {
+  color: #ffffff !important;
+}
+html.theme-orbit-v28 .ov28-page :is(.maintenance-tracking, .apoio-module) .mt-status-tabs button[aria-pressed='true'] b,
+html.theme-orbit-v28 .ov28-page :is(.maintenance-tracking, .apoio-module) .mt-status-tabs button.is-active b {
+  background: rgba(0, 0, 0, 0.28) !important;
+  color: #ffffff !important;
+}
+html.theme-orbit-v28 .ov28-page .maintenance-tracking :is(.mt-table th),
+html.theme-orbit-v28 .ov28-page .apoio-like-reformas .apoio-orders-table thead th {
+  background: var(--ov-soft) !important;
+  color: var(--ov-muted) !important;
+  border-color: var(--ov-line) !important;
+}
+html.theme-orbit-v28 .ov28-page .maintenance-tracking .mt-table td,
+html.theme-orbit-v28 .ov28-page .maintenance-tracking .mt-table td:first-child strong {
+  background: var(--ov-card) !important;
+  color: var(--ov-ink) !important;
+  border-color: var(--ov-line-2) !important;
+}
+html.theme-orbit-v28 .ov28-page .maintenance-tracking :is(.mt-timeline-header, .mt-full-history > summary),
+html.theme-orbit-v28 .ov28-page .apoio-module.apoio-reference .apoio-compact-cards :is(
+  .apoio-narrative-section, .apoio-history-note, .apoio-observations, .apoio-timeline-header, .apoio-full-history > summary
+) {
+  background: var(--ov-soft) !important;
+  background-image: none !important;
+  color: var(--ov-ink) !important;
+  border-color: var(--ov-line) !important;
+}
+html.theme-orbit-v28 .ov28-page .apoio-module .apoio-multi-select-trigger,
+html.theme-orbit-v28 .ov28-page .apoio-module .apoio-multi-select-popover {
+  background: var(--ov-card) !important;
+  color: var(--ov-ink) !important;
+  border-color: var(--ov-line) !important;
+}
+
+/* ── 10. EquipmentImageManager & Modo TV ───────────────────────────────────── */
+html.theme-orbit-v28 .equipment-image-manager {
+  --eim-ink: var(--ov-ink) !important;
+  --eim-muted: var(--ov-muted) !important;
+  --eim-line: var(--ov-line) !important;
+  --eim-panel: var(--ov-card) !important;
+  --eim-soft: var(--ov-soft) !important;
+  --eim-green: var(--ov-green-3) !important;
+  --eim-green-dark: var(--ov-green-3) !important;
+  color: var(--ov-ink) !important;
+}
+html.theme-orbit-v28 .equipment-image-manager :is(
+  .equipment-image-manager__login,
+  .equipment-image-manager__readonly,
+  .equipment-image-manager__card,
+  .equipment-image-manager__upload-panel
+) {
+  background: var(--ov-panel) !important;
+  color: var(--ov-ink) !important;
+  border: 1px solid var(--ov-line) !important;
+  border-radius: var(--ov-r-md) !important;
+}
+html.theme-orbit-v28.theme-orbit-v28-dark .equipment-image-manager .equipment-image-manager__checker {
+  background-color: #162127 !important;
+  background-image:
+    linear-gradient(45deg, #1d2c35 25%, transparent 25%),
+    linear-gradient(-45deg, #1d2c35 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #1d2c35 75%),
+    linear-gradient(-45deg, transparent 75%, #1d2c35 75%) !important;
+  border: 1px solid var(--ov-line) !important;
+}
+html.theme-orbit-v28 .equipment-image-manager .equipment-image-manager__preview-caption,
+html.theme-orbit-v28 .equipment-image-manager .equipment-image-manager__preview-meta {
+  background: var(--ov-soft) !important;
+  color: var(--ov-ink) !important;
+}
+html.theme-orbit-v28 .equipment-image-manager :is(h2, h3, h4, strong, label) {
+  color: var(--ov-ink) !important;
+}
+html.theme-orbit-v28 .equipment-image-manager :is(p, small, .equipment-image-manager__intro, .equipment-image-manager__hint) {
+  color: var(--ov-muted) !important;
+}
+html.theme-orbit-v28 .equipment-image-manager .equipment-image-manager__role {
+  background: var(--ov-soft) !important;
+  color: var(--ov-ink-2) !important;
+  border-color: var(--ov-line) !important;
+}
+html.theme-orbit-v28 .equipment-image-manager :is(input, select) {
+  background: var(--ov-card) !important;
+  color: var(--ov-ink) !important;
+  border-color: var(--ov-line) !important;
+}
+html.theme-orbit-v28 .equipment-image-manager button[type='submit'],
+html.theme-orbit-v28 .equipment-image-manager .equipment-image-manager__button.is-primary {
+  background: var(--ov-teal-btn) !important;
+  background-color: var(--ov-teal-btn) !important;
+  color: #ffffff !important;
+  border: 0 !important;
+  border-radius: 0.78rem !important;
+}
+
+html.theme-orbit-v28 .tv-monitor {
+  background: transparent !important;
+  color: var(--ov-ink) !important;
+}
+html.theme-orbit-v28 .tv-monitor :is(.tv-topbar, .tv-card, .tv-order, .tv-summary, .tv-dialog) {
+  background: var(--ov-card) !important;
+  color: var(--ov-ink) !important;
+  border: 1px solid var(--ov-line) !important;
+  border-radius: var(--ov-r-card) !important;
+}
+
+/* ── 11. Animações Fluidas Orbit V28 (iguais ao template) ──────────────────── */
+html.theme-orbit-v28 .ov28-frame.is-boot .ov28-page {
+  animation: ov28CardInBoot 0.95s cubic-bezier(0.2, 0.9, 0.25, 1.06) both;
+}
+html.theme-orbit-v28 .ov28-page {
+  animation: ov28CardIn 0.52s var(--ov-out) both;
+}
+
+@keyframes ov28CardIn {
+  from { opacity: 0; transform: translateY(16px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes ov28CardInBoot {
+  from { opacity: 0; transform: perspective(1100px) translateY(32px) rotateX(8deg) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes ov28WordIn {
+  from { opacity: 0; transform: translateY(60%) rotate(1.8deg); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+@keyframes ov28SlideIn {
+  from { opacity: 0; transform: translateX(-10px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes ov28Bob {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -6px; }
+}
+@keyframes ov28ModalIn {
+  from { opacity: 0; transform: translateY(20px) scale(0.95); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes ov28FadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes ov28RowIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes ov28Grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* ── 12. Responsivo, Redução de Movimento & Impressão ──────────────────────── */
+@media (max-width: 1180px) {
+  html.theme-orbit-v28 .ov28-lf-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  html.theme-orbit-v28 .app-shell.ov28-shell {
+    padding: 0 !important;
+  }
+  html.theme-orbit-v28 .ov28-frame,
+  html.theme-orbit-v28 .ov28-frame.is-collapsed {
+    display: flex;
+    padding: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  html.theme-orbit-v28 .ov28-side-toggle,
+  html.theme-orbit-v28 .ov28-peek {
+    display: none !important;
+  }
+  html.theme-orbit-v28 .ov28-panel {
+    border-radius: 0 !important;
+    width: 100%;
+  }
+  html.theme-orbit-v28 .ov28-frame .shell-sidebar.ov28-side {
+    position: fixed !important;
+    inset: 0 auto 0 0 !important;
+    width: 17rem !important;
+    background: var(--ov-frame-bg) !important;
+    transform: translateX(-104%);
+    transition: transform 0.35s var(--ov-out);
+    z-index: 60 !important;
+  }
+  html.theme-orbit-v28 .ov28-frame .shell-sidebar.ov28-side.is-open {
+    transform: translateX(0);
+  }
+  html.theme-orbit-v28 .ov28-set {
+    grid-template-columns: 1fr;
+  }
+  html.theme-orbit-v28 .ov28-set-nav {
+    position: static;
+    flex-direction: row;
+    overflow-x: auto;
+  }
+  html.theme-orbit-v28 .ov28-set-nav-item {
+    min-width: 11.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  html.theme-orbit-v28 .ov28-lf-grid {
+    grid-template-columns: 1fr;
+    gap: 1.55rem;
+  }
+  html.theme-orbit-v28 .ov28-file.is-lifted {
+    transform: translateY(-4px);
+    animation: none;
+  }
+  html.theme-orbit-v28 .ov28-fd-stats {
+    grid-template-columns: 1fr;
+  }
+}
+
+html.theme-orbit-v28[data-orbit-motion='reduced'] *,
+html.theme-orbit-v28[data-orbit-motion='reduced'] *::before,
+html.theme-orbit-v28[data-orbit-motion='reduced'] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.theme-orbit-v28 *,
+  html.theme-orbit-v28 *::before,
+  html.theme-orbit-v28 *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+@media print {
+  html.theme-orbit-v28 .ov28-peek,
+  html.theme-orbit-v28 .ov28-side-toggle {
+    display: none !important;
+  }
+}
