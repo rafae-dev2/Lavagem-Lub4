@@ -55,31 +55,41 @@ test("Orbit v28 settings sanitizer preserves valid values and falls back cleanly
       reducedMotion: true,
       compactSidebar: true,
       showFloatingFolders: false,
+      sidebarTone: "indigo",
     }),
     {
       density: "compact",
       reducedMotion: true,
       compactSidebar: true,
       showFloatingFolders: false,
+      sidebarTone: "indigo",
     },
   );
   assert.equal(sanitizeOrbitV28Settings({ density: "invalid" as any }).density, "default");
+  assert.equal(sanitizeOrbitV28Settings({ sidebarTone: "invalid" as any }).sidebarTone, "emerald");
 });
 
-test("Orbit v28 is default theme with Montserrat font, floating folders (excluded on Gestão de Ordens), and Settings Appearance", () => {
+test("Orbit v28 is default theme with Montserrat font, sidebar tones, popup contrast, closure cards, fleet highlight, and Reforma Canavieiras", () => {
   const indexHtml = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
   const mainTsx = fs.readFileSync(path.join(ROOT, "src/main.tsx"), "utf8");
   const layoutTsx = fs.readFileSync(path.join(ROOT, "src/components/Layout.tsx"), "utf8");
   const configTsx = fs.readFileSync(path.join(ROOT, "src/pages/Configuracoes.tsx"), "utf8");
   const foldersTsx = fs.readFileSync(path.join(ROOT, "src/components/OrbitFloatingFolders.tsx"), "utf8");
   const orbitCss = fs.readFileSync(path.join(ROOT, "src/styles/orbit-v28.css"), "utf8");
+  const appTsx = fs.readFileSync(path.join(ROOT, "src/App.tsx"), "utf8");
+  const trackingTs = fs.readFileSync(path.join(ROOT, "src/lib/maintenanceTracking.ts"), "utf8");
 
   assert.match(indexHtml, /family=Montserrat:wght@400;500;600;700/);
   assert.match(indexHtml, /class="theme-orbit-v28"/);
+  assert.match(indexHtml, /data-orbit-sidebar/);
   assert.match(mainTsx, /import '\.\/styles\/orbit-v28\.css';\s*\nimport \{ registerAppServiceWorker \}/);
 
   assert.match(layoutTsx, /isOrbitV28 && currentPage !== "gestao-ordens-manutencao"/);
   assert.match(layoutTsx, /<OrbitFloatingFolders/);
+  assert.match(layoutTsx, /ov28-side-colors/);
+  assert.match(layoutTsx, /reformas-canavieiras/);
+  assert.match(appTsx, /case "reformas-canavieiras":/);
+  assert.match(trackingTs, /"reformas-canavieiras": "Controle de Reforma Carretas Canavieiras"/);
   assert.match(foldersTsx, /currentPage === 'gestao-ordens-manutencao'/);
   assert.match(configTsx, /<OrbitAppearancePanel/);
 
@@ -89,6 +99,11 @@ test("Orbit v28 is default theme with Montserrat font, floating folders (exclude
   assert.match(orbitCss, /@keyframes ov28RowIn/);
   assert.match(orbitCss, /data-orbit-density='compact'/);
   assert.match(orbitCss, /data-orbit-motion='reduced'/);
+  assert.match(orbitCss, /data-orbit-sidebar='teal'/);
+  assert.match(orbitCss, /\.shell-sidebar__popup \.shell-sidebar__popup-title/);
+  assert.match(orbitCss, /\.mt-closure-summary/);
+  assert.match(orbitCss, /\.mt-closure-fact--detection/);
+  assert.match(orbitCss, /\.mt-fleet-title strong/);
   assert.match(orbitCss, /\.gv8-iframe-frame/);
 });
 
@@ -97,17 +112,19 @@ test("Orbit v28 Light & Dark palettes pass strict WCAG AA contrast audit", () =>
   const lightBlock = extractBlock(orbitCss, "html.theme-orbit-v28 {");
   const darkBlock = extractBlock(orbitCss, "html.theme-orbit-v28.theme-orbit-v28-dark,");
 
-  // Light tokens matching Dashboard v28
+  // Light tokens matching Dashboard v28 + deeper robust premium emerald
   const lPanel = readToken(lightBlock, "--ov-panel");
   const lCard = readToken(lightBlock, "--ov-card");
   const lCream = readToken(lightBlock, "--ov-cream");
   const lInk = readToken(lightBlock, "--ov-ink");
   const lInk2 = readToken(lightBlock, "--ov-ink-2");
   const lMuted = readToken(lightBlock, "--ov-muted");
+  const lFrameFallback = readToken(lightBlock, "--ov-frame-fallback");
 
   assert.equal(lPanel, "#f4f7f8");
   assert.equal(lCard, "#ffffff");
   assert.equal(lCream, "#fbf1e1");
+  assert.ok(contrastRatio("#ffffff", lFrameFallback) >= 6.0, "Light premium green sidebar vs white text >= 6:1");
   assert.ok(contrastRatio(lInk, lCard) >= 12, "Light ink on card");
   assert.ok(contrastRatio(lInk2, lCard) >= 9, "Light ink-2 on card");
   assert.ok(contrastRatio(lMuted, lCard) >= 5.0, "Light muted on card >= AA");

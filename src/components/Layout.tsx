@@ -67,11 +67,13 @@ import {
   type GlassyV8SpatialSettings,
 } from "../lib/glassyV8Spatial";
 import {
+  ORBIT_SIDEBAR_TONES,
   ORBIT_V28_EVENT,
   ORBIT_V28_REPLAY_INTRO_EVENT,
   applyOrbitV28Attributes,
   readOrbitV28Settings,
   saveOrbitV28Settings,
+  type OrbitSidebarTone,
   type OrbitV28Settings,
 } from "../lib/orbitV28";
 import { AppAlert } from "../hooks/useNotifications";
@@ -160,6 +162,7 @@ const navItems: {
     section: "Controle de Reformas",
   },
   { id: "reformas-rodomuda", label: "Reforma — Carretas Rodomuda", icon: Truck, section: "Controle de Reformas" },
+  { id: "reformas-canavieiras", label: "Reforma — Carretas Canavieiras", icon: Truck, section: "Controle de Reformas" },
   { id: "reformas-colhedoras", label: "Reforma — Colhedoras", icon: Wheat, section: "Controle de Reformas" },
   { id: "reformas-trator-transbordo", label: "Reforma — Trator Transbordo", icon: Tractor, section: "Controle de Reformas" },
   { id: "reformas-trator-reboque", label: "Reforma — Trator Reboque", icon: Tractor, section: "Controle de Reformas" },
@@ -213,6 +216,7 @@ const PAGE_LABELS: Partial<Record<PageType, string>> = {
   "lubrificacao-canavieiras": "Lubrificação — Carretas Canavieiras",
   "reformas-apoio": "Reformas — Equipamentos Apoio",
   "reformas-rodomuda": "Controle de Reforma Carretas Rodomuda",
+  "reformas-canavieiras": "Controle de Reforma Carretas Canavieiras",
   "reformas-colhedoras": "Controle de Reforma Colhedora",
   "reformas-trator-transbordo": "Controle Reforma Trator Transbordo",
   "reformas-trator-reboque": "Controle Reforma Trator Reboque",
@@ -336,6 +340,10 @@ function Layout({
     setOrbitSettings((prev) =>
       saveOrbitV28Settings({ ...prev, compactSidebar: !prev.compactSidebar }),
     );
+  }, []);
+
+  const selectOrbitSidebarTone = useCallback((sidebarTone: OrbitSidebarTone) => {
+    setOrbitSettings((prev) => saveOrbitV28Settings({ ...prev, sidebarTone }));
   }, []);
   const bcDockRef = useRef<HTMLElement | null>(null);
   const bcMagRafRef = useRef<number | null>(null);
@@ -849,6 +857,7 @@ function Layout({
       "lubrificacao-canavieiras": "Lubrificação Canavieiras",
       "reformas-apoio": "Reformas — Apoio",
       "reformas-rodomuda": "Reforma — Rodomuda",
+      "reformas-canavieiras": "Reforma — Canavieiras",
       "reformas-colhedoras": "Reforma — Colhedoras",
       "reformas-trator-transbordo": "Trator Transbordo",
       "reformas-trator-reboque": "Trator Reboque",
@@ -996,6 +1005,27 @@ function Layout({
                 <small>
                   {dashboardStats?.encerrado ?? 0} de {dashboardStats?.total ?? schedules.length} ordens concluídas
                 </small>
+              </div>
+              <div className="ov28-side-colors" role="radiogroup" aria-label="Cor da barra lateral">
+                <span className="ov28-side-colors__label shell-nav-label">Cor do menu</span>
+                <div className="ov28-side-colors__dots">
+                  {ORBIT_SIDEBAR_TONES.map((tone) => {
+                    const active = orbitSettings.sidebarTone === tone.id;
+                    return (
+                      <button
+                        key={tone.id}
+                        type="button"
+                        role="radio"
+                        aria-checked={active}
+                        aria-label={`Cor do menu: ${tone.label}`}
+                        title={tone.label}
+                        className={`ov28-side-swatch${active ? " is-active" : ""}`}
+                        style={{ backgroundColor: tone.swatch }}
+                        onClick={() => selectOrbitSidebarTone(tone.id)}
+                      />
+                    );
+                  })}
+                </div>
               </div>
               <div className="ov28-profile-vertical" aria-hidden="true">
                 BRANCO PERES

@@ -12,6 +12,7 @@ export type TrackingModule =
   | "lubrificacao"
   | "reformas"
   | "reformas-rodomuda"
+  | "reformas-canavieiras"
   | "reformas-colhedoras"
   | "reformas-trator-transbordo"
   | "reformas-trator-reboque";
@@ -62,6 +63,7 @@ export const TRACKING_TITLES: Record<TrackingModule, string> = {
   lubrificacao: "Lubrificação Carretas Canavieiras",
   reformas: "Reformas Equipamentos Apoio",
   "reformas-rodomuda": "Controle de Reforma Carretas Rodomuda",
+  "reformas-canavieiras": "Controle de Reforma Carretas Canavieiras",
   "reformas-colhedoras": "Controle de Reforma Colhedora",
   "reformas-trator-transbordo": "Controle Reforma Trator Transbordo",
   "reformas-trator-reboque": "Controle Reforma Trator Reboque",
@@ -620,8 +622,11 @@ export function buildTrackingRows(
       // Reforma só existe no universo de equipamentos próprios cadastrados.
       include = Boolean(ownFleet(data, text(order.frota)) && reform.matched);
       if (include) reason = "Equipamento cadastrado em apoio_frotas";
+    } else if (module === "reformas-canavieiras") {
+      include = Boolean(identity.matched && reform.matched);
+      if (include) reason = identity.reason;
     } else if (targetReformCategory) {
-      // Os quatro controles específicos nunca usam equipamento da fonte como
+      // Os controles específicos nunca usam equipamento da fonte como
       // frota própria implícita: a ordem precisa estar em apoio_frotas.
       include = Boolean(
         ownFleet(data, text(order.frota)) &&
@@ -644,14 +649,16 @@ export function buildTrackingRows(
       data,
       order,
       reason,
-      module === "reformas"
+      module === "reformas" || module === "reformas-canavieiras"
         ? signalReason("reforma", reform.source)
         : targetReformCategory
           ? signalReason("reforma", reform.source)
         : module === "lubrificacao"
           ? signalReason("lubrificacao", lubrication.source)
           : `Preventiva identificada em ${preventive.source === "structured" ? "classe/motivo estruturado" : "ponto/narrativa (fallback conservador)"}`,
-      module === "preventivas" || module === "lubrificacao"
+      module === "preventivas" ||
+        module === "lubrificacao" ||
+        module === "reformas-canavieiras"
         ? "Carreta canavieira"
         : "Equipamento da fonte",
     );

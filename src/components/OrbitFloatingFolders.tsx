@@ -420,7 +420,8 @@ export default function OrbitFloatingFolders({
                         </span>
                         <div className="ov28-fd-doc-copy">
                           <strong>
-                            Frota {item.frota} · {item.tipo || 'Serviço'}
+                            <span className="ov28-fd-fleet">Frota {item.frota}</span>
+                            <span className="ov28-fd-service">{item.tipo || 'Serviço'}</span>
                           </strong>
                           <small>
                             {formatShortDate(item.dataProgramada)}

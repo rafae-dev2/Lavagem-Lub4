@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Moon, Play, Sun } from 'lucide-react';
 import { useTheme } from '../contexts/ThemeContext';
 import {
+  ORBIT_SIDEBAR_TONES,
   ORBIT_V28_EVENT,
   readOrbitV28Settings,
   saveOrbitV28Settings,
@@ -53,7 +54,7 @@ export default function OrbitAppearancePanel() {
       <div className="ov28-set-section">
         <div className="ov28-set-section-head">
           <h3>Modo de aparência</h3>
-          <p>Alterne entre o tema claro original Orbit V28 e o modo escuro auditado de alto contraste.</p>
+          <p>Alterne entre o tema claro Orbit V28 e o modo escuro auditado de alto contraste.</p>
         </div>
 
         <div className="ov28-segmented ov28-segmented--2" role="radiogroup" aria-label="Modo de aparência">
@@ -85,6 +86,39 @@ export default function OrbitAppearancePanel() {
             <Moon size={14} />
             <span>Escuro (Orbit Dark)</span>
           </button>
+        </div>
+      </div>
+
+      <hr className="ov28-set-divider" />
+
+      {/* Cor da barra lateral e moldura */}
+      <div className="ov28-set-section">
+        <div className="ov28-set-section-head">
+          <h3>Cor da barra lateral</h3>
+          <p>Escolha o tom premium da moldura e da barra lateral (também disponível no rodapé do menu).</p>
+        </div>
+
+        <div className="ov28-tone-grid" role="radiogroup" aria-label="Cor da barra lateral">
+          {ORBIT_SIDEBAR_TONES.map((tone) => {
+            const active = settings.sidebarTone === tone.id;
+            return (
+              <button
+                key={tone.id}
+                type="button"
+                role="radio"
+                aria-checked={active}
+                className={`ov28-tone-pill${active ? ' is-on' : ''}`}
+                onClick={() => update({ sidebarTone: tone.id })}
+              >
+                <span
+                  className="ov28-tone-dot"
+                  style={{ background: tone.swatch }}
+                  aria-hidden="true"
+                />
+                <span>{tone.label}</span>
+              </button>
+            );
+          })}
         </div>
       </div>
 

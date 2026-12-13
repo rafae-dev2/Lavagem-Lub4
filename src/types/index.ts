@@ -97,7 +97,7 @@ export interface ManutencaoEquipamentos {
 
 export interface DashboardStatsManutencaoEquip extends DashboardStats {}
 
-export type PageType = 'central-gerencial' | 'reformas-rodomuda' | 'reformas-colhedoras' | 'reformas-trator-transbordo' | 'reformas-trator-reboque' | 'preventivas-canavieiras' | 'lubrificacao-canavieiras' | 'reformas-apoio' | 'modo-tv-externas' | 'modo-tv' | 'controle-apoio' | 'gestao-ordens-manutencao' | 'dashboard' | 'programacoes' | 'calendario' | 'importar' | 'exportar' | 'configuracoes';
+export type PageType = 'central-gerencial' | 'reformas-rodomuda' | 'reformas-canavieiras' | 'reformas-colhedoras' | 'reformas-trator-transbordo' | 'reformas-trator-reboque' | 'preventivas-canavieiras' | 'lubrificacao-canavieiras' | 'reformas-apoio' | 'modo-tv-externas' | 'modo-tv' | 'controle-apoio' | 'gestao-ordens-manutencao' | 'dashboard' | 'programacoes' | 'calendario' | 'importar' | 'exportar' | 'configuracoes';
 
 // Configuração da integração com Google Sheets
 // A comunicação é feita EXCLUSIVAMENTE via Apps Script — sem API Key do Google

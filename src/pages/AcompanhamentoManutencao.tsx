@@ -73,6 +73,7 @@ const descriptions: Record<TrackingModule, string> = {
   reformas:
     "Visão gerencial das reformas dos equipamentos cadastrados no Apoio.",
   "reformas-rodomuda": "Acompanhamento integrado das reformas de carretas Rodomuda no cadastro Apoio.",
+  "reformas-canavieiras": "Acompanhamento integrado das reformas de carretas canavieiras e implementos de cana.",
   "reformas-colhedoras": "Acompanhamento integrado das reformas de colhedoras no cadastro Apoio.",
   "reformas-trator-transbordo": "Acompanhamento integrado das reformas de tratores Transbordo cadastrados no Apoio.",
   "reformas-trator-reboque": "Acompanhamento integrado das reformas de tratores Reboque cadastrados no Apoio.",
@@ -83,6 +84,7 @@ const moduleIcons = {
   lubrificacao: Droplets,
   reformas: Wrench,
   "reformas-rodomuda": Truck,
+  "reformas-canavieiras": Truck,
   "reformas-colhedoras": Wheat,
   "reformas-trator-transbordo": Tractor,
   "reformas-trator-reboque": Tractor,

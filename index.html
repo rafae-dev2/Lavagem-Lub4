@@ -9,7 +9,7 @@
     <link rel="icon" type="image/png" sizes="512x512" href="/pwa-512x512.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#58a961" />
+    <meta name="theme-color" content="#1f6b43" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -37,10 +37,11 @@
               var os = JSON.parse(osRaw);
               if (os && (os.density === 'compact' || os.density === 'large' || os.density === 'default')) root.setAttribute('data-orbit-density', os.density);
               if (os && os.reducedMotion) root.setAttribute('data-orbit-motion', 'reduced');
+              if (os && /^(emerald|forest|teal|slate|indigo|bronze)$/.test(os.sidebarTone || '')) root.setAttribute('data-orbit-sidebar', os.sidebarTone);
             }
           }
           var meta = document.querySelector('meta[name="theme-color"]');
-          if (meta) meta.setAttribute('content', active === 'orbit-v28' ? '#58a961' : active === 'orbit-v28-dark' ? '#143f45' : active === 'beacon' ? '#f2f1ee' : active === 'beacon-dark' ? '#0d0d0f' : active === 'glassy-v8' ? '#36302a' : (active === 'calda' ? '#2a2c2f' : (active === 'verdan' ? '#07140b' : (active === 'liquid-glass-v18' ? '#181412' : (active === 'dashboard-v32' ? '#0e0f11' : (active === 'vitrea' ? '#111113' : (active === 'black-cyan' || active === 'ios-liquid-glass' ? '#000000' : (dark[active] ? '#0f172a' : '#1F6B45'))))))));
+          if (meta) meta.setAttribute('content', active === 'orbit-v28' ? '#1f6b43' : active === 'orbit-v28-dark' ? '#134033' : active === 'beacon' ? '#f2f1ee' : active === 'beacon-dark' ? '#0d0d0f' : active === 'glassy-v8' ? '#36302a' : (active === 'calda' ? '#2a2c2f' : (active === 'verdan' ? '#07140b' : (active === 'liquid-glass-v18' ? '#181412' : (active === 'dashboard-v32' ? '#0e0f11' : (active === 'vitrea' ? '#111113' : (active === 'black-cyan' || active === 'ios-liquid-glass' ? '#000000' : (dark[active] ? '#0f172a' : '#1F6B45'))))))));
         } catch (e) {}
       })();
     </script>

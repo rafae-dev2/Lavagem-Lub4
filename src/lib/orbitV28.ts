@@ -1,10 +1,36 @@
 export type OrbitDensity = 'compact' | 'default' | 'large';
 
+export type OrbitSidebarTone =
+  | 'emerald'
+  | 'forest'
+  | 'teal'
+  | 'slate'
+  | 'indigo'
+  | 'bronze';
+
+export interface OrbitSidebarToneOption {
+  id: OrbitSidebarTone;
+  label: string;
+  swatch: string;
+}
+
+export const ORBIT_SIDEBAR_TONES: OrbitSidebarToneOption[] = [
+  { id: 'emerald', label: 'Esmeralda Robusto', swatch: '#1f6b43' },
+  { id: 'forest', label: 'Floresta Profunda', swatch: '#154d33' },
+  { id: 'teal', label: 'Oceano Teal', swatch: '#1c5f73' },
+  { id: 'slate', label: 'Ardósia Grafite', swatch: '#334155' },
+  { id: 'indigo', label: 'Índigo Executivo', swatch: '#2b4585' },
+  { id: 'bronze', label: 'Cobre Terracota', swatch: '#7c4d25' },
+];
+
+const VALID_SIDEBAR_TONES = new Set<string>(ORBIT_SIDEBAR_TONES.map((t) => t.id));
+
 export interface OrbitV28Settings {
   density: OrbitDensity;
   reducedMotion: boolean;
   compactSidebar: boolean;
   showFloatingFolders: boolean;
+  sidebarTone: OrbitSidebarTone;
 }
 
 export const ORBIT_V28_STORAGE_KEY = 'bp-orbit-v28-settings';
@@ -16,16 +42,22 @@ export const ORBIT_V28_DEFAULTS: OrbitV28Settings = {
   reducedMotion: false,
   compactSidebar: false,
   showFloatingFolders: true,
+  sidebarTone: 'emerald',
 };
 
 export function sanitizeOrbitV28Settings(raw: Partial<OrbitV28Settings> | null | undefined): OrbitV28Settings {
   const density: OrbitDensity =
     raw?.density === 'compact' || raw?.density === 'large' ? raw.density : 'default';
+  const sidebarTone: OrbitSidebarTone =
+    typeof raw?.sidebarTone === 'string' && VALID_SIDEBAR_TONES.has(raw.sidebarTone)
+      ? (raw.sidebarTone as OrbitSidebarTone)
+      : 'emerald';
   return {
     density,
     reducedMotion: Boolean(raw?.reducedMotion),
     compactSidebar: Boolean(raw?.compactSidebar),
     showFloatingFolders: raw?.showFloatingFolders !== false,
+    sidebarTone,
   };
 }
 
@@ -59,9 +91,11 @@ export function applyOrbitV28Attributes(settings: OrbitV28Settings, active = tru
   if (!active) {
     delete root.dataset.orbitDensity;
     delete root.dataset.orbitMotion;
+    delete root.dataset.orbitSidebar;
     return;
   }
   root.dataset.orbitDensity = settings.density;
+  root.dataset.orbitSidebar = settings.sidebarTone;
   if (settings.reducedMotion) root.dataset.orbitMotion = 'reduced';
   else delete root.dataset.orbitMotion;
 }

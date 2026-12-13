@@ -58,6 +58,7 @@ const VALID_PAGES: ReadonlySet<PageType> = new Set<PageType>([
   "lubrificacao-canavieiras",
   "reformas-apoio",
   "reformas-rodomuda",
+  "reformas-canavieiras",
   "reformas-colhedoras",
   "reformas-trator-transbordo",
   "reformas-trator-reboque",
@@ -69,6 +70,7 @@ const MAINTENANCE_PAGES: ReadonlySet<PageType> = new Set<PageType>([
   "lubrificacao-canavieiras",
   "reformas-apoio",
   "reformas-rodomuda",
+  "reformas-canavieiras",
   "reformas-colhedoras",
   "reformas-trator-transbordo",
   "reformas-trator-reboque",
@@ -100,6 +102,7 @@ const SILENT_ERROR_PAGES: ReadonlySet<PageType> = new Set<PageType>([
   "lubrificacao-canavieiras",
   "reformas-apoio",
   "reformas-rodomuda",
+  "reformas-canavieiras",
   "reformas-colhedoras",
   "reformas-trator-transbordo",
   "reformas-trator-reboque",
@@ -263,6 +266,7 @@ const MemoizedAcompanhamentoView = React.memo(function MemoizedAcompanhamentoVie
     | "lubrificacao"
     | "reformas"
     | "reformas-rodomuda"
+    | "reformas-canavieiras"
     | "reformas-colhedoras"
     | "reformas-trator-transbordo"
     | "reformas-trator-reboque";
@@ -546,6 +550,13 @@ const AppInner = React.memo(function AppInner() {
           <MemoizedAcompanhamentoView
             key="reformas-rodomuda"
             module="reformas-rodomuda"
+          />
+        );
+      case "reformas-canavieiras":
+        return (
+          <MemoizedAcompanhamentoView
+            key="reformas-canavieiras"
+            module="reformas-canavieiras"
           />
         );
       case "reformas-colhedoras":
