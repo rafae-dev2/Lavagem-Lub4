@@ -105,6 +105,11 @@ test("Orbit v28 is default theme with Montserrat font, sidebar tones, popup cont
   assert.match(orbitCss, /\.mt-closure-fact--detection/);
   assert.match(orbitCss, /\.mt-fleet-title strong/);
   assert.match(orbitCss, /\.gv8-iframe-frame/);
+  assert.match(orbitCss, /height:\s*100dvh\s*!important/);
+  assert.match(orbitCss, /@media\s*\(max-width:\s*1023px\),\s*\(max-height:\s*540px\)/);
+  assert.match(orbitCss, /@media\s*\(max-height:\s*560px\)/);
+  assert.match(layoutTsx, /orientationchange/);
+  assert.match(layoutTsx, /\(max-width: 1023px\), \(max-height: 540px\)/);
 });
 
 test("Orbit v28 Light & Dark palettes pass strict WCAG AA contrast audit", () => {

@@ -600,7 +600,8 @@ function Layout({
   }, [isOnline]);
 
   const supportsDesktopSidebarMotion = () =>
-    typeof window !== "undefined" && window.matchMedia("(min-width: 1024px) and (pointer: fine)").matches;
+    typeof window !== "undefined" &&
+    window.matchMedia("(min-width: 1024px) and (min-height: 541px) and (pointer: fine)").matches;
 
   const clearPopupCloseTimer = useCallback(() => {
     if (popupCloseTimerRef.current !== null) {
@@ -814,15 +815,47 @@ function Layout({
       sidebar.removeAttribute("inert");
       return;
     }
-    const mobileMode = window.matchMedia("(max-width: 1023px), (pointer: coarse)");
-    const syncInertState = () => {
-      if (mobileMode.matches && !sidebarOpen) sidebar.setAttribute("inert", "");
+    const drawerQuery = isOrbitV28
+      ? "(max-width: 1023px), (max-height: 540px)"
+      : "(max-width: 1023px), (pointer: coarse)";
+    const drawerMode = window.matchMedia(drawerQuery);
+    let lastIsLandscape = window.innerWidth > window.innerHeight;
+
+    const syncSidebarViewport = () => {
+      if (drawerMode.matches && !sidebarOpen) sidebar.setAttribute("inert", "");
       else sidebar.removeAttribute("inert");
+      if (!drawerMode.matches && sidebarOpen) {
+        setSidebarOpen(false);
+      }
     };
-    syncInertState();
-    mobileMode.addEventListener?.("change", syncInertState);
-    return () => mobileMode.removeEventListener?.("change", syncInertState);
-  }, [sidebarOpen, isGlassyV8]);
+
+    const handleOrientationOrResize = () => {
+      const nowIsLandscape = window.innerWidth > window.innerHeight;
+      if (nowIsLandscape !== lastIsLandscape) {
+        lastIsLandscape = nowIsLandscape;
+        setSidebarOpen(false);
+        closeNavPopup();
+      }
+      syncSidebarViewport();
+    };
+
+    const handleOrientationEvent = () => {
+      lastIsLandscape = window.innerWidth > window.innerHeight;
+      setSidebarOpen(false);
+      closeNavPopup();
+      syncSidebarViewport();
+    };
+
+    syncSidebarViewport();
+    drawerMode.addEventListener?.("change", syncSidebarViewport);
+    window.addEventListener("resize", handleOrientationOrResize, { passive: true });
+    window.addEventListener("orientationchange", handleOrientationEvent);
+    return () => {
+      drawerMode.removeEventListener?.("change", syncSidebarViewport);
+      window.removeEventListener("resize", handleOrientationOrResize);
+      window.removeEventListener("orientationchange", handleOrientationEvent);
+    };
+  }, [sidebarOpen, isGlassyV8, isOrbitV28, closeNavPopup]);
 
   const caldaDockIcon = (id: CaldaDockItemId, size = 18) => {
     switch (id) {

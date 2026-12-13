@@ -339,6 +339,12 @@ html.theme-orbit-v28 .ov28-shell.app-shell--apoio-reference {
 html.theme-orbit-v28 .app-shell.ov28-shell {
   background: var(--ov-page-bg) !important;
   padding: 0.9rem clamp(0.75rem, 1.8vw, 1.8rem) !important;
+  height: 100vh;
+  height: 100dvh !important;
+  max-height: 100dvh !important;
+  width: 100%;
+  max-width: 100vw;
+  overflow: hidden;
   box-sizing: border-box;
 }
 
@@ -364,21 +370,32 @@ html.theme-orbit-v28 .ov28-frame.is-collapsed {
   grid-template-columns: 5.3rem minmax(0, 1fr);
 }
 
-/* Sidebar dentro da moldura verde — neutraliza o trilho recolhido de sidebar-motion.css */
+/* Sidebar dentro da moldura verde — neutraliza o trilho recolhido e pointer:coarse de sidebar-motion.css no modo acoplado */
 html.theme-orbit-v28 .ov28-frame .shell-sidebar.ov28-side {
   position: relative !important;
+  inset: auto !important;
   flex: none !important;
   width: 100% !important;
   min-width: 0 !important;
   max-width: none !important;
   min-height: 0 !important;
   height: 100% !important;
+  max-height: 100% !important;
   background: transparent !important;
   border: 0 !important;
   box-shadow: none !important;
   color: var(--ov-on-frame) !important;
+  transform: none !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
   overflow: visible !important;
   z-index: 4;
+}
+
+html.theme-orbit-v28 .ov28-shell .shell-menu-toggle,
+html.theme-orbit-v28 .ov28-shell .shell-sidebar__close,
+html.theme-orbit-v28 .ov28-shell .shell-sidebar__overlay {
+  display: none !important;
 }
 
 html.theme-orbit-v28 .ov28-frame .shell-sidebar.ov28-side .shell-sidebar__panel,
@@ -3197,52 +3214,248 @@ html.theme-orbit-v28 .ov28-page {
   to { transform: scaleX(1); }
 }
 
-/* ── 12. Responsivo, Redução de Movimento & Impressão ──────────────────────── */
+/* ── 12. Responsivo Multi-Dispositivo (Desktop, Tablet, Celular Retrato/Paisagem) ── */
+@media (max-width: 1340px) {
+  html.theme-orbit-v28 .ov28-header .shell-sync-indicator,
+  html.theme-orbit-v28 .ov28-header .sync-freshness {
+    display: none !important;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1279px) and (min-height: 541px) {
+  html.theme-orbit-v28 .app-shell.ov28-shell {
+    padding: 0.65rem 0.75rem !important;
+  }
+  html.theme-orbit-v28 .ov28-frame {
+    grid-template-columns: 14.2rem minmax(0, 1fr);
+  }
+  html.theme-orbit-v28 .ov28-frame.is-collapsed {
+    grid-template-columns: 5rem minmax(0, 1fr);
+  }
+  html.theme-orbit-v28 .ov28-panel .shell-header.ov28-header {
+    padding: 1rem 1.2rem 0.55rem !important;
+    gap: 0.55rem !important;
+  }
+  html.theme-orbit-v28 .ov28-header .shell-header__closed-button span,
+  html.theme-orbit-v28 .ov28-header .shell-cmd-trigger__kbd {
+    display: none !important;
+  }
+  html.theme-orbit-v28 .ov28-header button.shell-header__sync-button {
+    padding: 0 0.78rem !important;
+  }
+}
+
 @media (max-width: 1180px) {
   html.theme-orbit-v28 .ov28-lf-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 900px) {
+/* Modo Gaveta (Drawer): Celulares em pé ou deitados (mesmo >900px de largura), Tablets em pé e telas baixas */
+@media (max-width: 1023px), (max-height: 540px) {
   html.theme-orbit-v28 .app-shell.ov28-shell {
     padding: 0 !important;
     background: var(--ov-frame-bg) !important;
   }
   html.theme-orbit-v28 .ov28-frame,
   html.theme-orbit-v28 .ov28-frame.is-collapsed {
-    display: flex;
-    padding: 0.45rem 0.45rem 0.45rem;
-    border-radius: 0;
-    box-shadow: none;
+    display: flex !important;
+    grid-template-columns: none !important;
+    grid-template-rows: none !important;
+    padding:
+      max(0.4rem, env(safe-area-inset-top))
+      max(0.4rem, env(safe-area-inset-right))
+      max(0.4rem, env(safe-area-inset-bottom))
+      max(0.4rem, env(safe-area-inset-left)) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    overflow: hidden !important;
   }
   html.theme-orbit-v28 .ov28-side-toggle,
-  html.theme-orbit-v28 .ov28-peek {
+  html.theme-orbit-v28 .ov28-peek,
+  html.theme-orbit-v28 .shell-sidebar__popup,
+  html.theme-orbit-v28 .ov28-header .shell-cmd-trigger__kbd {
     display: none !important;
   }
+  html.theme-orbit-v28 .ov28-shell .shell-menu-toggle {
+    display: inline-flex !important;
+  }
+  html.theme-orbit-v28 .ov28-shell .shell-sidebar__overlay {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 55 !important;
+    display: block !important;
+    background: rgba(7, 16, 20, 0.58) !important;
+    backdrop-filter: blur(4px) !important;
+    -webkit-backdrop-filter: blur(4px) !important;
+  }
   html.theme-orbit-v28 .ov28-panel {
-    border-radius: 1.55rem !important;
-    width: 100%;
+    border-radius: 1.45rem !important;
+    width: 100% !important;
     height: 100% !important;
     min-height: 0 !important;
+    flex: 1 1 auto !important;
   }
   html.theme-orbit-v28 .ov28-panel .shell-header.ov28-header {
-    border-radius: 1.55rem 1.55rem 0 0 !important;
+    border-radius: 1.45rem 1.45rem 0 0 !important;
+    padding: 0.85rem 1rem 0.55rem !important;
+    gap: 0.6rem !important;
   }
+  html.theme-orbit-v28 .ov28-panel main {
+    padding: 0.45rem 0.9rem 2.4rem !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Barra lateral em modo gaveta estável (nunca vaza fechada nem perde rótulos) */
   html.theme-orbit-v28 .ov28-frame .shell-sidebar.ov28-side {
     position: fixed !important;
     inset: 0 auto 0 0 !important;
-    width: 17rem !important;
+    width: min(18rem, 84vw) !important;
+    min-width: 0 !important;
+    max-width: 84vw !important;
+    height: 100vh !important;
     height: 100dvh !important;
     max-height: 100dvh !important;
     background: var(--ov-frame-bg) !important;
-    transform: translateX(-104%);
-    transition: transform 0.35s var(--ov-out);
+    border-radius: 0 1.45rem 1.45rem 0 !important;
+    transform: translate3d(-108%, 0, 0) !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    transition: transform 0.3s var(--ov-out), visibility 0.3s !important;
     z-index: 60 !important;
+    overflow: hidden !important;
+    box-shadow: none !important;
   }
   html.theme-orbit-v28 .ov28-frame .shell-sidebar.ov28-side.is-open {
-    transform: translateX(0);
+    transform: translate3d(0, 0, 0) !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    box-shadow: 16px 0 48px -10px rgba(0, 0, 0, 0.52) !important;
   }
+  html.theme-orbit-v28 .ov28-frame .shell-sidebar.ov28-side .shell-sidebar__panel,
+  html.theme-orbit-v28 .ov28-frame.is-collapsed .shell-sidebar.ov28-side .shell-sidebar__panel {
+    width: 100% !important;
+    height: 100% !important;
+    padding:
+      max(0.65rem, env(safe-area-inset-top))
+      0.75rem
+      max(0.65rem, env(safe-area-inset-bottom))
+      max(0.85rem, env(safe-area-inset-left)) !important;
+  }
+
+  /* Garante gaveta sempre expandida com textos legíveis mesmo se compactSidebar estiver ativo no desktop */
+  html.theme-orbit-v28 .ov28-frame.is-collapsed .ov28-side :is(
+    .shell-sidebar__brand-copy,
+    .shell-nav-label,
+    .shell-nav-section__label,
+    .shell-nav-item__label,
+    .shell-sidebar__status-label,
+    .shell-sidebar__status-detail,
+    .shell-sidebar__last-sync,
+    .shell-sidebar__version
+  ) {
+    display: block !important;
+    max-width: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  html.theme-orbit-v28 .ov28-frame.is-collapsed .ov28-side .shell-nav-item__chevron {
+    display: block !important;
+    width: 14px !important;
+    max-width: 14px !important;
+    opacity: 0.72 !important;
+  }
+  html.theme-orbit-v28 .ov28-frame.is-collapsed .ov28-side .shell-sidebar__brand {
+    justify-content: flex-start !important;
+    padding: 0.4rem 0.25rem 0.65rem !important;
+  }
+  html.theme-orbit-v28 .ov28-frame.is-collapsed .ov28-side .shell-nav-section {
+    width: 100% !important;
+    height: auto !important;
+    min-height: auto !important;
+    background: transparent !important;
+    margin: 0.8rem 0 0.25rem !important;
+    padding: 0 0.65rem !important;
+  }
+  html.theme-orbit-v28 .ov28-frame.is-collapsed .ov28-side .shell-nav-item {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 2.35rem !important;
+    justify-content: flex-start !important;
+    padding: 0.52rem 0.72rem !important;
+    margin: 0 0 0.16rem !important;
+    gap: 0.68rem !important;
+  }
+  html.theme-orbit-v28 .ov28-frame.is-collapsed .ov28-side .shell-nav-item__badge {
+    position: static !important;
+    margin-left: auto !important;
+    min-width: 1.35rem !important;
+    height: 1.35rem !important;
+    font-size: 0.66rem !important;
+  }
+  html.theme-orbit-v28 .ov28-frame.is-collapsed .ov28-goal {
+    max-height: 12rem !important;
+    opacity: 1 !important;
+    padding: 0.56rem 0.72rem !important;
+    margin-bottom: 0.42rem !important;
+    border-width: 1px !important;
+  }
+  html.theme-orbit-v28 .ov28-frame.is-collapsed .ov28-side-colors {
+    padding: 0.48rem 0.62rem !important;
+    align-items: stretch !important;
+  }
+  html.theme-orbit-v28 .ov28-frame.is-collapsed .ov28-side-colors__dots {
+    display: flex !important;
+    justify-content: space-between !important;
+  }
+  html.theme-orbit-v28 .ov28-frame.is-collapsed .ov28-side-swatch {
+    width: 1.32rem !important;
+    height: 1.32rem !important;
+  }
+  html.theme-orbit-v28 .ov28-frame.is-collapsed .ov28-side .shell-sidebar__status-line {
+    justify-content: flex-start !important;
+    padding: 0.2rem 0.3rem !important;
+  }
+  html.theme-orbit-v28 .ov28-frame.is-collapsed .ov28-profile-vertical {
+    display: none !important;
+  }
+
+  /* Botão fechar (X) elegante no topo da gaveta */
+  html.theme-orbit-v28 .ov28-side .shell-sidebar__close {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 2.1rem !important;
+    height: 2.1rem !important;
+    margin-left: auto !important;
+    flex-shrink: 0 !important;
+    border-radius: 999px !important;
+    border: 1px solid rgba(255, 255, 255, 0.24) !important;
+    background: rgba(255, 255, 255, 0.14) !important;
+    color: #ffffff !important;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+  }
+  html.theme-orbit-v28 .ov28-side .shell-sidebar__close:hover,
+  html.theme-orbit-v28 .ov28-side .shell-sidebar__close:active {
+    background: rgba(255, 255, 255, 0.26) !important;
+    transform: scale(1.05);
+  }
+
+  /* Botões compactos no cabeçalho de tablet retrato e celular paisagem */
+  html.theme-orbit-v28 .ov28-header .shell-header__closed-button span {
+    display: none !important;
+  }
+  html.theme-orbit-v28 .ov28-header .shell-header__closed-button {
+    min-width: 2.35rem !important;
+    padding: 0 0.55rem !important;
+  }
+  html.theme-orbit-v28 .ov28-header .shell-cmd-trigger {
+    min-width: 2.35rem !important;
+    padding: 0 0.55rem !important;
+  }
+
   html.theme-orbit-v28 .ov28-set {
     grid-template-columns: 1fr;
   }
@@ -3256,13 +3469,61 @@ html.theme-orbit-v28 .ov28-page {
   }
 }
 
-@media (max-width: 640px) {
+/* Celular virado de lado (paisagem) ou janelas baixas: gaveta inteira rola com fluidez sem esmagar o menu */
+@media (max-height: 560px) {
+  html.theme-orbit-v28 .ov28-frame .shell-sidebar.ov28-side .shell-sidebar__panel,
+  html.theme-orbit-v28 .ov28-frame .shell-sidebar.ov28-side .shell-sidebar__panel:hover,
+  html.theme-orbit-v28 .ov28-frame .shell-sidebar.ov28-side .shell-sidebar__panel:focus-within,
+  html.theme-orbit-v28 .ov28-frame .shell-sidebar.ov28-side .shell-sidebar__panel.has-popout {
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.24) transparent;
+  }
+  html.theme-orbit-v28 .ov28-frame .shell-sidebar.ov28-side .shell-sidebar__panel::-webkit-scrollbar {
+    width: 4px;
+  }
+  html.theme-orbit-v28 .ov28-frame .shell-sidebar.ov28-side .shell-sidebar__panel::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.22);
+    border-radius: 999px;
+  }
+  html.theme-orbit-v28 .ov28-side .shell-sidebar__nav {
+    flex: 0 0 auto !important;
+    overflow: visible !important;
+    padding-bottom: 0.75rem !important;
+  }
+  html.theme-orbit-v28 .ov28-panel .shell-header.ov28-header {
+    padding: 0.5rem 0.85rem 0.42rem !important;
+    gap: 0.5rem !important;
+  }
+  html.theme-orbit-v28 .ov28-panel .shell-header.ov28-header .ov28-page-title {
+    font-size: 1.05rem !important;
+  }
+  html.theme-orbit-v28 .ov28-panel .shell-header.ov28-header .ov28-page-sub {
+    display: none !important;
+  }
+  html.theme-orbit-v28 .ov28-header :is(
+    .shell-cmd-trigger,
+    .shell-header__icon-button,
+    .shell-header__theme-button,
+    .shell-header__closed-button,
+    .shell-header__notification > button,
+    button.shell-header__sync-button
+  ) {
+    min-height: 2.15rem !important;
+  }
+}
+
+/* Celular em pé (retrato <= 640px e altura > 540px) */
+@media (max-width: 640px) and (min-height: 541px) {
   html.theme-orbit-v28 .ov28-panel .shell-header.ov28-header {
     flex-wrap: wrap !important;
     align-items: center !important;
-    padding: 0.8rem 0.9rem 0.6rem !important;
-    row-gap: 0.5rem !important;
-    column-gap: 0.65rem !important;
+    padding: 0.78rem 0.85rem 0.55rem !important;
+    row-gap: 0.48rem !important;
+    column-gap: 0.62rem !important;
   }
   html.theme-orbit-v28 .ov28-panel .shell-header.ov28-header .ov28-page-head {
     flex: 1 1 calc(100% - 3.3rem) !important;
@@ -3272,6 +3533,7 @@ html.theme-orbit-v28 .ov28-page {
     font-size: 1.08rem !important;
   }
   html.theme-orbit-v28 .ov28-panel .shell-header.ov28-header .ov28-page-sub {
+    display: block !important;
     font-size: 0.72rem !important;
     white-space: nowrap;
     overflow: hidden;
@@ -3293,9 +3555,15 @@ html.theme-orbit-v28 .ov28-page {
     min-width: 2.25rem !important;
     padding: 0 0.55rem !important;
   }
+}
+
+@media (max-width: 640px) {
+  html.theme-orbit-v28 .ov28-panel main {
+    padding: 0.4rem 0.75rem 2.2rem !important;
+  }
   html.theme-orbit-v28 .ov28-lf-grid {
     grid-template-columns: 1fr;
-    gap: 1.55rem;
+    gap: 1.4rem;
   }
   html.theme-orbit-v28 .ov28-file.is-lifted {
     transform: translateY(-4px);
