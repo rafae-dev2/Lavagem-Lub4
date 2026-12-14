@@ -53,6 +53,14 @@ function formatShortDate(iso?: string | null): string {
   return iso.slice(0, 10);
 }
 
+const DEFAULT_MINIMIZED_PAGES: ReadonlySet<PageType> = new Set([
+  'programacoes',
+  'dashboard',
+  'importar',
+  'exportar',
+  'calendario',
+]);
+
 export default function OrbitFloatingFolders({
   currentPage,
   pageLabel,
@@ -63,9 +71,16 @@ export default function OrbitFloatingFolders({
   onNavigate,
 }: OrbitFloatingFoldersProps) {
   const [expanded, setExpanded] = useState(false);
-  const [minimized, setMinimized] = useState(false);
+  const [minimized, setMinimized] = useState<boolean>(() =>
+    DEFAULT_MINIMIZED_PAGES.has(currentPage),
+  );
   const [liftedId, setLiftedId] = useState<string>('programadas');
   const [openFolderId, setOpenFolderId] = useState<string | null>(null);
+
+  useEffect(() => {
+    setMinimized(DEFAULT_MINIMIZED_PAGES.has(currentPage));
+    setExpanded(false);
+  }, [currentPage]);
 
   // Nunca exibir no módulo externo Gestão de Ordens (iframe PIMS)
   const isExternalModule = currentPage === 'gestao-ordens-manutencao';
@@ -234,7 +249,10 @@ export default function OrbitFloatingFolders({
             <div>
               <h2>Pastas de Ordens</h2>
               <p>
-                <b>{activeOrdersTotal}</b> ativas em <span>{pageLabel}</span> · clique em uma pasta para abrir as ordens
+                <b>{activeOrdersTotal}</b> ativas em <span>{pageLabel}</span>
+                {minimized
+                  ? ' · ocultado — clique em Expandir pastas para abrir'
+                  : ' · clique em uma pasta para abrir as ordens'}
               </p>
             </div>
           </div>
@@ -320,7 +338,7 @@ export default function OrbitFloatingFolders({
       </section>
 
       {/* Pasta flutuante espiando no canto inferior (assinatura Orbit v28 .peek) */}
-      {peekFolder && !openFolder && (
+      {peekFolder && !openFolder && !minimized && (
         <button
           type="button"
           className="ov28-peek"

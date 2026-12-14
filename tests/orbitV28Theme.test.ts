@@ -91,6 +91,12 @@ test("Orbit v28 is default theme with Montserrat font, sidebar tones, popup cont
   assert.match(appTsx, /case "reformas-canavieiras":/);
   assert.match(trackingTs, /"reformas-canavieiras": "Controle de Reforma Carretas Canavieiras"/);
   assert.match(foldersTsx, /currentPage === 'gestao-ordens-manutencao'/);
+  assert.match(foldersTsx, /DEFAULT_MINIMIZED_PAGES[\s\S]*'programacoes'[\s\S]*'exportar'/);
+  assert.match(foldersTsx, /useState<boolean>\(\(\) =>\s*DEFAULT_MINIMIZED_PAGES\.has\(currentPage\)/);
+  assert.doesNotMatch(appTsx, /<PCMIntegrationPanel/);
+  assert.doesNotMatch(appTsx, /Controle dos demais equipamentos\./);
+  assert.match(appTsx, /<LavagemTabs/);
+  assert.match(appTsx, /<MemoizedExportarView/);
   assert.match(configTsx, /<OrbitAppearancePanel/);
 
   assert.match(orbitCss, /@keyframes ov28Bob/);

@@ -22,12 +22,11 @@ import ControleApoio from "./pages/ControleApoio";
 import ModoTV from "./pages/ModoTV";
 import LavagemTabs from "./components/LavagemTabs";
 import LavagemPremiumLayout from "./components/LavagemPremiumLayout";
-import PCMIntegrationPanel from "./components/PCMIntegrationPanel";
 import { useSchedules } from "./hooks/useSchedules";
 import { useNotifications } from "./hooks/useNotifications";
 import { DashboardStats, PageType, Programacao } from "./types";
 import "./styles/operational-compact.css";
-import { filterLavagemEquipmentSchedules, HIDDEN_LAVAGEM_GROUPS } from "./lib/lavagemEquipmentScope";
+import { filterLavagemEquipmentSchedules } from "./lib/lavagemEquipmentScope";
 import {
   areDashboardStatsEqual,
   computeScheduleStats,
@@ -109,7 +108,6 @@ const SILENT_ERROR_PAGES: ReadonlySet<PageType> = new Set<PageType>([
 ]);
 
 const MAINTENANCE_REFRESH_INTERVAL_MS = 300_000;
-const HIDDEN_GROUPS_TEXT = HIDDEN_LAVAGEM_GROUPS.join(", ");
 
 interface HideEncerradasFlag {
   hidden: boolean;
@@ -183,26 +181,21 @@ const MemoizedProgramacoesView = React.memo(function MemoizedProgramacoesView({
   onDelete,
   onAdd,
   onAddSingle,
-  onRefresh,
 }: {
   schedules: Programacao[];
   onUpdate: (id: string, updates: Partial<Programacao>) => Promise<void>;
   onDelete: (id: string) => Promise<void>;
   onAdd: (newItems: Programacao[]) => Promise<void>;
   onAddSingle: (item: Programacao) => Promise<void>;
-  onRefresh: () => Promise<void>;
 }) {
   return (
-    <>
-      <PCMIntegrationPanel onChanged={onRefresh} hideMainEquipment />
-      <Programacoes
-        schedules={schedules}
-        onUpdate={onUpdate}
-        onDelete={onDelete}
-        onAdd={onAdd}
-        onAddSingle={onAddSingle}
-      />
-    </>
+    <Programacoes
+      schedules={schedules}
+      onUpdate={onUpdate}
+      onDelete={onDelete}
+      onAdd={onAdd}
+      onAddSingle={onAddSingle}
+    />
   );
 });
 
@@ -296,21 +289,6 @@ const MemoizedLavagemWorkspace = React.memo(function MemoizedLavagemWorkspace({
         onNavigate={onNavigate}
         alertCount={alertCount}
       />
-      <p
-        role="note"
-        style={{
-          padding: "10px 14px",
-          marginBottom: 12,
-          borderRadius: 10,
-          background: "var(--bg-card)",
-          border: "1px solid var(--border-primary)",
-          color: "var(--text-secondary)",
-          fontSize: 12,
-          lineHeight: 1.5,
-        }}
-      >
-        <strong>Controle dos demais equipamentos.</strong> Grupos ocultos nesta visualização: {HIDDEN_GROUPS_TEXT}. As ordens continuam preservadas nos seus módulos.
-      </p>
       {children}
     </LavagemPremiumLayout>
   );
@@ -615,7 +593,6 @@ const AppInner = React.memo(function AppInner() {
             onDelete={deleteSchedule}
             onAdd={addSchedules}
             onAddSingle={addSingleSchedule}
-            onRefresh={refresh}
           />
         );
         break;

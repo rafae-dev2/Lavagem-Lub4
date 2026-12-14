@@ -1072,7 +1072,8 @@ html.theme-orbit-v28 .ov28-shelf {
   transition: padding 0.3s var(--ov-out);
 }
 html.theme-orbit-v28 .ov28-shelf.is-minimized {
-  padding-bottom: 0.95rem;
+  padding: 0.72rem 1rem;
+  margin-bottom: 0.9rem;
 }
 
 html.theme-orbit-v28 .ov28-shelf__head {
@@ -2364,6 +2365,21 @@ html.theme-orbit-v28 .ov28-page .lavagem-premium .lavagem-premium-tabs > button:
   [aria-current='page']
 ) * {
   color: #ffffff !important;
+}
+@media (max-width: 540px) {
+  html.theme-orbit-v28 .ov28-page .lavagem-premium .lavagem-premium-tabs {
+    flex-wrap: wrap !important;
+    overflow-x: visible !important;
+    gap: 0.3rem !important;
+    padding: 0.3rem !important;
+  }
+  html.theme-orbit-v28 .ov28-page .lavagem-premium .lavagem-premium-tabs > button {
+    flex: 1 1 auto !important;
+    justify-content: center !important;
+    padding: 0.45rem 0.65rem !important;
+    font-size: 0.76rem !important;
+    gap: 0.32rem !important;
+  }
 }
 
 /* Todos os painéis e .glass-card dentro de Lavagem/Dashboard/Importar/Exportar */
